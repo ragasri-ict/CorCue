@@ -1,12 +1,13 @@
 export function SafetyBanner() {
   return (
-    <div className="safety-strip" role="note" aria-label="Clinical safety notice">
+    <div className="safety-strip" role="note" aria-label="Clinical problem and safety notice">
       <div>
-        <strong>RESEARCH PROTOTYPE:</strong> Research prototype for recorded alarm investigation. Not validated
-        for clinical use. Does not suppress, replace or change the urgency of original alarms.
+        <strong>SECONDARY EVIDENCE ONLY &middot; RESEARCH PROTOTYPE:</strong> Evaluates ECG + independent{" "}
+        <code>ABP</code>/<code>PLETH</code> waveforms to surface false-alarm discordance without ever suppressing,
+        muting, or delaying bedside ICU alarms.
       </div>
       <div className="safety-strip-right">
-        RECORDED REPLAY ONLY &middot; PRE-ALARM BOUNDARY &le; 300.0s
+        NOT CLINICALLY VALIDATED &middot; PRE-ALARM &le; 300.0s
       </div>
     </div>
   );

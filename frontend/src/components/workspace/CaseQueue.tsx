@@ -76,7 +76,10 @@ export function CaseQueue({
 
       {journeyCases.length > 0 && (
         <div className="demo-journey-box" aria-label="Selected 4-case demonstration sequence">
-          <div className="demo-journey-title">Holdout Demo Journey (Post-Eval Examples)</div>
+          <div className="demo-journey-title">4-Case Demo Tour (Holdout Examples)</div>
+          <div style={{ fontSize: 10.5, color: "var(--ws-text-secondary)", lineHeight: 1.35 }}>
+            1. True VT &middot; 2. Pulse-disproved false VT &middot; 3. Poor-quality abstain &middot; 4. Missed VT (why alarms stay active)
+          </div>
           <div className="demo-journey-grid">
             {journeyCases.map((step) => (
               <button

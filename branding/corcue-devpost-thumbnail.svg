@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#090D12"/>
+  <rect x="36" y="36" width="1208" height="648" rx="6" fill="#0F151D" stroke="#2C3B4F" stroke-width="2"/>
+
+  <!-- Subtle clinical calibration grid on right signal panel -->
+  <rect x="640" y="96" width="548" height="440" rx="4" fill="#080C10" stroke="#1E2836" stroke-width="1.5"/>
+  <line x1="777" y1="96" x2="777" y2="536" stroke="#16202C" stroke-width="1"/>
+  <line x1="914" y1="96" x2="914" y2="536" stroke="#16202C" stroke-width="1"/>
+  <line x1="1051" y1="96" x2="1051" y2="536" stroke="#16202C" stroke-width="1"/>
+  <line x1="640" y1="240" x2="1188" y2="240" stroke="#16202C" stroke-width="1"/>
+  <line x1="640" y1="392" x2="1188" y2="392" stroke="#16202C" stroke-width="1"/>
+
+  <!-- Top signal track: Electrical channel schematic step blocks -->
+  <text x="664" y="132" fill="#2EE59D" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">CH 01 · ELECTRICAL (ECG II / V)</text>
+  <line x1="664" y1="184" x2="1040" y2="184" stroke="#2EE59D" stroke-width="4"/>
+  <rect x="1040" y="148" width="120" height="72" fill="#2EE59D" fill-opacity="0.12" stroke="#2EE59D" stroke-width="2"/>
+
+  <!-- Bottom signal track: Independent Mechanical channel schematic -->
+  <text x="664" y="330" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">CH 02 · INDEPENDENT MECHANICAL (ABP / PLETH)</text>
+  <line x1="664" y1="382" x2="1040" y2="382" stroke="#38BDF8" stroke-width="4"/>
+  <rect x="1040" y="346" width="120" height="72" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="2"/>
+
+  <!-- Pre-alarm onset alignment marker -->
+  <line x1="1040" y1="112" x2="1040" y2="518" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <circle cx="1040" cy="184" r="6" fill="#F59E0B"/>
+  <circle cx="1040" cy="382" r="6" fill="#F59E0B"/>
+  <text x="1050" y="492" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">ALARM ONSET [290-300s]</text>
+
+  <!-- Bottom status pills inside right frame -->
+  <rect x="664" y="458" width="166" height="44" rx="3" fill="#10B981" fill-opacity="0.14" stroke="#34D399"/>
+  <text x="684" y="485" fill="#34D399" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Corroborating</text>
+  <rect x="844" y="458" width="174" height="44" rx="3" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24"/>
+  <text x="862" y="485" fill="#FBBF24" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Discordant Review</text>
+
+  <!-- Left Title Block -->
+  <g transform="translate(84,104)">
+    <rect x="2" y="2" width="84" height="84" rx="8" fill="#090D12" stroke="#2C3B4F" stroke-width="2.5"/>
+    <line x1="17" y1="31" x2="52" y2="31" stroke="#2EE59D" stroke-width="7" stroke-linecap="square"/>
+    <line x1="17" y1="57" x2="52" y2="57" stroke="#38BDF8" stroke-width="7" stroke-linecap="square"/>
+    <line x1="62" y1="20" x2="62" y2="68" stroke="#EEF3F8" stroke-width="6" stroke-linecap="square"/>
+    <circle cx="62" cy="44" r="7" fill="#F59E0B"/>
+  </g>
+  <text x="84" y="276" fill="#EEF3F8" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5">Corcue</text>
+  <text x="84" y="330" fill="#B2BFCE" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="25" font-weight="500">Vendor-Neutral Secondary Evidence</text>
+  <text x="84" y="366" fill="#B2BFCE" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="25" font-weight="500">Verification for Critical ICU Alarms</text>
+
+  <rect x="84" y="418" width="496" height="2" fill="#2C3B4F"/>
+  <text x="84" y="462" fill="#34D399" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600">NEVER SUPPRESSES BEDSIDE ALARMS</text>
+  <text x="84" y="498" fill="#98A6B8" font-family="IBM Plex Mono, monospace" font-size="14.5">PhysioNet Challenge 2015 Holdout (n=375, 250 Hz)</text>
+  <text x="84" y="528" fill="#98A6B8" font-family="IBM Plex Mono, monospace" font-size="14.5">50.43% False-Alarm Spec · 97.16% Sens · AUROC 0.926</text>
+
+  <!-- Footer Strip -->
+  <rect x="84" y="576" width="1104" height="58" rx="3" fill="#151D28" stroke="#2C3B4F"/>
+  <text x="108" y="611" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">RESEARCH PROTOTYPE · NOT CLINICALLY VALIDATED · PRE-ALARM BOUNDARY &lt;= 300.0s</text>
+</svg>

@@ -97,6 +97,7 @@ export interface CaseDetail {
   is_recorded_case: boolean;
   split: string;
   replay_scope: string;
+  dataset_attribution?: string;
   demo_category: string | null;
   alarm_type: AlarmCategory;
   alarm_trigger_sec: number;

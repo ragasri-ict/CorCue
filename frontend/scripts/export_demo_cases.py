@@ -155,6 +155,7 @@ def main() -> int:
             "is_recorded_case": True,
             "split": "locked_holdout_demo",
             "replay_scope": "Locked holdout prediction (selected demonstration example)",
+            "dataset_attribution": "PhysioNet/Computing in Cardiology Challenge 2015 v1.0.0 (DOI: 10.13026/c9fg-a467), Clifford et al., Open Data Commons Attribution License (ODC-By v1.0).",
             "demo_category": ex["demo_category"],
             "alarm_type": str(row["alarm_type"]),
             "alarm_trigger_sec": 300.0,

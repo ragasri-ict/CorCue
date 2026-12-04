@@ -34,6 +34,6 @@ test_pulsatile_rate_accuracy (test_signals.TestSignalPrimitives.test_pulsatile_r
 test_vf_spectral_ratio_distinguishes_oscillation (test_signals.TestSignalPrimitives.test_vf_spectral_ratio_distinguishes_oscillation) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 3.015s
+Ran 24 tests in 4.615s
 
 OK

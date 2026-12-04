@@ -52,8 +52,8 @@ corcue/policy.py — Uncalibrated RF score vs threshold (tau = 0.3736) + quality
 ## 4. Dataset Provenance, Licensing & Open-Source Governance
 
 - **Physiological Dataset:** [PhysioNet / Computing in Cardiology Challenge 2015 v1.0.0](https://doi.org/10.13026/c9fg-a467) (Clifford et al., *Reducing false arrhythmia alarms in the ICU*, `DOI: 10.13026/c9fg-a467`), **750** de-identified recordings (`250 Hz`), `1502/1502` SHA-256 file checksums verified against `SHA256SUMS.txt`.
-- **Dataset License Separation:** Raw PhysioNet waveforms and exported replay segments are distributed under **Open Data Commons Attribution License (ODC-By v1.0)**. Raw recordings (`data/raw/`) are **never committed to Git**.
-- **Code License Status:** No code `LICENSE` file is currently committed at repository root; before public/external release, the repository owners propose adopting **MIT** or **Apache-2.0** for original Corcue source code (`corcue/`, `frontend/`, `scripts/`, `tests/`), strictly separate from the PhysioNet ODC-By v1.0 waveform assets.
+- **Dataset License Separation:** Raw PhysioNet waveforms and exported replay segments (`frontend/public/data/cases/*.json`, see [ATTRIBUTION.md](file:///c:/Users/Lenovo/Projects/CorCue/frontend/public/data/ATTRIBUTION.md)) are distributed under **Open Data Commons Attribution License (ODC-By v1.0)**. Raw recordings (`data/raw/`) are **never committed to Git**.
+- **Proposed Code License (Pending Owner Approval):** See [LICENSE_PROPOSED_MIT.txt](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt). The owners propose adopting the **MIT License** exclusively for original Corcue software (`corcue/`, `frontend/src/`, `scripts/`, `tests/`), strictly separate from the PhysioNet ODC-By v1.0 dataset assets. Do not publish or redistribute under MIT without formal owner sign-off.
 
 ---
 
@@ -113,34 +113,37 @@ python3 -m venv .venv
 
 Open `http://127.0.0.1:5173`.
 
-### Offline / Static Replay vs. Live FastAPI Inference
-- **With FastAPI backend + local PhysioNet files running:** Clicking **Run Live Recorded-Case API** sends `record_id` to `POST /api/v1/verify-recorded-case`, loading the full `75,000`-sample pre-alarm recording (`[0, 300s)`) verified against the manifest for 100% parity with frozen evaluation.
-- **Without backend or raw PhysioNet files (Offline / Static Mode):** The UI runs fully from precomputed 300s frozen case artifacts (`frontend/public/data/*.json`) while displaying the synchronized final `60s` waveform strip (`[240, 300s)`). Offline unavailability is surfaced explicitly in the inspector.
+### Offline / Static Replay vs. Live FastAPI Inference & Vercel Deployment
+- **Static Public Demo (Vercel via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json)):** Built with `VITE_STATIC_DEMO=true npm run build` inside `frontend/`. Serves all 32 precomputed recorded cases (`frontend/public/data/cases/*.json`) and frozen `Evidence Lab` artifacts (`frontend/public/data/evidence_lab.json`) with zero Python backend; `Verify Full 300s (API)` is cleanly disabled with explicit static-demo labeling.
+- **With FastAPI backend + local PhysioNet files running:** Clicking **Verify Full 300s (API)** sends `record_id` to `POST /api/v1/verify-recorded-case`, loading the full `75,000`-sample pre-alarm recording (`[0, 300s)`) verified against the manifest for exact parity with frozen evaluation.
+- **Without backend or raw PhysioNet files (Offline / Static Mode):** The UI runs cleanly from precomputed 300s frozen case artifacts (`frontend/public/data/cases/*.json`) while displaying the synchronized final `60s` waveform strip (`[240, 300s)`). Offline unavailability is surfaced explicitly in the inspector.
 
 ---
 
 ## 8. Guided 4-Case Holdout Demonstration Journey
 
-In the left queue **Holdout Demonstration Journey**, inspect these four previously unseen `*l` cases:
-1. **`v579l`** (*Corroborating true VT*): True `Ventricular_Tachycardia` retained with ECG & pulsatile coupling.
+In the left queue **4-Case Demo Tour (Holdout Examples)**, inspect these four previously unseen `*l` cases:
+1. **`v579l`** (*Corroborating true VT*): True `Ventricular_Tachycardia` retained (`RF score 0.835`) with ECG & pulsatile (`ABP`) coupling.
 2. **`v179l`** (*Flagged discordant false VT*): Noisy false `Ventricular_Tachycardia` contradicted by stable `ABP`/`PLETH` rhythm (`~79 bpm`).
 3. **`a185l`** (*Uncertain / abstention case*): Severe quality collapse routed to `Insufficient evidence — manual review`.
-4. **`v221l`** (*Missed genuine alarm — FN failure audit*): Real `Ventricular_Tachycardia` alarm (`RF score 0.256 < 0.3736`) illustrating Corcue's genuine false-negative failure mode and why bedside alarms are never suppressed.
+4. **`v221l`** (*Missed genuine alarm — FN failure audit*): Real `Ventricular_Tachycardia` alarm (`RF score 0.322 < 0.3736`) illustrating Corcue's genuine false-negative failure mode and why bedside alarms are never suppressed.
 
 ---
 
-## 9. Reproducing Evaluation & Running Tests
+## 9. Complete Reproduction Sequence (Verified vs. Clean-Host Commands)
 
-```powershell
-# Run full unit & Phase 4 regression test suite
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-
-# Re-run frozen holdout evaluation (requires data/raw/training/)
-.\.venv\Scripts\python.exe scripts\evaluate_holdout.py
-
-# Build production frontend bundle
-cd frontend; npm run build
-```
+| Step | Command (`Windows PowerShell`) | Verification Status |
+|---|---|---|
+| 1. Environment Setup | `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements-pinned.txt` | Clean-host not wiped/re-cloned; `.venv` exports BOM-free UTF-8 `requirements.txt` & `requirements-pinned.txt`. |
+| 2. Official Dataset Acquisition | `.\.venv\Scripts\python.exe scripts\parallel_download.py` | Executed in Phase 1 from PhysioNet (`10.13026/c9fg-a467`); not re-downloaded in Phase 5 to preserve local files. |
+| 3. Checksum & Split Audit | `.\.venv\Scripts\python.exe scripts\audit_dataset.py` | Verified `1,502/1,502` SHA-256 matches & `750/750` loads in Phase 1; manifests hash-checked in Phase 5. |
+| 4. Protocol Freeze | `.\.venv\Scripts\python.exe scripts\freeze_protocol.py` | Executed once in Phase 1; `protocol.json` SHA-256 re-verified untouched in Phase 5. |
+| 5. Feature Cache & Baselines | `.\.venv\Scripts\python.exe scripts\run_baselines.py` | Executed in Phase 1; `v1.1.0` vs `v1.2.0` shared feature parity (`69` cols, `atol=1e-12`) re-verified in `test_phase4_fixes.py`. |
+| 6. Dev Experiments (CV & Ablation) | `.\.venv\Scripts\python.exe scripts\run_phase2_experiments.py` | Executed in Phase 2 (`*s` only); frozen results preserved without re-running. |
+| 7. Model Freeze (`C3b`) | `.\.venv\Scripts\python.exe scripts\freeze_final_model.py` | Frozen prior to holdout (`a678f73...`); pipeline SHA-256 (`e8f0edaabe0ecf02...`) re-verified in Phase 5. |
+| 8. Held-Out Evaluation (`*l`) | `.\.venv\Scripts\python.exe scripts\evaluate_holdout.py` | Executed once post-freeze; predictions (`TP=137, FP=116, TN=118, FN=4`) independently recomputed in Phase 5. |
+| 9. Unit & Regression Tests | `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` | **Re-verified directly in Phase 5 (`24/24` passed).** |
+| 10. Static & Local App Launch | `.\start_corcue.ps1` or `cd frontend; $env:VITE_STATIC_DEMO="true"; npm run build` | **Re-verified directly in Phase 5** (FastAPI + Vite + pure static `frontend/dist/` Playwright QA). |
 
 ---
 

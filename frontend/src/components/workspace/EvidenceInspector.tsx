@@ -128,9 +128,11 @@ export function EvidenceInspector({
 
           {backendHealth.checked && !liveAvailable && (
             <div className="offline-notice">
-              {!backendHealth.online
-                ? "Live FastAPI backend is offline. Static cached replay active."
-                : "Raw PhysioNet files absent locally; full-record API inference unavailable. Showing cached replay."}
+              {import.meta.env.VITE_STATIC_DEMO === "true"
+                ? "Public static deployment: live Python backend disabled. Inspecting precomputed 300s frozen replay."
+                : !backendHealth.online
+                  ? "Live FastAPI backend is offline. Static cached replay active."
+                  : "Raw PhysioNet files absent locally; full-record API inference unavailable. Showing cached replay."}
             </div>
           )}
 
@@ -315,7 +317,12 @@ export function EvidenceInspector({
             <span className="kv-val">
               v{prov.protocol_version} / v{prov.feature_schema_version}
             </span>
+            <span className="kv-label">Data source &amp; license</span>
+            <span className="kv-val">PhysioNet 2015 · ODC-By v1.0</span>
           </div>
+          {caseData.dataset_attribution && (
+            <div className="helper-note">{caseData.dataset_attribution}</div>
+          )}
 
           <details className="historical-disclosure">
             <summary>4. Historical Ground Truth (Retrospective Audit Label)</summary>

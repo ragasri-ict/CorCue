@@ -259,6 +259,7 @@ def main() -> int:
             "is_recorded_case": True,
             "split": "development_short",
             "replay_scope": "In-sample development replay (not held-out validation)",
+            "dataset_attribution": "PhysioNet/Computing in Cardiology Challenge 2015 v1.0.0 (DOI: 10.13026/c9fg-a467), Clifford et al., Open Data Commons Attribution License (ODC-By v1.0).",
             "demo_category": None,
             "alarm_type": alarm_type,
             "alarm_trigger_sec": 300.0,

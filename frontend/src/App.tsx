@@ -45,8 +45,23 @@ export function App() {
   const liveAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    if (import.meta.env.VITE_STATIC_DEMO === "true") {
+      setBackendHealth({
+        checked: true,
+        online: false,
+        rawAvailable: false,
+        modelId: null,
+      });
+      return;
+    }
     fetch("/api/v1/health")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Offline"))))
+      .then(async (r) => {
+        const ct = r.headers.get("content-type") ?? "";
+        if (!r.ok || !ct.includes("application/json")) {
+          throw new Error("Offline");
+        }
+        return r.json();
+      })
       .then((h) =>
         setBackendHealth({
           checked: true,
@@ -127,14 +142,20 @@ export function App() {
 
   useEffect(() => {
     setLoadingLab(true);
-    fetch("/api/evidence-lab")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Fallback to static"))))
+    fetch("/data/evidence_lab.json")
+      .then(async (r) => {
+        const ct = r.headers.get("content-type") ?? "";
+        if (!r.ok || !ct.includes("application/json")) {
+          throw new Error("Fallback to dev artifacts");
+        }
+        return r.json();
+      })
       .then((d: EvidenceLabData) => {
         setLabData(d);
         setLoadingLab(false);
       })
       .catch(() => {
-        fetch("/data/evidence_lab.json")
+        fetch("/api/evidence-lab")
           .then((r) => r.json())
           .then((d: EvidenceLabData) => {
             setLabData(d);
