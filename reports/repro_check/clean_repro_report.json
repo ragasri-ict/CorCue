@@ -1,0 +1,35 @@
+{
+  "python_executable": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\corcue_clean_env_y9iw09tz\\.venv_clean\\Scripts\\python.exe",
+  "python_version": "3.11.9",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "wfdb": "5.17.0"
+  },
+  "dataset_sha256_ok": 1502,
+  "dataset_sha256_fail": 0,
+  "artifact_hashes": {
+    "protocol_sha256_match": true,
+    "model_pipeline_sha256_match": true,
+    "dev_manifest_sha256_match": true,
+    "holdout_manifest_sha256_match": true
+  },
+  "reproduced_confusion_matrix": {
+    "tp": 137,
+    "fp": 116,
+    "tn": 118,
+    "fn": 4
+  },
+  "reproduced_metrics": {
+    "sensitivity": 0.9716,
+    "specificity": 0.5043,
+    "challenge_2015_score": 0.6522
+  },
+  "parity_vs_frozen": {
+    "predictions_identical_375_of_375": true,
+    "status_strings_identical_375_of_375": true,
+    "max_abs_score_diff": 0.0
+  }
+}

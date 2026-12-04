@@ -1,4 +1,6 @@
-import type { BaselineMetricsBlock, EvidenceLabData } from "../../types/contract";
+import { useEffect, useState } from "react";
+import type { BaselineMetricsBlock, EvidenceLabData, ResilienceShowcaseCase } from "../../types/contract";
+import { ResilienceSignalCanvas } from "./ResilienceSignalCanvas";
 
 interface EvidenceLabProps {
   data: EvidenceLabData | null;
@@ -10,12 +12,16 @@ function pct(v: number): string {
   return `${(v * 100).toFixed(1)}%`;
 }
 
+function pct2(v: number): string {
+  return `${(v * 100).toFixed(2)}%`;
+}
+
 function fmtCi(ci?: [number, number]): string {
   if (!ci) return "";
   return ` [${pct(ci[0])}–${pct(ci[1])}]`;
 }
 
-function ConfusionMatrixBox({ title, m }: { title: string; m: BaselineMetricsBlock }) {
+function ConfusionMatrixBox({ title, trueLabel, falseLabel, m }: { title: string; trueLabel: string; falseLabel: string; m: BaselineMetricsBlock }) {
   return (
     <div>
       <div style={{ fontWeight: 600, fontSize: 12, marginBottom: 6 }}>
@@ -26,7 +32,7 @@ function ConfusionMatrixBox({ title, m }: { title: string; m: BaselineMetricsBlo
         <div className="cm-cell cm-head">Corroborating / Insuff. (1)</div>
         <div className="cm-cell cm-head">Discordant Review (0)</div>
 
-        <div className="cm-cell cm-head">True Alarm (1, n=141)</div>
+        <div className="cm-cell cm-head">{trueLabel}</div>
         <div className="cm-cell">
           <div className="cm-val">{m.tp}</div>
           <div className="cm-sub">TP (Retained)</div>
@@ -36,7 +42,7 @@ function ConfusionMatrixBox({ title, m }: { title: string; m: BaselineMetricsBlo
           <div className="cm-sub">FN (Missed True)</div>
         </div>
 
-        <div className="cm-cell cm-head">False Alarm (0, n=234)</div>
+        <div className="cm-cell cm-head">{falseLabel}</div>
         <div className="cm-cell">
           <div className="cm-val">{m.fp}</div>
           <div className="cm-sub">FP (Unflagged False)</div>
@@ -58,55 +64,48 @@ interface ChartRow {
   highlight?: boolean;
 }
 
-function HoldoutComparisonChart({ rows }: { rows: ChartRow[] }) {
+function HorizontalMetricsChart({ rows, title }: { rows: ChartRow[]; title: string }) {
   const width = 620;
-  const rowHeight = 48;
-  const topPad = 24;
-  const height = topPad + rows.length * rowHeight + 16;
-  const labelW = 205;
-  const barW = 300;
+  const rowHeight = 46;
+  const topPad = 32;
+  const height = topPad + rows.length * rowHeight + 18;
+  const labelW = 218;
+  const barW = 280;
 
   return (
-    <svg
-      className="lab-chart-svg"
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label="Locked holdout comparison of genuine alarm sensitivity (n=141) and false alarm specificity (n=234)"
-    >
-      <text x={labelW} y={14} fontSize={10.5} fill="#475261" fontWeight={600}>
-        Genuine Retention / Sensitivity (n=141) &amp; False-Alarm Specificity (n=234)
+    <svg className="lab-chart-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
+      <text x={labelW} y={13} fontSize={10.5} fill="#475261" fontWeight={600}>
+        {title}
       </text>
-      <line x1={labelW} y1={topPad - 4} x2={labelW} y2={height - 10} stroke="#dad6cb" />
-      <line x1={labelW + barW} y1={topPad - 4} x2={labelW + barW} y2={height - 10} stroke="#dad6cb" strokeDasharray="3 3" />
+      <text x={labelW} y={26} fontSize={9.5} fill="#6e7785">0%</text>
+      <text x={labelW + barW * 0.5 - 8} y={26} fontSize={9.5} fill="#6e7785">50%</text>
+      <text x={labelW + barW - 18} y={26} fontSize={9.5} fill="#6e7785">100%</text>
+      <line x1={labelW} y1={topPad - 2} x2={labelW} y2={height - 10} stroke="#dad6cb" />
+      <line x1={labelW + barW * 0.5} y1={topPad - 2} x2={labelW + barW * 0.5} y2={height - 10} stroke="#e5e2d9" strokeDasharray="2 2" />
+      <line x1={labelW + barW} y1={topPad - 2} x2={labelW + barW} y2={height - 10} stroke="#dad6cb" strokeDasharray="3 3" />
 
       {rows.map((r, i) => {
         const y = topPad + i * rowHeight;
-        const sensW = Math.max(2, r.sensitivity * barW);
-        const specW = Math.max(2, r.specificity * barW);
+        const sensW = Math.max(2, Math.min(barW, r.sensitivity * barW));
+        const specW = Math.max(2, Math.min(barW, r.specificity * barW));
         return (
           <g key={r.label}>
-            <text
-              x={4}
-              y={y + 15}
-              fontSize={11.5}
-              fontWeight={r.highlight ? 700 : 500}
-              fill="#151921"
-            >
+            <text x={4} y={y + 15} fontSize={11.5} fontWeight={r.highlight ? 700 : 500} fill="#151921">
               {r.label}
             </text>
-            <text x={4} y={y + 31} fontSize={10} fill="#6e7785">
+            <text x={4} y={y + 30} fontSize={10} fill="#6e7785">
               Challenge Score {r.score.toFixed(4)}
             </text>
 
-            <rect x={labelW} y={y + 6} width={barW} height={11} fill="#efece4" rx={1} />
-            <rect x={labelW} y={y + 6} width={sensW} height={11} fill={r.highlight ? "#0f4c81" : "#64748b"} rx={1} />
+            <rect x={labelW} y={y + 6} width={barW} height={10} fill="#efece4" rx={1} />
+            <rect x={labelW} y={y + 6} width={sensW} height={10} fill={r.highlight ? "#0f4c81" : "#64748b"} rx={1} />
             <text x={labelW + barW + 8} y={y + 15} fontSize={10.5} fill="#151921">
               Sens {(r.sensitivity * 100).toFixed(1)}%
             </text>
 
-            <rect x={labelW} y={y + 22} width={barW} height={11} fill="#efece4" rx={1} />
-            <rect x={labelW} y={y + 22} width={specW} height={11} fill={r.highlight ? "#2f855a" : "#94a3b8"} rx={1} />
-            <text x={labelW + barW + 8} y={y + 31} fontSize={10.5} fill="#151921">
+            <rect x={labelW} y={y + 21} width={barW} height={10} fill="#efece4" rx={1} />
+            <rect x={labelW} y={y + 21} width={specW} height={10} fill={r.highlight ? "#2f855a" : "#94a3b8"} rx={1} />
+            <text x={labelW + barW + 8} y={y + 30} fontSize={10.5} fill="#151921">
               Spec {(r.specificity * 100).toFixed(1)}%
             </text>
           </g>
@@ -116,9 +115,26 @@ function HoldoutComparisonChart({ rows }: { rows: ChartRow[] }) {
   );
 }
 
-const EXPORTED_DEMO_IDS = new Set(["v579l", "v179l", "a185l", "v221l"]);
+const EXPORTED_CASES = new Set(["v579l", "v179l", "a185l", "v221l", "f543l", "f545l", "v815l", "t383l"]);
 
 export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) {
+  const [resilienceCases, setResilienceCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
+  const [selectedResId, setSelectedResId] = useState<string>("v579l");
+  const [selectedResMode, setSelectedResMode] = useState<string>("all_pulsatile_removed");
+
+  useEffect(() => {
+    fetch("/data/resilience_cases.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: Record<string, ResilienceShowcaseCase> | null) => {
+        if (d) {
+          setResilienceCases(d);
+          const keys = Object.keys(d);
+          if (keys.length > 0 && !d[selectedResId]) setSelectedResId(keys[0]);
+        }
+      })
+      .catch(() => setResilienceCases(null));
+  }, []);
+
   if (loading || !data || !data.protocol || !data.dataset_audit || !data.dev_baselines) {
     return (
       <div className="evidence-lab-page">
@@ -137,34 +153,49 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
     holdout_results: holdout,
     failure_analysis: failure,
     selected_demonstration_cases: demos,
+    baselines_comparison: baseComp,
+    external_validation: extVal,
+    failure_atlas: atlas,
+    signal_resilience: resilience,
+    cpu_latency_profile: cpuLat,
   } = data;
 
-  const b1 = dev.baseline_1_deterministic_rule;
   const phase2Candidates = phase2 ? Object.entries(phase2.candidates) : [];
   const ablationEntries = phase2 ? Object.entries(phase2.ablation_ecg_only_vs_multisignal) : [];
+  const officialAdaptHold = baseComp?.official_sample_adaptation?.locked_holdout_375;
 
   const holdoutChartRows: ChartRow[] = holdout
     ? [
         {
-          label: "All-Genuine Baseline",
+          label: "All-Genuine (Baseline 0)",
           sensitivity: holdout.comparators_holdout.baseline_0_all_genuine.sensitivity,
           specificity: holdout.comparators_holdout.baseline_0_all_genuine.specificity,
           score: holdout.comparators_holdout.baseline_0_all_genuine.challenge_2015_score,
         },
+        ...(officialAdaptHold
+          ? [
+              {
+                label: "Ch. 2015 Official Sample (Adapt.)",
+                sensitivity: officialAdaptHold.sensitivity,
+                specificity: officialAdaptHold.specificity,
+                score: officialAdaptHold.challenge_2015_score,
+              },
+            ]
+          : []),
         {
-          label: "Deterministic Rule (B1)",
+          label: "Deterministic Multi-Window (B1)",
           sensitivity: holdout.comparators_holdout.baseline_1_deterministic_rule.sensitivity,
           specificity: holdout.comparators_holdout.baseline_1_deterministic_rule.specificity,
           score: holdout.comparators_holdout.baseline_1_deterministic_rule.challenge_2015_score,
         },
         {
-          label: "Original HistGB (C0)",
+          label: "Original HistGB (C0, v1.1.0)",
           sensitivity: holdout.comparators_holdout.c0_frozen_histgb_v11.sensitivity,
           specificity: holdout.comparators_holdout.c0_frozen_histgb_v11.specificity,
           score: holdout.comparators_holdout.c0_frozen_histgb_v11.challenge_2015_score,
         },
         {
-          label: `Corcue Hybrid RF (C3b)`,
+          label: "CorCue Hybrid RF (C3b, Frozen)",
           sensitivity: holdout.final_model_holdout.sensitivity,
           specificity: holdout.final_model_holdout.specificity,
           score: holdout.final_model_holdout.challenge_2015_score,
@@ -173,73 +204,84 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
       ]
     : [];
 
+  const activeShowcase = resilienceCases?.[selectedResId] ?? null;
+  const cleanCond = activeShowcase?.conditions?.["clean"] ?? null;
+  const stressCond = activeShowcase?.conditions?.[selectedResMode] ?? null;
+
   return (
     <div className="evidence-lab-page">
-      <div className="lab-container">
+      <article className="lab-container lab-publication">
         <header className="lab-masthead">
           <div>
-            <div className="lab-kicker">Corcue Scientific Evidence Lab &middot; Frozen Empirical Report</div>
-            <h1 className="lab-title">Secondary Verification Evaluation &amp; Failure Audit</h1>
+            <div className="lab-kicker">CORCUE RESEARCH MONOGRAPH &middot; FROZEN EMPIRICAL AUDIT</div>
+            <h1 className="lab-title">Secondary Verification of Critical ICU Arrhythmia Alarms</h1>
             <p className="lab-subtitle">
-              Research prototype evaluated once on 375 previously unseen PhysioNet Challenge 2015 holdout recordings (
-              <code>*l</code>). Not clinically validated; never suppresses or overrides bedside alarms. RF score outputs
-              are uncalibrated operating scores, not calibrated probabilities.
+              Retrospective evaluation of <code>corcue-hybrid-rf-v1.2.0</code> (operating threshold &tau; = 0.3736)
+              on PhysioNet Challenge 2015 holdout (n=375) and untouched US multi-hospital VTaC v1.1 transfer testing.
+              Not clinically validated; never suppresses or delays bedside alarms. RF outputs are uncalibrated operating scores.
             </p>
           </div>
           <div className="lab-meta-box">
             <div>Protocol v{protocol.protocol_version}</div>
             <div>{holdout ? holdout.model_metadata.model_id : `Schema v${dev.feature_schema_version}`}</div>
-            <div>Threshold &tau; = {holdout?.model_metadata.frozen_threshold ?? 0.3736}</div>
+            <div>Frozen Commit: a678f73</div>
           </div>
         </header>
 
-        {/* 1. Principal Findings First */}
+        {/* Interactive Publication TOC */}
+        <nav className="pub-toc" aria-label="Evidence Lab Sections">
+          <a href="#sec-holdout">&sect;1 Holdout &amp; Baselines</a>
+          <a href="#sec-external">&sect;2 External VTaC Validation</a>
+          <a href="#sec-atlas">&sect;3 Clinical Failure Atlas</a>
+          <a href="#sec-resilience">&sect;4 Signal Resilience Lab</a>
+          <a href="#sec-ablation">&sect;5 Dev Ablation &amp; CV</a>
+          <a href="#sec-repro">&sect;6 Latency &amp; Reproducibility</a>
+        </nav>
+
+        {/* Headline Empirical Summary Strip */}
         {holdout && (
           <section className="evidence-hero-strip" aria-label="Principal held-out findings">
             <div className="hero-stat-card">
-              <div className="hero-stat-label">False Alarms Flagged (Specificity)</div>
-              <div className="hero-stat-value">{(holdout.final_model_holdout.specificity * 100).toFixed(2)}%</div>
+              <div className="hero-stat-label">False Alarms Flagged (Ch. 2015 *l)</div>
+              <div className="hero-stat-value">{pct2(holdout.final_model_holdout.specificity)}</div>
               <div className="hero-stat-sub">
-                TN=118 / 234 false alarms {fmtCi(holdout.final_model_holdout.ci_95_episode_level.specificity_95ci)}
+                TN=118 / 234 false {fmtCi(holdout.final_model_holdout.ci_95_episode_level.specificity_95ci)}
               </div>
             </div>
             <div className="hero-stat-card">
-              <div className="hero-stat-label">Genuine Alarms Retained (Sensitivity)</div>
-              <div className="hero-stat-value">{(holdout.final_model_holdout.sensitivity * 100).toFixed(2)}%</div>
+              <div className="hero-stat-label">Genuine Retention (Ch. 2015 *l)</div>
+              <div className="hero-stat-value">{pct2(holdout.final_model_holdout.sensitivity)}</div>
+              <div className="hero-stat-sub">TP=137 / 141 true (missed 99% dev target; FN=4)</div>
+            </div>
+            <div className="hero-stat-card">
+              <div className="hero-stat-label">External VTaC Test Transfer (US)</div>
+              <div className="hero-stat-value">
+                {extVal ? pct2(extVal.vtac_test_metrics.sensitivity) : "Syncing"}
+              </div>
               <div className="hero-stat-sub">
-                TP=137 / 141 true alarms (below 99% dev target)
+                {extVal
+                  ? `Spec ${pct2(extVal.vtac_test_metrics.specificity)} across ${extVal.vtac_test_metrics.episodes} VT (${extVal.vtac_test_metrics.patient_records} pts)`
+                  : "482 official VTaC test events downloading"}
               </div>
             </div>
             <div className="hero-stat-card">
-              <div className="hero-stat-label">Missed True Alarms (Holdout FN)</div>
-              <div className="hero-stat-value" style={{ color: "#9b1c1c" }}>
-                {holdout.final_model_holdout.fn} / 141
-              </div>
-              <div className="hero-stat-sub">f543l, f545l, v221l, v815l reviewed below</div>
-            </div>
-            <div className="hero-stat-card">
-              <div className="hero-stat-label">Holdout Abstention (Insufficient)</div>
-              <div className="hero-stat-value">{holdout.final_model_holdout.abstention_count} / 375</div>
+              <div className="hero-stat-label">Abstention / Challenge Score</div>
+              <div className="hero-stat-value">{holdout.final_model_holdout.challenge_2015_score.toFixed(4)}</div>
               <div className="hero-stat-sub">
-                {(holdout.final_model_holdout.abstention_rate * 100).toFixed(2)}% abstained · 0 errors
+                AUROC {holdout.final_model_holdout.auroc.toFixed(4)} &middot; {holdout.final_model_holdout.abstention_count}/375 abstained
               </div>
             </div>
           </section>
         )}
 
-        {/* 2. Locked Holdout Evaluation + Prominent Limitations Side-by-Side */}
-        <section className="lab-card">
-          <h2 className="lab-card-title">
-            <span>
-              1. Principal Held-Out Results &amp; Baseline Comparison (n={holdout?.episodes_evaluated ?? 375} <code>*l</code>,{" "}
-              &le;{holdout?.pre_alarm_boundary_seconds ?? 300}s)
-            </span>
-            <span className="lab-tag">
-              {holdout
-                ? `AUROC ${holdout.final_model_holdout.auroc.toFixed(4)} · Mean ${holdout.latency_ms_per_episode.feature_extraction_mean_ms} ms`
-                : "Evaluation pending"}
-            </span>
-          </h2>
+        {/* §1. Locked Holdout Evaluation & Official Baselines */}
+        <section id="sec-holdout" className="pub-section">
+          <div className="pub-section-head">
+            <h2 className="lab-card-title">
+              <span>&sect;1. Principal Held-Out Results &amp; Challenge 2015 Baselines (n=375 <code>*l</code>, &le;300s)</span>
+              <span className="lab-tag">Single Untouched Run</span>
+            </h2>
+          </div>
 
           {!holdout ? (
             <div className="lab-pending-box">Evaluation pending</div>
@@ -247,44 +289,47 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
             <>
               <div className="lab-grid-2">
                 <div>
-                  <HoldoutComparisonChart rows={holdoutChartRows} />
+                  <HorizontalMetricsChart
+                    rows={holdoutChartRows}
+                    title="Locked Holdout *l: Genuine Sensitivity (n=141) & False-Alarm Specificity (n=234)"
+                  />
                 </div>
                 <div className="lab-alert-box">
-                  <strong>Critical Scientific &amp; Safety Limitations (Read Alongside Results):</strong>
+                  <strong>Safety &amp; Scientific Limitations (Prominent Disclosure):</strong>
                   <ul className="lab-list" style={{ marginTop: 6 }}>
                     <li>
-                      <strong>99% retention target missed:</strong> Holdout sensitivity was <code>97.16%</code>{" "}
-                      (<code>137/141</code>, FN=<code>4</code>) vs <code>100.0%</code> in development CV.
+                      <strong>99% retention target NOT met:</strong> Holdout sensitivity was <code>97.16%</code> (
+                      <code>137/141</code>, FN=<code>4</code>) vs <code>100.0%</code> in dev CV.
                     </li>
                     <li>
-                      <strong>Ventricular Flutter/Fibrillation (2/4, 50.0%):</strong> Only 2 true VF cases existed in
-                      development, leaving rare VF categories under-constrained.
+                      <strong>Ventricular Flutter/Fibrillation (2/4 = 50.0%):</strong> Only 2 true VF episodes existed
+                      in development, leaving rare VF poorly constrained.
                     </li>
                     <li>
-                      <strong>Tachycardia specificity (0/5, 0.0%):</strong> All 5 false Tachycardia alarms were
-                      retained (only 4 false Tachycardia episodes in development).
+                      <strong>Extreme Tachycardia specificity (0/5 = 0.0%):</strong> All 5 false Tachycardia alarms on
+                      holdout were retained (only 4 false Tachycardia training cases).
                     </li>
                     <li>
-                      <strong>Uncalibrated RF outputs &amp; patient clustering:</strong> Model scores are uncalibrated RF
-                      scores (Brier <code>{holdout.final_model_holdout.brier_score.toFixed(4)}</code>), and within-split
-                      patient IDs are not published in WFDB headers.
+                      <strong>Official Baseline Comparison:</strong> Li &amp; Silva&rsquo;s 16s pulsatile-only Challenge
+                      2015 sample rule (Python adaptation) scored <code>0.4087</code> (Sens <code>72.34%</code>,
+                      <code>39</code> missed genuine alarms!) vs CorCue <code>0.6522</code> (<code>4</code> FNs).
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div style={{ overflowX: "auto", marginTop: 6 }}>
+              <div style={{ overflowX: "auto", marginTop: 12 }}>
                 <table className="lab-table">
                   <thead>
                     <tr>
-                      <th>Frozen Model (Trained on Dev *s Only, n=375)</th>
+                      <th>Locked Holdout Model (*l, n=375, Pre-Alarm &le; 300s Only)</th>
                       <th className="num">TP / 141</th>
                       <th className="num">FP</th>
                       <th className="num">TN / 234</th>
                       <th className="num">FN</th>
-                      <th className="num">Sensitivity (95% CI, n=141)</th>
-                      <th className="num">Specificity (95% CI, n=234)</th>
-                      <th className="num">PhysioNet Score</th>
+                      <th className="num">Sensitivity (95% CI)</th>
+                      <th className="num">Specificity (95% CI)</th>
+                      <th className="num">Challenge Score</th>
                       <th className="num">AUROC</th>
                     </tr>
                   </thead>
@@ -297,26 +342,31 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                       <td className="num">{holdout.comparators_holdout.baseline_0_all_genuine.fn}</td>
                       <td className="num">{pct(holdout.comparators_holdout.baseline_0_all_genuine.sensitivity)}</td>
                       <td className="num">{pct(holdout.comparators_holdout.baseline_0_all_genuine.specificity)}</td>
-                      <td className="num">
-                        {holdout.comparators_holdout.baseline_0_all_genuine.challenge_2015_score.toFixed(4)}
-                      </td>
+                      <td className="num">{holdout.comparators_holdout.baseline_0_all_genuine.challenge_2015_score.toFixed(4)}</td>
                       <td className="num">—</td>
                     </tr>
+                    {officialAdaptHold && (
+                      <tr>
+                        <td>Challenge 2015 Official Sample Entry (Li &amp; Silva v0.5, Python Adapt.)</td>
+                        <td className="num">{officialAdaptHold.tp}</td>
+                        <td className="num">{officialAdaptHold.fp}</td>
+                        <td className="num">{officialAdaptHold.tn}</td>
+                        <td className="num">{officialAdaptHold.fn}</td>
+                        <td className="num">{pct(officialAdaptHold.sensitivity)}</td>
+                        <td className="num">{pct(officialAdaptHold.specificity)}</td>
+                        <td className="num">{officialAdaptHold.challenge_2015_score.toFixed(4)}</td>
+                        <td className="num">—</td>
+                      </tr>
+                    )}
                     <tr>
-                      <td>Deterministic Physiological Baseline (Baseline 1)</td>
+                      <td>Deterministic Multi-Window Rule (Baseline 1)</td>
                       <td className="num">{holdout.comparators_holdout.baseline_1_deterministic_rule.tp}</td>
                       <td className="num">{holdout.comparators_holdout.baseline_1_deterministic_rule.fp}</td>
                       <td className="num">{holdout.comparators_holdout.baseline_1_deterministic_rule.tn}</td>
                       <td className="num">{holdout.comparators_holdout.baseline_1_deterministic_rule.fn}</td>
-                      <td className="num">
-                        {pct(holdout.comparators_holdout.baseline_1_deterministic_rule.sensitivity)}
-                      </td>
-                      <td className="num">
-                        {pct(holdout.comparators_holdout.baseline_1_deterministic_rule.specificity)}
-                      </td>
-                      <td className="num">
-                        {holdout.comparators_holdout.baseline_1_deterministic_rule.challenge_2015_score.toFixed(4)}
-                      </td>
+                      <td className="num">{pct(holdout.comparators_holdout.baseline_1_deterministic_rule.sensitivity)}</td>
+                      <td className="num">{pct(holdout.comparators_holdout.baseline_1_deterministic_rule.specificity)}</td>
+                      <td className="num">{holdout.comparators_holdout.baseline_1_deterministic_rule.challenge_2015_score.toFixed(4)}</td>
                       <td className="num">—</td>
                     </tr>
                     <tr>
@@ -330,8 +380,8 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                       <td className="num">{holdout.comparators_holdout.c0_frozen_histgb_v11.challenge_2015_score.toFixed(4)}</td>
                       <td className="num">{holdout.comparators_holdout.c0_frozen_histgb_v11.auroc?.toFixed(4) ?? "—"}</td>
                     </tr>
-                    <tr style={{ fontWeight: 600, background: "#f7fafc" }}>
-                      <td>Final Corcue Hybrid Model (C3b, {holdout.model_metadata.model_id})</td>
+                    <tr style={{ fontWeight: 600, background: "#eef5fa" }}>
+                      <td>Final CorCue Hybrid Model (C3b, {holdout.model_metadata.model_id})</td>
                       <td className="num">{holdout.final_model_holdout.tp}</td>
                       <td className="num">{holdout.final_model_holdout.fp}</td>
                       <td className="num">{holdout.final_model_holdout.tn}</td>
@@ -351,55 +401,164 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                 </table>
               </div>
 
-              <div className="lab-grid-2" style={{ marginTop: 6 }}>
+              {baseComp && (
+                <p style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)", marginTop: 8 }}>
+                  <strong>Baseline Adaptation Disclosure:</strong> {baseComp.official_sample_adaptation.attribution}{" "}
+                  Differences: {baseComp.official_sample_adaptation.implementation_differences.join(" ")} Not compared
+                  directly against historical hidden Challenge test leaderboard scores.
+                </p>
+              )}
+
+              <div className="lab-grid-2" style={{ marginTop: 12 }}>
                 <ConfusionMatrixBox
-                  title={`Held-Out Confusion Matrix (${holdout.model_metadata.model_id})`}
+                  title={`Holdout Confusion Matrix (${holdout.model_metadata.model_id})`}
+                  trueLabel="True Alarm (n=141)"
+                  falseLabel="False Alarm (n=234)"
                   m={{ ...holdout.final_model_holdout, records: holdout.episodes_evaluated }}
                 />
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th>Per-Alarm Holdout Category</th>
+                      <th className="num">n</th>
+                      <th className="num">TP / FN</th>
+                      <th className="num">TN / FP</th>
+                      <th className="num">Sens</th>
+                      <th className="num">Spec</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(holdout.per_alarm_type).map(([alarm, m]) => (
+                      <tr key={alarm}>
+                        <td>{alarm.replace(/_/g, " ")}</td>
+                        <td className="num">{m.episodes}</td>
+                        <td className="num">{m.tp} / {m.fn}</td>
+                        <td className="num">{m.tn} / {m.fp}</td>
+                        <td className="num">{pct(m.sensitivity)}</td>
+                        <td className="num">{pct(m.specificity)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </section>
+
+        {/* §2. External Multi-Hospital Transfer Evaluation (PhysioNet VTaC v1.1) */}
+        <section id="sec-external" className="pub-section">
+          <div className="pub-section-head">
+            <h2 className="lab-card-title">
+              <span>&sect;2. External Multi-Hospital Clinical Transfer Evaluation (PhysioNet VTaC v1.1 Test Split)</span>
+              <span className="lab-tag">3 US Hospitals &middot; Zero Tuning</span>
+            </h2>
+          </div>
+
+          {!extVal ? (
+            <div className="lab-pending-box">
+              External VTaC v1.1 test evaluation report will populate once the 482-episode download and inference pipeline finish.
+            </div>
+          ) : (
+            <>
+              <p style={{ margin: "0 0 10px 0", fontSize: 12.5, color: "var(--lab-ink-secondary)" }}>
+                <strong>Retrospective External Transfer Only (NOT prospective clinical validation):</strong> Evaluated
+                unchanged <code>{holdout?.model_metadata.model_id}</code> (&tau;=0.3736) on the official VTaC v1.1{" "}
+                <code>test</code> split ({extVal.vtac_test_metrics.episodes} VT alarms across{" "}
+                {extVal.vtac_test_metrics.patient_records} distinct patient records, three US hospitals, three monitor
+                vendors, non-overlapping with Challenge 2015). Predeclared deterministic 2-lead ECG adapter priority (
+                <code>II, V, ...</code>) applied strictly to <code>[0, 300.0)s</code> (<code>0</code> post-alarm samples,{" "}
+                {extVal.accounting.load_failures} load failures, {extVal.accounting.feature_extraction_failures} extraction failures).
+              </p>
+
+              <div className="lab-grid-2">
                 <div>
                   <table className="lab-table">
+                    <thead>
+                      <tr>
+                        <th>VT Metric</th>
+                        <th className="num">Ch. 2015 Holdout VT (n=172)</th>
+                        <th className="num">External VTaC Test (n={extVal.vtac_test_metrics.episodes}, 226 pts)</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       <tr>
-                        <td>Genuine alarm retention (137 / 141 true)</td>
-                        <td className="num">{(holdout.final_model_holdout.sensitivity * 100).toFixed(2)}%</td>
-                      </tr>
-                      <tr>
-                        <td>False alarm identification (118 / 234 false)</td>
-                        <td className="num">{(holdout.final_model_holdout.specificity * 100).toFixed(2)}%</td>
-                      </tr>
-                      <tr>
-                        <td>PPV / NPV (all 375 episodes in denom.)</td>
+                        <td>True / False Prevalence</td>
                         <td className="num">
-                          {pct(holdout.final_model_holdout.ppv)} / {pct(holdout.final_model_holdout.npv)}
+                          {extVal.comparator_cinc2015_holdout_vt_only.true_alarms} /{" "}
+                          {extVal.comparator_cinc2015_holdout_vt_only.false_alarms}
+                        </td>
+                        <td className="num">
+                          {extVal.vtac_test_metrics.true_alarms} / {extVal.vtac_test_metrics.false_alarms} (
+                          {pct(extVal.vtac_test_metrics.true_prevalence)})
                         </td>
                       </tr>
                       <tr>
-                        <td>Abstention / Coverage (all 375 episodes)</td>
+                        <td><strong>Sensitivity (True VT Retention)</strong></td>
+                        <td className="num">{pct2(extVal.comparator_cinc2015_holdout_vt_only.sensitivity)}</td>
                         <td className="num">
-                          {holdout.final_model_holdout.abstention_count}/375 ({pct(holdout.final_model_holdout.abstention_rate)}) &middot;{" "}
-                          {pct(holdout.final_model_holdout.coverage_rate)}
+                          <strong>{pct2(extVal.vtac_test_metrics.sensitivity)}</strong>{" "}
+                          {fmtCi(extVal.vtac_test_metrics.patient_clustered_95ci_2000boot.sensitivity_95ci)}
                         </td>
                       </tr>
                       <tr>
-                        <td>
-                          Selective (covered n={holdout.final_model_holdout.selective_classification_covered_only.covered_episodes}, 12 excluded)
-                        </td>
+                        <td><strong>Specificity (False VT Flagged)</strong></td>
+                        <td className="num">{pct2(extVal.comparator_cinc2015_holdout_vt_only.specificity)}</td>
                         <td className="num">
-                          Sens {pct(holdout.final_model_holdout.selective_classification_covered_only.sensitivity)} &middot; Spec{" "}
-                          {pct(holdout.final_model_holdout.selective_classification_covered_only.specificity)}
+                          <strong>{pct2(extVal.vtac_test_metrics.specificity)}</strong>{" "}
+                          {fmtCi(extVal.vtac_test_metrics.patient_clustered_95ci_2000boot.specificity_95ci)}
                         </td>
                       </tr>
                       <tr>
-                        <td>Brier Score (uncalibrated) / p95 Extraction Latency</td>
+                        <td>AUROC / Challenge Score</td>
                         <td className="num">
-                          {holdout.final_model_holdout.brier_score.toFixed(4)} &middot;{" "}
-                          {holdout.latency_ms_per_episode.feature_extraction_p95_ms} ms
+                          {extVal.comparator_cinc2015_holdout_vt_only.auroc.toFixed(4)} /{" "}
+                          {extVal.comparator_cinc2015_holdout_vt_only.challenge_2015_score.toFixed(4)}
+                        </td>
+                        <td className="num">
+                          {extVal.vtac_test_metrics.auroc.toFixed(4)} /{" "}
+                          {extVal.vtac_test_metrics.challenge_2015_score.toFixed(4)}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>PPV / NPV</td>
+                        <td className="num">—</td>
+                        <td className="num">
+                          {pct(extVal.vtac_test_metrics.ppv)} / {pct(extVal.vtac_test_metrics.npv)}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Brier (Uncalib.) / Abstention Rate</td>
+                        <td className="num">
+                          {extVal.comparator_cinc2015_holdout_vt_only.brier_score.toFixed(4)} /{" "}
+                          {pct(extVal.comparator_cinc2015_holdout_vt_only.abstention_rate)}
+                        </td>
+                        <td className="num">
+                          {extVal.vtac_test_metrics.brier_score_uncalibrated.toFixed(4)} /{" "}
+                          {pct(extVal.vtac_test_metrics.abstention_rate)} ({extVal.vtac_test_metrics.abstention_count})
                         </td>
                       </tr>
                     </tbody>
                   </table>
-                  <div style={{ fontSize: 11, color: "var(--lab-ink-muted)", marginTop: 6 }}>
-                    {holdout.confidence_interval_note}
+                </div>
+
+                <div>
+                  <ConfusionMatrixBox
+                    title="VTaC v1.1 External Confusion Matrix (226 Patients)"
+                    trueLabel={`True VT (n=${extVal.vtac_test_metrics.true_alarms})`}
+                    falseLabel={`False VT (n=${extVal.vtac_test_metrics.false_alarms})`}
+                    m={extVal.vtac_test_metrics}
+                  />
+                  <div style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)", marginTop: 8 }}>
+                    <strong>Subgroup Transfer Breakdown:</strong> With ABP (n=
+                    {extVal.subgroups_diagnostic.with_abp.episodes}): Sens{" "}
+                    {pct(extVal.subgroups_diagnostic.with_abp.sensitivity)}, Spec{" "}
+                    {pct(extVal.subgroups_diagnostic.with_abp.specificity)}, FN{" "}
+                    {extVal.subgroups_diagnostic.with_abp.fn}. Without ABP (n=
+                    {extVal.subgroups_diagnostic.without_abp.episodes}): Sens{" "}
+                    {pct(extVal.subgroups_diagnostic.without_abp.sensitivity)}, Spec{" "}
+                    {pct(extVal.subgroups_diagnostic.without_abp.specificity)}, FN{" "}
+                    {extVal.subgroups_diagnostic.without_abp.fn}. Confidence intervals clustered by patient record ID
+                    (2,000 bootstrap replicates).
                   </div>
                 </div>
               </div>
@@ -407,115 +566,264 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
           )}
         </section>
 
-        {/* 3. Failure Analysis & Per-Alarm Breakdown */}
-        <div className="lab-grid-2">
-          <section className="lab-card">
+        {/* §3. Clinical Safety & Failure Atlas */}
+        <section id="sec-atlas" className="pub-section">
+          <div className="pub-section-head">
             <h2 className="lab-card-title">
-              <span>2. Failure Analysis &amp; Demonstration Journeys</span>
-              <span className="lab-tag">Post-Eval Inspection</span>
+              <span>&sect;3. Clinical Failure Atlas &amp; Rare-Category Boundaries</span>
+              <span className="lab-tag">Every Holdout FN Audited</span>
             </h2>
+          </div>
 
-            {failure && failure.missed_genuine_alarms_fn.length > 0 && (
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 12, marginBottom: 4 }}>
-                  All 4 Missed Genuine Alarms on Holdout (FN=4 / 141 true alarms):
-                </div>
-                <ul className="lab-list">
-                  {failure.missed_genuine_alarms_fn.map((fn) => (
-                    <li key={fn.record_id}>
-                      <strong>
-                        {fn.record_id} ({fn.alarm_type.replace(/_/g, " ")}, RF score={fn.final_prob.toFixed(3)}):
-                      </strong>{" "}
-                      Best ECG SQI {fn.best_ecg_sqi_10s?.toFixed(2) ?? "—"} ({fn.best_ecg_rate_10s_bpm?.toFixed(0) ?? "—"} bpm)
-                      vs {fn.best_pulsatile_source ?? "Puls"} SQI {fn.best_pulsatile_sqi_10s?.toFixed(2) ?? "—"} (
-                      {fn.best_pulsatile_rate_10s_bpm?.toFixed(0) ?? "—"} bpm).{" "}
-                      {EXPORTED_DEMO_IDS.has(fn.record_id) && (
-                        <button
-                          type="button"
-                          className="lab-action-btn"
-                          onClick={() => onInspectCase(fn.record_id)}
-                        >
-                          Inspect {fn.record_id} &rarr;
+          {atlas ? (
+            <>
+              <div className="atlas-grid">
+                {atlas.missed_genuine_alarms.map((fn) => (
+                  <div key={fn.record_id} className="atlas-case-card">
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <span className="mono" style={{ fontWeight: 700, fontSize: 13 }}>{fn.record_id}</span>{" "}
+                        <span style={{ fontSize: 12, color: "var(--lab-ink-secondary)" }}>
+                          &middot; {fn.alarm_type.replace(/_/g, " ")} ({fn.failure_group})
+                        </span>
+                      </div>
+                      {EXPORTED_CASES.has(fn.record_id) && (
+                        <button type="button" className="lab-action-btn" onClick={() => onInspectCase(fn.record_id)}>
+                          Inspect waveform &rarr;
                         </button>
                       )}
-                    </li>
-                  ))}
-                </ul>
+                    </div>
+                    <div className="mono" style={{ fontSize: 11, color: "#9b1c1c" }}>
+                      Model score {fn.rf_score?.toFixed(3)} (&lt; {fn.threshold}) &rarr; {fn.model_status} &middot; Ground
+                      Truth: {fn.historical_label}
+                    </div>
+                    <div style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)" }}>
+                      <strong>Signals:</strong> ECG ({fn.measurements.ecg_leads}) SQI{" "}
+                      {fn.measurements.best_ecg_sqi_10s?.toFixed(2) ?? "—"} (
+                      {fn.measurements.best_ecg_rate_10s_bpm?.toFixed(0) ?? "—"} bpm, QRS{" "}
+                      {fn.measurements.best_ecg_qrs_width_15s_ms?.toFixed(0) ?? "—"} ms, VF ratio{" "}
+                      {fn.measurements.best_ecg_vf_spectral_ratio_10s?.toFixed(2) ?? "—"}) vs{" "}
+                      {fn.measurements.best_pulsatile_source ?? "Puls"} SQI{" "}
+                      {fn.measurements.best_pulsatile_sqi_10s?.toFixed(2) ?? "—"} (
+                      {fn.measurements.best_pulsatile_rate_10s_bpm?.toFixed(0) ?? "—"} bpm).
+                    </div>
+                    <div style={{ fontSize: 11.5 }}>
+                      <strong>Failure hypothesis:</strong> {fn.failure_hypothesis}
+                    </div>
+                    <div style={{ fontSize: 11, color: "#7a4f01", background: "#fef7e6", padding: "4px 7px", borderRadius: 2 }}>
+                      <strong>Clinical guard principle:</strong> {fn.safety_lesson}
+                    </div>
+                  </div>
+                ))}
               </div>
-            )}
 
-            {demos && demos.examples.length > 0 && (
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 12, marginBottom: 6 }}>
-                  4-Case Holdout Demonstration Journey (Qualitative Only — Not Performance Estimates):
+              <div style={{ marginTop: 12 }}>
+                <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                  Zero-Specificity Extreme Tachycardia False-Alarm Subset (TN=0 / 5 = 0.0%) &nbsp;
+                  <button type="button" className="lab-action-btn" onClick={() => onInspectCase("t383l")}>
+                    Inspect t383l waveform &rarr;
+                  </button>
                 </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {demos.examples.map((ex) => (
-                    <button
-                      key={ex.record_id}
-                      type="button"
-                      className="lab-action-btn"
-                      onClick={() => onInspectCase(ex.record_id)}
-                    >
-                      {ex.record_id}: {ex.alarm_type.replace(/_/g, " ")} ({ex.final_status.split(" ")[0]}) &rarr;
-                    </button>
-                  ))}
+                <p style={{ margin: "0 0 6px 0", fontSize: 12, color: "var(--lab-ink-secondary)" }}>
+                  {atlas.tachycardia_zero_specificity_subset.summary}
+                </p>
+                <div style={{ overflowX: "auto" }}>
+                  <table className="lab-table">
+                    <thead>
+                      <tr>
+                        <th>Record</th>
+                        <th>Output State</th>
+                        <th className="num">RF Score</th>
+                        <th className="num">ECG 10s (SQI)</th>
+                        <th className="num">17-Beat Max</th>
+                        <th className="num">Pulsatile 10s (SQI)</th>
+                        <th>Retention Cause</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {atlas.tachycardia_zero_specificity_subset.cases.map((tc) => (
+                        <tr key={tc.record_id}>
+                          <td className="mono">{tc.record_id}</td>
+                          <td>{tc.model_status}</td>
+                          <td className="num">{tc.rf_score?.toFixed(3) ?? "—"}</td>
+                          <td className="num">
+                            {tc.best_ecg_rate_10s_bpm?.toFixed(0) ?? "—"} ({tc.best_ecg_sqi_10s?.toFixed(2) ?? "—"})
+                          </td>
+                          <td className="num">{tc.best_ecg_max_17beat_30s_bpm?.toFixed(0) ?? "—"}</td>
+                          <td className="num">
+                            {tc.best_pulsatile_source ?? "—"} {tc.best_pulsatile_rate_10s_bpm?.toFixed(0) ?? "—"} (
+                            {tc.best_pulsatile_sqi_10s?.toFixed(2) ?? "—"})
+                          </td>
+                          <td>{tc.why_retained}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            )}
-          </section>
+            </>
+          ) : (
+            failure && <div className="lab-pending-box">Detailed Failure Atlas loading...</div>
+          )}
 
-          <section className="lab-card">
-            <h2 className="lab-card-title">
-              <span>Per-Alarm Holdout Performance</span>
-              <span className="lab-tag">{holdout ? "Holdout *l (n=375)" : "Dev *s"}</span>
-            </h2>
-            <div style={{ overflowX: "auto" }}>
-              <table className="lab-table">
-                <thead>
-                  <tr>
-                    <th>Alarm Category</th>
-                    <th className="num">n</th>
-                    <th className="num">TP / FN</th>
-                    <th className="num">TN / FP</th>
-                    <th className="num">Sens</th>
-                    <th className="num">Spec</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(holdout ? holdout.per_alarm_type : b1.by_alarm_type).map(([alarm, m]) => (
-                    <tr key={alarm}>
-                      <td>{alarm.replace(/_/g, " ")}</td>
-                      <td className="num">{"episodes" in m ? m.episodes : m.records}</td>
-                      <td className="num">
-                        {m.tp} / {m.fn}
-                      </td>
-                      <td className="num">
-                        {m.tn} / {m.fp}
-                      </td>
-                      <td className="num">{pct(m.sensitivity)}</td>
-                      <td className="num">{pct(m.specificity)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          {demos && demos.examples.length > 0 && (
+            <div style={{ marginTop: 10 }}>
+              <div style={{ fontWeight: 600, fontSize: 12, marginBottom: 6 }}>
+                4-Case Holdout Demo Tour (Qualitative Examples — Not Performance Estimates):
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {demos.examples.map((ex) => (
+                  <button key={ex.record_id} type="button" className="lab-action-btn" onClick={() => onInspectCase(ex.record_id)}>
+                    {ex.record_id}: {ex.alarm_type.replace(/_/g, " ")} ({ex.final_status.split(" ")[0]}) &rarr;
+                  </button>
+                ))}
+              </div>
             </div>
-          </section>
-        </div>
+          )}
+        </section>
 
-        {/* 4. Multisignal Ablation & Dev CV */}
-        {phase2 && (
-          <div className="lab-grid-2">
-            <section className="lab-card">
-              <h2 className="lab-card-title">
-                <span>3. Ablation Study: ECG-Only vs. Multisignal</span>
-                <span className="lab-tag">Dev CV Only (*s, n=375)</span>
-              </h2>
+        {/* §4. Signal Resilience Stress Lab */}
+        <section id="sec-resilience" className="pub-section">
+          <div className="pub-section-head">
+            <h2 className="lab-card-title">
+              <span>&sect;4. Synthetic Signal Resilience Stress Benchmark (In-Memory on Holdout *l, n=375)</span>
+              <span className="lab-tag">Frozen Threshold &tau;=0.3736</span>
+            </h2>
+          </div>
+
+          {!resilience ? (
+            <div className="lab-pending-box">Signal Resilience stress suite results pending completion...</div>
+          ) : (
+            <>
+              <p style={{ margin: "0 0 8px 0", fontSize: 12, color: "var(--lab-ink-secondary)" }}>
+                {resilience.disclosure} Measures sensitivity, specificity, newly missed true alarms, abstentions, and{" "}
+                <strong>high-confidence errors</strong> (instances where RF confidence remains high despite corrupted evidence).
+              </p>
+
               <div style={{ overflowX: "auto" }}>
                 <table className="lab-table">
                   <thead>
                     <tr>
-                      <th>Configuration (Identical Dev Splits)</th>
+                      <th>Synthetic Stress Condition (n=375 Holdout)</th>
+                      <th className="num">Sens</th>
+                      <th className="num">Spec</th>
+                      <th className="num">FN</th>
+                      <th className="num">Score</th>
+                      <th className="num">Abstain</th>
+                      <th className="num">Flipped</th>
+                      <th className="num">High-Conf Errors</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {resilience.scenarios.map((s) => (
+                      <tr key={s.mode} style={s.mode === "clean" ? { fontWeight: 600, background: "#eef5fa" } : undefined}>
+                        <td>{s.title}</td>
+                        <td className="num">{pct(s.sensitivity)}</td>
+                        <td className="num">{pct(s.specificity)}</td>
+                        <td className="num">{s.fn}</td>
+                        <td className="num">{s.challenge_2015_score.toFixed(4)}</td>
+                        <td className="num">{s.abstentions} ({pct(s.abstention_rate)})</td>
+                        <td className="num">{s.decisions_changed_vs_clean}</td>
+                        <td className="num">{s.high_confidence_errors}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {activeShowcase && cleanCond && stressCond && (
+                <div className="resilience-compare-box">
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                    <strong>Interactive Original vs. Synthetic Corrupted Signal Explorer</strong>
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      <select
+                        className="lab-select"
+                        aria-label="Select showcase record"
+                        value={selectedResId}
+                        onChange={(e) => setSelectedResId(e.target.value)}
+                      >
+                        {Object.values(resilienceCases ?? {}).map((rc) => (
+                          <option key={rc.record_id} value={rc.record_id}>
+                            {rc.record_id} ({rc.alarm_type.replace(/_/g, " ")})
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        className="lab-select"
+                        aria-label="Select synthetic perturbation"
+                        value={selectedResMode}
+                        onChange={(e) => setSelectedResMode(e.target.value)}
+                      >
+                        {Object.entries(activeShowcase.conditions)
+                          .filter(([k]) => k !== "clean")
+                          .map(([k, v]) => (
+                            <option key={k} value={k}>
+                              {v.title}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="lab-grid-2" style={{ marginTop: 8 }}>
+                    <div>
+                      <div style={{ fontSize: 11.5, marginBottom: 4 }}>
+                        <strong>Original Clean:</strong> {cleanCond.status} (RF score {cleanCond.corroboration_score.toFixed(3)})
+                      </div>
+                      {cleanCond.channels.slice(0, 2).map((ch) => (
+                        <div key={`orig-${ch.name}`} style={{ marginBottom: 4 }}>
+                          <ResilienceSignalCanvas
+                            label={`${ch.name} (Original)`}
+                            samples={ch.samples}
+                            color={ch.name === "ABP" || ch.name === "PLETH" ? "#38bdf8" : "#2ee59d"}
+                            fs={activeShowcase.fs}
+                            startSec={270}
+                            endSec={300}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 11.5, marginBottom: 4 }}>
+                        <strong>Corrupted ({stressCond.title}):</strong> {stressCond.status} (RF score{" "}
+                        {stressCond.corroboration_score.toFixed(3)})
+                      </div>
+                      {stressCond.channels.slice(0, 2).map((ch) => (
+                        <div key={`str-${ch.name}`} style={{ marginBottom: 4 }}>
+                          <ResilienceSignalCanvas
+                            label={`${ch.name} (Corrupted)`}
+                            samples={ch.samples}
+                            color={ch.name === "ABP" || ch.name === "PLETH" ? "#f87171" : "#fbbf24"}
+                            fs={activeShowcase.fs}
+                            startSec={270}
+                            endSec={300}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
+        {/* §5. Development-Only Ablation & Nested CV */}
+        {phase2 && (
+          <section id="sec-ablation" className="pub-section">
+            <div className="pub-section-head">
+              <h2 className="lab-card-title">
+                <span>&sect;5. Development-Only Ablation &amp; 5-Fold Nested CV Candidates (*s, n=375)</span>
+                <span className="lab-tag">Development Split Only</span>
+              </h2>
+            </div>
+
+            <div className="lab-grid-2">
+              <div>
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th>Modality Ablation (Identical Dev Splits)</th>
                       <th className="num">TP / FN</th>
                       <th className="num">Sens</th>
                       <th className="num">Spec</th>
@@ -529,9 +837,7 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                       return (
                         <tr key={k}>
                           <td>{k}</td>
-                          <td className="num">
-                            {m.tp} / {m.fn}
-                          </td>
+                          <td className="num">{m.tp} / {m.fn}</td>
                           <td className="num">{pct(m.sensitivity)}</td>
                           <td className="num">{pct(m.specificity)}</td>
                           <td className="num">{m.challenge_2015_score.toFixed(4)}</td>
@@ -542,23 +848,12 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                   </tbody>
                 </table>
               </div>
-              <p style={{ margin: 0, fontSize: 12, color: "var(--lab-ink-secondary)" }}>
-                <strong>Scope note:</strong> Ablation was measured on 5-fold development CV (<code>*s</code>, n=375),
-                showing zero dev FNs and higher dev specificity (+8.11 pp HistGB, +11.26 pp RF) when adding{" "}
-                <code>PLETH</code>/<code>ABP</code>. Holdout generalizes the frozen multisignal C3b model only.
-              </p>
-            </section>
 
-            <section className="lab-card">
-              <h2 className="lab-card-title">
-                <span>Development CV Candidates (5-Fold Nested CV)</span>
-                <span className="lab-tag">Dev CV Only (*s, n=375)</span>
-              </h2>
-              <div style={{ overflowX: "auto" }}>
+              <div>
                 <table className="lab-table">
                   <thead>
                     <tr>
-                      <th>Candidate</th>
+                      <th>Dev CV Candidate (5-Fold Nested CV)</th>
                       <th className="num">Sens</th>
                       <th className="num">Spec</th>
                       <th className="num">Score</th>
@@ -568,7 +863,7 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                   </thead>
                   <tbody>
                     {phase2Candidates.map(([k, v]) => (
-                      <tr key={k} style={k.startsWith("C3b") ? { fontWeight: 600 } : undefined}>
+                      <tr key={k} style={k.startsWith("C3b") ? { fontWeight: 600, background: "#eef5fa" } : undefined}>
                         <td>{k}</td>
                         <td className="num">{pct(v.overall.sensitivity)}</td>
                         <td className="num">{pct(v.overall.specificity)}</td>
@@ -580,97 +875,82 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                   </tbody>
                 </table>
               </div>
-            </section>
-          </div>
+            </div>
+          </section>
         )}
 
-        {/* 5. Methodology, Dataset Separation & Reproducibility */}
-        <div className="lab-grid-2">
-          <section className="lab-card">
+        {/* §6. CPU Latency Profile & Reproducibility */}
+        <section id="sec-repro" className="pub-section">
+          <div className="pub-section-head">
             <h2 className="lab-card-title">
-              <span>4. Dataset Audit &amp; Split Isolation</span>
-              <span className="lab-tag">PhysioNet v{protocol.dataset.version}</span>
+              <span>&sect;6. Measured CPU Latency, Dataset Provenance &amp; Reproducibility</span>
+              <span className="lab-tag">Verified Checkpoints</span>
             </h2>
-            <div style={{ overflowX: "auto" }}>
+          </div>
+
+          <div className="lab-grid-2">
+            <div>
+              {cpuLat ? (
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th>Stage (Single-Episode CPU, n=375)</th>
+                      <th className="num">Median</th>
+                      <th className="num">Mean</th>
+                      <th className="num">p95</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(cpuLat.stages).map(([stage, st]) => (
+                      <tr key={stage} style={stage.includes("end_to_end") ? { fontWeight: 600 } : undefined}>
+                        <td>{stage.replace(/_/g, " ")}</td>
+                        <td className="num">{st.median_ms.toFixed(2)} ms</td>
+                        <td className="num">{st.mean_ms.toFixed(2)} ms</td>
+                        <td className="num">{st.p95_ms.toFixed(2)} ms</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <div className="lab-pending-box">CPU single-episode latency benchmark pending...</div>
+              )}
+              {cpuLat && (
+                <div style={{ fontSize: 11, color: "var(--lab-ink-muted)", marginTop: 6 }}>
+                  Environment: Python {cpuLat.environment.python_version} &middot; sklearn{" "}
+                  {cpuLat.environment.sklearn_version} &middot; scipy {cpuLat.environment.scipy_version} &middot;{" "}
+                  {cpuLat.environment.logical_cpus} logical CPUs ({cpuLat.environment.os})
+                </div>
+              )}
+            </div>
+
+            <div>
               <table className="lab-table">
                 <tbody>
                   <tr>
-                    <td>Primary Dataset &amp; License</td>
+                    <td>Challenge 2015 Dataset &amp; Split Audit</td>
                     <td className="num">
-                      {protocol.dataset.doi} &middot; {protocol.dataset.license}
+                      {audit.loaded_ok_count}/{audit.total_alarms_rows} ({protocol.splits.development.record_count} dev /{" "}
+                      {protocol.splits.locked_holdout.record_count} holdout)
                     </td>
                   </tr>
                   <tr>
-                    <td>Records Audited / Sampling</td>
-                    <td className="num">
-                      {audit.loaded_ok_count} / {audit.total_alarms_rows} &middot; {protocol.dataset.sampling_rate_hz} Hz
-                      (&le;{protocol.pre_alarm_boundary.max_duration_seconds}s)
-                    </td>
+                    <td>Frozen Model &amp; Threshold</td>
+                    <td className="num">{holdout?.model_metadata.model_id ?? "corcue-hybrid-rf-v1.2.0"} (&tau;=0.3736)</td>
                   </tr>
                   <tr>
-                    <td>Development Split (<code>*s</code>, 300s)</td>
-                    <td className="num">
-                      n={protocol.splits.development.record_count} ({protocol.splits.development.true_alarms}T /{" "}
-                      {protocol.splits.development.false_alarms}F)
-                    </td>
+                    <td>Pipeline Artifact SHA-256</td>
+                    <td className="num">{holdout?.model_metadata.pipeline_sha256.slice(0, 20)}&hellip;</td>
                   </tr>
                   <tr>
-                    <td>Locked Holdout Split (<code>*l</code>, &le;300s)</td>
-                    <td className="num">
-                      n={protocol.splits.locked_holdout.record_count} ({protocol.splits.locked_holdout.true_alarms}T /{" "}
-                      {protocol.splits.locked_holdout.false_alarms}F)
-                    </td>
+                    <td>Licenses (Strictly Separated)</td>
+                    <td className="num">Code: Proposed MIT &middot; Ch2015: ODC-By &middot; VTaC: CC BY-SA 4.0</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p style={{ margin: 0, fontSize: 11.5, color: "var(--lab-ink-secondary)" }}>
-              <strong>Cross-split disclosure:</strong> Milestone 1 audit recorded aggregate <code>*l</code> label counts
-              and 2 header strings (<code>v101l</code>, <code>a103l</code>); zero holdout waveforms were plotted or
-              inspected prior to model freeze.
-            </p>
-          </section>
-
-          <section className="lab-card">
-            <h2 className="lab-card-title">
-              <span>Reproducibility &amp; Frozen Checkpoints</span>
-              <span className="lab-tag">Artifact Integrity</span>
-            </h2>
-            <table className="lab-table">
-              <tbody>
-                <tr>
-                  <td>Frozen Model &amp; Threshold</td>
-                  <td className="num">
-                    {holdout?.model_metadata.model_id ?? "corcue-hybrid-rf-v1.2.0"} &middot; &tau;=
-                    {holdout?.model_metadata.frozen_threshold ?? 0.3736}
-                  </td>
-                </tr>
-                <tr>
-                  <td>Pre-Holdout Freeze Git Commit</td>
-                  <td className="num">a678f73eced3e3576814737e65574881daf271d5</td>
-                </tr>
-                <tr>
-                  <td>Pipeline Artifact SHA-256</td>
-                  <td className="num">
-                    {holdout?.model_metadata.pipeline_sha256.slice(0, 20) ?? "e8f0edaabe0ecf02abaf"}&hellip;
-                  </td>
-                </tr>
-                <tr>
-                  <td>Citation &amp; Attribution</td>
-                  <td className="num">Clifford et al., CinC 2015 · ODC-By v1.0</td>
-                </tr>
-              </tbody>
-            </table>
-            <pre className="lab-code-block">
-              {`.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v\n.\\.venv\\Scripts\\python.exe scripts\\evaluate_holdout.py\n.\\.venv\\Scripts\\uvicorn.exe corcue.api:app --port 8000`}
-            </pre>
-            <div style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)" }}>
-              Portable Python requirements in UTF-8 <code>requirements.txt</code>; exact frozen snapshot preserved in{" "}
-              <code>requirements-pinned.txt</code>.
-            </div>
-          </section>
-        </div>
-      </div>
+          </div>
+        </section>
+      </article>
     </div>
   );
 }

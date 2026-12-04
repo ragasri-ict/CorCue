@@ -485,11 +485,6 @@
     "disclaimer": "Development-only 5-fold Stratified CV (and nested CV for threshold target >=99% genuine-alarm retention). NOT independent clinical validation; held-out 'l' records were not accessed."
   },
   "phase2_dev_experiments": {
-    "split": "development_only_short_375",
-    "feature_schema_version": "1.2.0",
-    "loaded_from_cache": false,
-    "feature_extraction_elapsed_sec": 88.79,
-    "total_experiment_elapsed_sec": 244.75,
     "candidates": {
       "C0_frozen_histgb_v11": {
         "overall": {
@@ -520,86 +515,7 @@
           "auroc": 0.9343,
           "brier_score": 0.1052
         },
-        "fold_thresholds": [
-          0.0878,
-          0.0511,
-          0.0558,
-          0.0853,
-          0.025
-        ],
         "median_threshold": 0.0558,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 23,
-            "tn": 24,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5106,
-            "ppv": 0.3429,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6102,
-            "auroc": 0.9202,
-            "brier_score": 0.0806
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 14,
-            "tn": 5,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.2632,
-            "ppv": 0.65,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6889,
-            "auroc": 0.9534,
-            "brier_score": 0.0891
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9375,
-            "brier_score": 0.0401
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 19,
-            "tn": 9,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3214,
-            "ppv": 0.0952,
-            "npv": 1.0,
-            "challenge_2015_score": 0.3667,
-            "auroc": 0.6964,
-            "brier_score": 0.1215
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 93,
-            "tn": 31,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.25,
-            "ppv": 0.3261,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4497,
-            "auroc": 0.8437,
-            "brier_score": 0.1429
-          }
-        },
         "state_counts": {
           "Corroborating evidence": 306,
           "Discordant evidence \u2014 manual review": 69
@@ -634,86 +550,7 @@
           "auroc": 0.9543,
           "brier_score": 0.0878
         },
-        "fold_thresholds": [
-          0.0691,
-          0.0515,
-          0.0774,
-          0.0547,
-          0.0493
-        ],
         "median_threshold": 0.0547,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 19,
-            "tn": 28,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5957,
-            "ppv": 0.3871,
-            "npv": 1.0,
-            "challenge_2015_score": 0.678,
-            "auroc": 0.9486,
-            "brier_score": 0.0824
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 12,
-            "tn": 7,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3684,
-            "ppv": 0.6842,
-            "npv": 1.0,
-            "challenge_2015_score": 0.7333,
-            "auroc": 0.9575,
-            "brier_score": 0.0834
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9779,
-            "brier_score": 0.0312
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 18,
-            "tn": 10,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3571,
-            "ppv": 0.1,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4,
-            "auroc": 0.8571,
-            "brier_score": 0.0954
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 87,
-            "tn": 37,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.2984,
-            "ppv": 0.3409,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4852,
-            "auroc": 0.9045,
-            "brier_score": 0.1136
-          }
-        },
         "state_counts": {
           "Corroborating evidence": 293,
           "Discordant evidence \u2014 manual review": 82
@@ -748,86 +585,7 @@
           "auroc": 0.9356,
           "brier_score": 0.1394
         },
-        "fold_thresholds": [
-          0.3736,
-          0.3592,
-          0.3746,
-          0.3756,
-          0.3536
-        ],
         "median_threshold": 0.3736,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 20,
-            "tn": 27,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5745,
-            "ppv": 0.375,
-            "npv": 1.0,
-            "challenge_2015_score": 0.661,
-            "auroc": 0.9255,
-            "brier_score": 0.1408
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 11,
-            "tn": 8,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.4211,
-            "ppv": 0.7027,
-            "npv": 1.0,
-            "challenge_2015_score": 0.7556,
-            "auroc": 0.9818,
-            "brier_score": 0.1088
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9816,
-            "brier_score": 0.042
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 18,
-            "tn": 10,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3571,
-            "ppv": 0.1,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4,
-            "auroc": 0.8571,
-            "brier_score": 0.1933
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 59,
-            "tn": 65,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5242,
-            "ppv": 0.4327,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6509,
-            "auroc": 0.8351,
-            "brier_score": 0.179
-          }
-        },
         "state_counts": {
           "Corroborating evidence": 265,
           "Discordant evidence \u2014 manual review": 110
@@ -865,101 +623,7 @@
           "auroc": 0.9543,
           "brier_score": 0.0878
         },
-        "fold_thresholds": [
-          0.0691,
-          0.0515,
-          0.0774,
-          0.0547,
-          0.0493
-        ],
         "median_threshold": 0.0547,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 25,
-            "tn": 22,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.4681,
-            "ppv": 0.3243,
-            "npv": 1.0,
-            "challenge_2015_score": 0.5763,
-            "auroc": 0.9486,
-            "brier_score": 0.0824,
-            "abstention_count": 3,
-            "abstention_rate": 0.0508,
-            "coverage_rate": 0.9492
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 12,
-            "tn": 7,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3684,
-            "ppv": 0.6842,
-            "npv": 1.0,
-            "challenge_2015_score": 0.7333,
-            "auroc": 0.9575,
-            "brier_score": 0.0834,
-            "abstention_count": 1,
-            "abstention_rate": 0.0222,
-            "coverage_rate": 0.9778
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9779,
-            "brier_score": 0.0312,
-            "abstention_count": 6,
-            "abstention_rate": 0.0833,
-            "coverage_rate": 0.9167
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 18,
-            "tn": 10,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3571,
-            "ppv": 0.1,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4,
-            "auroc": 0.8571,
-            "brier_score": 0.0954,
-            "abstention_count": 4,
-            "abstention_rate": 0.1333,
-            "coverage_rate": 0.8667
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 87,
-            "tn": 37,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.2984,
-            "ppv": 0.3409,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4852,
-            "auroc": 0.9045,
-            "brier_score": 0.1136,
-            "abstention_count": 3,
-            "abstention_rate": 0.0178,
-            "coverage_rate": 0.9822
-          }
-        },
         "state_counts": {
           "Corroborating evidence": 282,
           "Discordant evidence \u2014 manual review": 76,
@@ -998,101 +662,7 @@
           "auroc": 0.9356,
           "brier_score": 0.1394
         },
-        "fold_thresholds": [
-          0.3736,
-          0.3592,
-          0.3746,
-          0.3756,
-          0.3536
-        ],
         "median_threshold": 0.3736,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 25,
-            "tn": 22,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.4681,
-            "ppv": 0.3243,
-            "npv": 1.0,
-            "challenge_2015_score": 0.5763,
-            "auroc": 0.9255,
-            "brier_score": 0.1408,
-            "abstention_count": 3,
-            "abstention_rate": 0.0508,
-            "coverage_rate": 0.9492
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 11,
-            "tn": 8,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.4211,
-            "ppv": 0.7027,
-            "npv": 1.0,
-            "challenge_2015_score": 0.7556,
-            "auroc": 0.9818,
-            "brier_score": 0.1088,
-            "abstention_count": 1,
-            "abstention_rate": 0.0222,
-            "coverage_rate": 0.9778
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9816,
-            "brier_score": 0.042,
-            "abstention_count": 6,
-            "abstention_rate": 0.0833,
-            "coverage_rate": 0.9167
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 19,
-            "tn": 9,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3214,
-            "ppv": 0.0952,
-            "npv": 1.0,
-            "challenge_2015_score": 0.3667,
-            "auroc": 0.8571,
-            "brier_score": 0.1933,
-            "abstention_count": 4,
-            "abstention_rate": 0.1333,
-            "coverage_rate": 0.8667
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 59,
-            "tn": 65,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5242,
-            "ppv": 0.4327,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6509,
-            "auroc": 0.8351,
-            "brier_score": 0.179,
-            "abstention_count": 3,
-            "abstention_rate": 0.0178,
-            "coverage_rate": 0.9822
-          }
-        },
         "state_counts": {
           "Corroborating evidence": 254,
           "Discordant evidence \u2014 manual review": 104,
@@ -1102,460 +672,60 @@
     },
     "ablation_ecg_only_vs_multisignal": {
       "histgb_ecg_only": {
-        "overall": {
-          "records": 375,
-          "tp": 151,
-          "fp": 158,
-          "tn": 64,
-          "fn": 2,
-          "sensitivity": 0.9869,
-          "specificity": 0.2883,
-          "ppv": 0.4887,
-          "npv": 0.9697,
-          "challenge_2015_score": 0.5614,
-          "auroc": 0.9207,
-          "brier_score": 0.1185
-        },
-        "at_0_50": {
-          "records": 375,
-          "tp": 128,
-          "fp": 38,
-          "tn": 184,
-          "fn": 25,
-          "sensitivity": 0.8366,
-          "specificity": 0.8288,
-          "ppv": 0.7711,
-          "npv": 0.8804,
-          "challenge_2015_score": 0.6568,
-          "auroc": 0.9207,
-          "brier_score": 0.1185
-        },
-        "fold_thresholds": [
-          0.0146,
-          0.0934,
-          0.0556,
-          0.0607,
-          0.0262
-        ],
-        "median_threshold": 0.0556,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 18,
-            "tn": 29,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.617,
-            "ppv": 0.4,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6949,
-            "auroc": 0.9504,
-            "brier_score": 0.0706
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 16,
-            "tn": 3,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.1579,
-            "ppv": 0.619,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6444,
-            "auroc": 0.9291,
-            "brier_score": 0.0879
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.886,
-            "brier_score": 0.05
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 20,
-            "tn": 8,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.2857,
-            "ppv": 0.0909,
-            "npv": 1.0,
-            "challenge_2015_score": 0.3333,
-            "auroc": 0.6964,
-            "brier_score": 0.1293
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 43,
-            "fp": 100,
-            "tn": 24,
-            "fn": 2,
-            "sensitivity": 0.9556,
-            "specificity": 0.1935,
-            "ppv": 0.3007,
-            "npv": 0.9231,
-            "challenge_2015_score": 0.3785,
-            "auroc": 0.7878,
-            "brier_score": 0.1707
-          }
-        },
-        "state_counts": {
-          "Corroborating evidence": 309,
-          "Discordant evidence \u2014 manual review": 66
-        }
+        "records": 375,
+        "tp": 151,
+        "fp": 158,
+        "tn": 64,
+        "fn": 2,
+        "sensitivity": 0.9869,
+        "specificity": 0.2883,
+        "ppv": 0.4887,
+        "npv": 0.9697,
+        "challenge_2015_score": 0.5614,
+        "auroc": 0.9207,
+        "brier_score": 0.1185
       },
       "histgb_multisignal": {
-        "overall": {
-          "records": 375,
-          "tp": 153,
-          "fp": 140,
-          "tn": 82,
-          "fn": 0,
-          "sensitivity": 1.0,
-          "specificity": 0.3694,
-          "ppv": 0.5222,
-          "npv": 1.0,
-          "challenge_2015_score": 0.6267,
-          "auroc": 0.9543,
-          "brier_score": 0.0878
-        },
-        "at_0_50": {
-          "records": 375,
-          "tp": 137,
-          "fp": 28,
-          "tn": 194,
-          "fn": 16,
-          "sensitivity": 0.8954,
-          "specificity": 0.8739,
-          "ppv": 0.8303,
-          "npv": 0.9238,
-          "challenge_2015_score": 0.754,
-          "auroc": 0.9543,
-          "brier_score": 0.0878
-        },
-        "fold_thresholds": [
-          0.0691,
-          0.0515,
-          0.0774,
-          0.0547,
-          0.0493
-        ],
-        "median_threshold": 0.0547,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 19,
-            "tn": 28,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5957,
-            "ppv": 0.3871,
-            "npv": 1.0,
-            "challenge_2015_score": 0.678,
-            "auroc": 0.9486,
-            "brier_score": 0.0824
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 12,
-            "tn": 7,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3684,
-            "ppv": 0.6842,
-            "npv": 1.0,
-            "challenge_2015_score": 0.7333,
-            "auroc": 0.9575,
-            "brier_score": 0.0834
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9779,
-            "brier_score": 0.0312
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 18,
-            "tn": 10,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3571,
-            "ppv": 0.1,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4,
-            "auroc": 0.8571,
-            "brier_score": 0.0954
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 87,
-            "tn": 37,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.2984,
-            "ppv": 0.3409,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4852,
-            "auroc": 0.9045,
-            "brier_score": 0.1136
-          }
-        },
-        "state_counts": {
-          "Corroborating evidence": 293,
-          "Discordant evidence \u2014 manual review": 82
-        }
+        "records": 375,
+        "tp": 153,
+        "fp": 140,
+        "tn": 82,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.3694,
+        "ppv": 0.5222,
+        "npv": 1.0,
+        "challenge_2015_score": 0.6267,
+        "auroc": 0.9543,
+        "brier_score": 0.0878
       },
       "rf_ecg_only": {
-        "overall": {
-          "records": 375,
-          "tp": 152,
-          "fp": 137,
-          "tn": 85,
-          "fn": 1,
-          "sensitivity": 0.9935,
-          "specificity": 0.3829,
-          "ppv": 0.526,
-          "npv": 0.9884,
-          "challenge_2015_score": 0.6253,
-          "auroc": 0.9221,
-          "brier_score": 0.1366
-        },
-        "at_0_50": {
-          "records": 375,
-          "tp": 136,
-          "fp": 50,
-          "tn": 172,
-          "fn": 17,
-          "sensitivity": 0.8889,
-          "specificity": 0.7748,
-          "ppv": 0.7312,
-          "npv": 0.9101,
-          "challenge_2015_score": 0.6953,
-          "auroc": 0.9221,
-          "brier_score": 0.1366
-        },
-        "fold_thresholds": [
-          0.265,
-          0.2908,
-          0.2927,
-          0.3697,
-          0.2528
-        ],
-        "median_threshold": 0.2908,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 18,
-            "tn": 29,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.617,
-            "ppv": 0.4,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6949,
-            "auroc": 0.9379,
-            "brier_score": 0.1129
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 16,
-            "tn": 3,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.1579,
-            "ppv": 0.619,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6444,
-            "auroc": 0.9656,
-            "brier_score": 0.1195
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9081,
-            "brier_score": 0.039
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 19,
-            "tn": 9,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3214,
-            "ppv": 0.0952,
-            "npv": 1.0,
-            "challenge_2015_score": 0.3667,
-            "auroc": 0.6786,
-            "brier_score": 0.1925
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 44,
-            "fp": 80,
-            "tn": 44,
-            "fn": 1,
-            "sensitivity": 0.9778,
-            "specificity": 0.3548,
-            "ppv": 0.3548,
-            "npv": 0.9778,
-            "challenge_2015_score": 0.5087,
-            "auroc": 0.7977,
-            "brier_score": 0.1811
-          }
-        },
-        "state_counts": {
-          "Corroborating evidence": 289,
-          "Discordant evidence \u2014 manual review": 86
-        }
+        "records": 375,
+        "tp": 152,
+        "fp": 137,
+        "tn": 85,
+        "fn": 1,
+        "sensitivity": 0.9935,
+        "specificity": 0.3829,
+        "ppv": 0.526,
+        "npv": 0.9884,
+        "challenge_2015_score": 0.6253,
+        "auroc": 0.9221,
+        "brier_score": 0.1366
       },
       "rf_multisignal": {
-        "overall": {
-          "records": 375,
-          "tp": 153,
-          "fp": 112,
-          "tn": 110,
-          "fn": 0,
-          "sensitivity": 1.0,
-          "specificity": 0.4955,
-          "ppv": 0.5774,
-          "npv": 1.0,
-          "challenge_2015_score": 0.7013,
-          "auroc": 0.9356,
-          "brier_score": 0.1394
-        },
-        "at_0_50": {
-          "records": 375,
-          "tp": 142,
-          "fp": 55,
-          "tn": 167,
-          "fn": 11,
-          "sensitivity": 0.9281,
-          "specificity": 0.7523,
-          "ppv": 0.7208,
-          "npv": 0.9382,
-          "challenge_2015_score": 0.7375,
-          "auroc": 0.9356,
-          "brier_score": 0.1394
-        },
-        "fold_thresholds": [
-          0.3736,
-          0.3592,
-          0.3746,
-          0.3756,
-          0.3536
-        ],
-        "median_threshold": 0.3736,
-        "by_alarm_type": {
-          "Asystole": {
-            "records": 59,
-            "tp": 12,
-            "fp": 20,
-            "tn": 27,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5745,
-            "ppv": 0.375,
-            "npv": 1.0,
-            "challenge_2015_score": 0.661,
-            "auroc": 0.9255,
-            "brier_score": 0.1408
-          },
-          "Bradycardia": {
-            "records": 45,
-            "tp": 26,
-            "fp": 11,
-            "tn": 8,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.4211,
-            "ppv": 0.7027,
-            "npv": 1.0,
-            "challenge_2015_score": 0.7556,
-            "auroc": 0.9818,
-            "brier_score": 0.1088
-          },
-          "Tachycardia": {
-            "records": 72,
-            "tp": 68,
-            "fp": 4,
-            "tn": 0,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.0,
-            "ppv": 0.9444,
-            "npv": 0.0,
-            "challenge_2015_score": 0.9444,
-            "auroc": 0.9816,
-            "brier_score": 0.042
-          },
-          "Ventricular_Flutter_Fib": {
-            "records": 30,
-            "tp": 2,
-            "fp": 18,
-            "tn": 10,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.3571,
-            "ppv": 0.1,
-            "npv": 1.0,
-            "challenge_2015_score": 0.4,
-            "auroc": 0.8571,
-            "brier_score": 0.1933
-          },
-          "Ventricular_Tachycardia": {
-            "records": 169,
-            "tp": 45,
-            "fp": 59,
-            "tn": 65,
-            "fn": 0,
-            "sensitivity": 1.0,
-            "specificity": 0.5242,
-            "ppv": 0.4327,
-            "npv": 1.0,
-            "challenge_2015_score": 0.6509,
-            "auroc": 0.8351,
-            "brier_score": 0.179
-          }
-        },
-        "state_counts": {
-          "Corroborating evidence": 265,
-          "Discordant evidence \u2014 manual review": 110
-        }
+        "records": 375,
+        "tp": 153,
+        "fp": 112,
+        "tn": 110,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.4955,
+        "ppv": 0.5774,
+        "npv": 1.0,
+        "challenge_2015_score": 0.7013,
+        "auroc": 0.9356,
+        "brier_score": 0.1394
       }
     }
   },
@@ -2243,101 +1413,7 @@
   },
   "model_metadata": {
     "model_id": "corcue-hybrid-rf-v1.2.0",
-    "selected_candidate": "C3b_hybrid_gated_rf_v12",
-    "frozen_at_utc": "2026-12-04T15:18:33.861768+00:00",
-    "pre_alarm_boundary_seconds": 300.0,
     "feature_schema_version": "1.2.0",
-    "feature_definitions": {
-      "numeric_columns": [
-        "ecg_lead_count",
-        "best_ecg_sqi_10s",
-        "best_ecg_sqi_30s",
-        "best_ecg_sqi_60s",
-        "best_ecg_rate_10s_bpm",
-        "best_ecg_rate_30s_bpm",
-        "best_ecg_rate_60s_bpm",
-        "best_ecg_rate_delta_10v60_bpm",
-        "best_ecg_min_5beat_10s_bpm",
-        "best_ecg_min_5beat_30s_bpm",
-        "best_ecg_max_17beat_30s_bpm",
-        "best_ecg_max_17beat_60s_bpm",
-        "best_ecg_max_pause_10s_sec",
-        "best_ecg_max_pause_30s_sec",
-        "best_ecg_rr_cv_30s",
-        "best_ecg_rmssd_30s_ms",
-        "best_ecg_vf_spectral_ratio_10s",
-        "best_ecg_flatline_10s",
-        "best_ecg_clipping_10s",
-        "ecg_min_lead_max_pause_15s_sec",
-        "ecg_max_lead_max_pause_15s_sec",
-        "ecg_lead_sqi_diff_15s",
-        "ecg_lead_rate_diff_15s_bpm",
-        "ecg_second_lead_max_17beat_30s_bpm",
-        "best_ecg_qrs_width_15s_ms",
-        "best_ecg_hf_spike_ratio_15s",
-        "best_ecg_crest_factor_15s",
-        "best_ecg_morph_shift_onset_vs_base",
-        "best_ecg_nan_frac_15s",
-        "usable_pulsatile_10s_count",
-        "usable_pulsatile_30s_count",
-        "pleth_sqi_10s",
-        "pleth_sqi_30s",
-        "pleth_sqi_60s",
-        "pleth_rate_10s_bpm",
-        "pleth_rate_30s_bpm",
-        "pleth_rate_60s_bpm",
-        "pleth_max_pause_10s_sec",
-        "pleth_max_pause_30s_sec",
-        "pleth_flatline_10s",
-        "pleth_clipping_10s",
-        "pleth_min4s_amp_ratio_15vbase",
-        "abp_sqi_10s",
-        "abp_sqi_30s",
-        "abp_sqi_60s",
-        "abp_rate_10s_bpm",
-        "abp_rate_30s_bpm",
-        "abp_rate_60s_bpm",
-        "abp_max_pause_10s_sec",
-        "abp_max_pause_30s_sec",
-        "abp_systolic_10s_mmhg",
-        "abp_pulse_pressure_10s_mmhg",
-        "abp_pulse_pressure_60s_mmhg",
-        "abp_pp_ratio_10v60",
-        "abp_min4s_pp_ratio_15vbase",
-        "abp_flatline_10s",
-        "abp_clipping_10s",
-        "best_pulsatile_sqi_10s",
-        "best_pulsatile_sqi_30s",
-        "best_pulsatile_rate_10s_bpm",
-        "best_pulsatile_rate_30s_bpm",
-        "best_pulsatile_rate_60s_bpm",
-        "best_pulsatile_rate_delta_10v60_bpm",
-        "best_pulsatile_max_pause_10s_sec",
-        "best_pulsatile_max_pause_15s_sec",
-        "best_pulsatile_max_pause_30s_sec",
-        "best_pulsatile_flatline_10s",
-        "best_pulsatile_nan_frac_15s",
-        "ecg_pulsatile_rate_diff_10s_bpm",
-        "ecg_pulsatile_rate_diff_30s_bpm",
-        "ecg_pulsatile_sqi_diff_15s",
-        "abp_pleth_rate_diff_30s_bpm"
-      ],
-      "bool_columns": [
-        "pleth_present",
-        "abp_present"
-      ],
-      "categorical_columns": [
-        "alarm_type"
-      ],
-      "alarm_categories": [
-        "Asystole",
-        "Bradycardia",
-        "Tachycardia",
-        "Ventricular_Flutter_Fib",
-        "Ventricular_Tachycardia"
-      ],
-      "total_raw_features": 75
-    },
     "decision_policy": {
       "policy_module": "corcue.policy.apply_hybrid_policy",
       "enable_quality_gate": true,
@@ -2362,84 +1438,6 @@
         "Discordant evidence \u2014 manual review": 0
       }
     },
-    "hyperparameters": {
-      "classifier": "RandomForestClassifier",
-      "n_estimators": 250,
-      "max_depth": 8,
-      "min_samples_leaf": 4,
-      "class_weight": {
-        "0": 1.0,
-        "1": 3.0
-      },
-      "random_state": 42,
-      "imputer": "SimpleImputer(strategy='median', add_indicator=True)",
-      "scaler": "StandardScaler()",
-      "encoder": "OneHotEncoder(fixed_categories=ALARM_CATEGORIES)"
-    },
-    "c0_comparator": {
-      "model_id": "c0-histgb-v1.1.0",
-      "frozen_threshold": 0.0558,
-      "numeric_columns": [
-        "ecg_lead_count",
-        "best_ecg_sqi_10s",
-        "best_ecg_sqi_30s",
-        "best_ecg_sqi_60s",
-        "best_ecg_rate_10s_bpm",
-        "best_ecg_rate_30s_bpm",
-        "best_ecg_rate_60s_bpm",
-        "best_ecg_rate_delta_10v60_bpm",
-        "best_ecg_min_5beat_10s_bpm",
-        "best_ecg_min_5beat_30s_bpm",
-        "best_ecg_max_17beat_30s_bpm",
-        "best_ecg_max_17beat_60s_bpm",
-        "best_ecg_max_pause_10s_sec",
-        "best_ecg_max_pause_30s_sec",
-        "best_ecg_rr_cv_30s",
-        "best_ecg_rmssd_30s_ms",
-        "best_ecg_vf_spectral_ratio_10s",
-        "best_ecg_flatline_10s",
-        "best_ecg_clipping_10s",
-        "usable_pulsatile_10s_count",
-        "usable_pulsatile_30s_count",
-        "pleth_sqi_10s",
-        "pleth_sqi_30s",
-        "pleth_sqi_60s",
-        "pleth_rate_10s_bpm",
-        "pleth_rate_30s_bpm",
-        "pleth_rate_60s_bpm",
-        "pleth_max_pause_10s_sec",
-        "pleth_max_pause_30s_sec",
-        "pleth_flatline_10s",
-        "pleth_clipping_10s",
-        "abp_sqi_10s",
-        "abp_sqi_30s",
-        "abp_sqi_60s",
-        "abp_rate_10s_bpm",
-        "abp_rate_30s_bpm",
-        "abp_rate_60s_bpm",
-        "abp_max_pause_10s_sec",
-        "abp_max_pause_30s_sec",
-        "abp_systolic_10s_mmhg",
-        "abp_pulse_pressure_10s_mmhg",
-        "abp_pulse_pressure_60s_mmhg",
-        "abp_pp_ratio_10v60",
-        "abp_flatline_10s",
-        "abp_clipping_10s",
-        "best_pulsatile_sqi_10s",
-        "best_pulsatile_sqi_30s",
-        "best_pulsatile_rate_10s_bpm",
-        "best_pulsatile_rate_30s_bpm",
-        "best_pulsatile_rate_60s_bpm",
-        "best_pulsatile_rate_delta_10v60_bpm",
-        "best_pulsatile_max_pause_10s_sec",
-        "best_pulsatile_max_pause_30s_sec",
-        "best_pulsatile_flatline_10s",
-        "ecg_pulsatile_rate_diff_10s_bpm",
-        "ecg_pulsatile_rate_diff_30s_bpm",
-        "abp_pleth_rate_diff_30s_bpm"
-      ],
-      "pipeline_sha256": "8222806a8adaeb31e5afa3fccca1d686a52c41bbd022796ca68921089870f220"
-    },
     "provenance": {
       "git_commit_before_freeze": "HEAD",
       "protocol_sha256": "0289d6b0112319b6d50f31bff8451db66d8468a3c95bee32cdf3d8b7d43bcd1b",
@@ -2455,6 +1453,1322 @@
         "scikit_learn": "1.9.1",
         "wfdb": "5.17.0",
         "joblib": "1.6.0"
+      }
+    }
+  },
+  "baselines_comparison": {
+    "generated_at_utc": "2026-12-04T18:05:52Z",
+    "elapsed_sec": 14.58,
+    "official_sample_adaptation": {
+      "name": "Challenge 2015 Sample Entry (Li & Silva 2015 v0.5, Python Adaptation)",
+      "attribution": "PhysioNet/CinC Challenge 2015 official sample entry (Qiao Li & Ikaro Silva, GNU GPL v3.0).",
+      "protocol_enforced": "Strictly <= 300.0s (final 16s [284, 300]s @ 250 Hz, zero post-alarm samples).",
+      "implementation_differences": [
+        "Runs at native 250 Hz with CorCue SciPy bandpass & peak detection instead of MATLAB 125 Hz resample + wabp.m.",
+        "Uses CorCue beat-template correlation SQI (>= 0.90) + ABP PP >= 20 mmHg rather than MATLAB jSQI.m / ppgSQI.m.",
+        "Evaluated strictly on separated dev (*s, n=375) and locked holdout (*l, n=375) without comparing directly to hidden Challenge test leaderboard."
+      ],
+      "development_375": {
+        "episodes": 375,
+        "tp": 115,
+        "fp": 111,
+        "tn": 111,
+        "fn": 38,
+        "sensitivity": 0.7516,
+        "sensitivity_95ci": [
+          0.6776,
+          0.8134
+        ],
+        "specificity": 0.5,
+        "specificity_95ci": [
+          0.4348,
+          0.5652
+        ],
+        "ppv": 0.5088,
+        "npv": 0.745,
+        "challenge_2015_score": 0.4288,
+        "by_alarm_type": {
+          "Asystole": {
+            "episodes": 59,
+            "tp": 6,
+            "fp": 6,
+            "tn": 41,
+            "fn": 6,
+            "sensitivity": 0.5,
+            "specificity": 0.8723
+          },
+          "Bradycardia": {
+            "episodes": 45,
+            "tp": 21,
+            "fp": 1,
+            "tn": 18,
+            "fn": 5,
+            "sensitivity": 0.8077,
+            "specificity": 0.9474
+          },
+          "Tachycardia": {
+            "episodes": 72,
+            "tp": 44,
+            "fp": 1,
+            "tn": 3,
+            "fn": 24,
+            "sensitivity": 0.6471,
+            "specificity": 0.75
+          },
+          "Ventricular_Flutter_Fib": {
+            "episodes": 30,
+            "tp": 1,
+            "fp": 8,
+            "tn": 20,
+            "fn": 1,
+            "sensitivity": 0.5,
+            "specificity": 0.7143
+          },
+          "Ventricular_Tachycardia": {
+            "episodes": 169,
+            "tp": 43,
+            "fp": 95,
+            "tn": 29,
+            "fn": 2,
+            "sensitivity": 0.9556,
+            "specificity": 0.2339
+          }
+        }
+      },
+      "locked_holdout_375": {
+        "episodes": 375,
+        "tp": 102,
+        "fp": 119,
+        "tn": 115,
+        "fn": 39,
+        "sensitivity": 0.7234,
+        "sensitivity_95ci": [
+          0.6444,
+          0.7906
+        ],
+        "specificity": 0.4915,
+        "specificity_95ci": [
+          0.4281,
+          0.5551
+        ],
+        "ppv": 0.4615,
+        "npv": 0.7468,
+        "challenge_2015_score": 0.4087,
+        "by_alarm_type": {
+          "Asystole": {
+            "episodes": 63,
+            "tp": 4,
+            "fp": 7,
+            "tn": 46,
+            "fn": 6,
+            "sensitivity": 0.4,
+            "specificity": 0.8679
+          },
+          "Bradycardia": {
+            "episodes": 44,
+            "tp": 17,
+            "fp": 8,
+            "tn": 16,
+            "fn": 3,
+            "sensitivity": 0.85,
+            "specificity": 0.6667
+          },
+          "Tachycardia": {
+            "episodes": 68,
+            "tp": 36,
+            "fp": 2,
+            "tn": 3,
+            "fn": 27,
+            "sensitivity": 0.5714,
+            "specificity": 0.6
+          },
+          "Ventricular_Flutter_Fib": {
+            "episodes": 28,
+            "tp": 1,
+            "fp": 5,
+            "tn": 19,
+            "fn": 3,
+            "sensitivity": 0.25,
+            "specificity": 0.7917
+          },
+          "Ventricular_Tachycardia": {
+            "episodes": 172,
+            "tp": 44,
+            "fp": 97,
+            "tn": 31,
+            "fn": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.2422
+          }
+        }
+      }
+    },
+    "development_split_comparison_n375": {
+      "baseline_0_all_genuine": {
+        "records": 375,
+        "tp": 153,
+        "fp": 222,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "challenge_2015_score": 0.408
+      },
+      "baseline_1_deterministic_rule": {
+        "records": 375,
+        "tp": 146,
+        "fp": 119,
+        "tn": 103,
+        "fn": 7,
+        "sensitivity": 0.9542,
+        "specificity": 0.464,
+        "challenge_2015_score": 0.6179
+      },
+      "challenge_2015_official_sample_python_adapt": {
+        "episodes": 375,
+        "tp": 115,
+        "fp": 111,
+        "tn": 111,
+        "fn": 38,
+        "sensitivity": 0.7516,
+        "sensitivity_95ci": [
+          0.6776,
+          0.8134
+        ],
+        "specificity": 0.5,
+        "specificity_95ci": [
+          0.4348,
+          0.5652
+        ],
+        "ppv": 0.5088,
+        "npv": 0.745,
+        "challenge_2015_score": 0.4288,
+        "by_alarm_type": {
+          "Asystole": {
+            "episodes": 59,
+            "tp": 6,
+            "fp": 6,
+            "tn": 41,
+            "fn": 6,
+            "sensitivity": 0.5,
+            "specificity": 0.8723
+          },
+          "Bradycardia": {
+            "episodes": 45,
+            "tp": 21,
+            "fp": 1,
+            "tn": 18,
+            "fn": 5,
+            "sensitivity": 0.8077,
+            "specificity": 0.9474
+          },
+          "Tachycardia": {
+            "episodes": 72,
+            "tp": 44,
+            "fp": 1,
+            "tn": 3,
+            "fn": 24,
+            "sensitivity": 0.6471,
+            "specificity": 0.75
+          },
+          "Ventricular_Flutter_Fib": {
+            "episodes": 30,
+            "tp": 1,
+            "fp": 8,
+            "tn": 20,
+            "fn": 1,
+            "sensitivity": 0.5,
+            "specificity": 0.7143
+          },
+          "Ventricular_Tachycardia": {
+            "episodes": 169,
+            "tp": 43,
+            "fp": 95,
+            "tn": 29,
+            "fn": 2,
+            "sensitivity": 0.9556,
+            "specificity": 0.2339
+          }
+        }
+      },
+      "baseline_2_logreg_dev_cv": {
+        "records": 375,
+        "tp": 150,
+        "fp": 143,
+        "tn": 79,
+        "fn": 3,
+        "sensitivity": 0.9804,
+        "specificity": 0.3559,
+        "challenge_2015_score": 0.5917
+      },
+      "ablation_histgb_ecg_only": {
+        "records": 375,
+        "tp": 151,
+        "fp": 158,
+        "tn": 64,
+        "fn": 2,
+        "sensitivity": 0.9869,
+        "specificity": 0.2883,
+        "ppv": 0.4887,
+        "npv": 0.9697,
+        "challenge_2015_score": 0.5614,
+        "auroc": 0.9207,
+        "brier_score": 0.1185
+      },
+      "ablation_histgb_multisignal": {
+        "records": 375,
+        "tp": 153,
+        "fp": 140,
+        "tn": 82,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.3694,
+        "ppv": 0.5222,
+        "npv": 1.0,
+        "challenge_2015_score": 0.6267,
+        "auroc": 0.9543,
+        "brier_score": 0.0878
+      },
+      "ablation_rf_ecg_only": {
+        "records": 375,
+        "tp": 152,
+        "fp": 137,
+        "tn": 85,
+        "fn": 1,
+        "sensitivity": 0.9935,
+        "specificity": 0.3829,
+        "ppv": 0.526,
+        "npv": 0.9884,
+        "challenge_2015_score": 0.6253,
+        "auroc": 0.9221,
+        "brier_score": 0.1366
+      },
+      "ablation_rf_multisignal": {
+        "records": 375,
+        "tp": 153,
+        "fp": 112,
+        "tn": 110,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.4955,
+        "ppv": 0.5774,
+        "npv": 1.0,
+        "challenge_2015_score": 0.7013,
+        "auroc": 0.9356,
+        "brier_score": 0.1394
+      },
+      "frozen_corcue_c3b_dev_cv": {
+        "records": 375,
+        "tp": 153,
+        "fp": 118,
+        "tn": 104,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.4685,
+        "ppv": 0.5646,
+        "npv": 1.0,
+        "challenge_2015_score": 0.6853,
+        "auroc": 0.9356,
+        "brier_score": 0.1394,
+        "abstention_count": 17,
+        "abstention_rate": 0.0453,
+        "coverage_rate": 0.9547
+      }
+    },
+    "holdout_split_comparison_n375": {
+      "baseline_0_all_genuine": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 141,
+        "fp": 234,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "ppv": 0.376,
+        "npv": 0.0,
+        "challenge_2015_score": 0.376,
+        "false_alarms_flagged_per_100": 0.0,
+        "genuine_alarms_missed_per_100": 0.0
+      },
+      "baseline_1_deterministic_rule": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 127,
+        "fp": 130,
+        "tn": 104,
+        "fn": 14,
+        "sensitivity": 0.9007,
+        "specificity": 0.4444,
+        "ppv": 0.4942,
+        "npv": 0.8814,
+        "challenge_2015_score": 0.536,
+        "false_alarms_flagged_per_100": 44.44,
+        "genuine_alarms_missed_per_100": 9.93
+      },
+      "challenge_2015_official_sample_python_adapt": {
+        "episodes": 375,
+        "tp": 102,
+        "fp": 119,
+        "tn": 115,
+        "fn": 39,
+        "sensitivity": 0.7234,
+        "sensitivity_95ci": [
+          0.6444,
+          0.7906
+        ],
+        "specificity": 0.4915,
+        "specificity_95ci": [
+          0.4281,
+          0.5551
+        ],
+        "ppv": 0.4615,
+        "npv": 0.7468,
+        "challenge_2015_score": 0.4087,
+        "by_alarm_type": {
+          "Asystole": {
+            "episodes": 63,
+            "tp": 4,
+            "fp": 7,
+            "tn": 46,
+            "fn": 6,
+            "sensitivity": 0.4,
+            "specificity": 0.8679
+          },
+          "Bradycardia": {
+            "episodes": 44,
+            "tp": 17,
+            "fp": 8,
+            "tn": 16,
+            "fn": 3,
+            "sensitivity": 0.85,
+            "specificity": 0.6667
+          },
+          "Tachycardia": {
+            "episodes": 68,
+            "tp": 36,
+            "fp": 2,
+            "tn": 3,
+            "fn": 27,
+            "sensitivity": 0.5714,
+            "specificity": 0.6
+          },
+          "Ventricular_Flutter_Fib": {
+            "episodes": 28,
+            "tp": 1,
+            "fp": 5,
+            "tn": 19,
+            "fn": 3,
+            "sensitivity": 0.25,
+            "specificity": 0.7917
+          },
+          "Ventricular_Tachycardia": {
+            "episodes": 172,
+            "tp": 44,
+            "fp": 97,
+            "tn": 31,
+            "fn": 0,
+            "sensitivity": 1.0,
+            "specificity": 0.2422
+          }
+        }
+      },
+      "c0_frozen_histgb_v11": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 139,
+        "fp": 163,
+        "tn": 71,
+        "fn": 2,
+        "sensitivity": 0.9858,
+        "specificity": 0.3034,
+        "ppv": 0.4603,
+        "npv": 0.9726,
+        "challenge_2015_score": 0.5483,
+        "false_alarms_flagged_per_100": 30.34,
+        "genuine_alarms_missed_per_100": 1.42,
+        "auroc": 0.9146,
+        "brier_score": 0.123,
+        "ci_95_episode_level": {
+          "sensitivity_95ci": [
+            0.9498,
+            0.9961
+          ],
+          "specificity_95ci": [
+            0.2481,
+            0.3651
+          ],
+          "ppv_95ci": [
+            0.4049,
+            0.5166
+          ],
+          "npv_95ci": [
+            0.9055,
+            0.9925
+          ],
+          "challenge_2015_score_95ci": [
+            0.4935,
+            0.6042
+          ],
+          "auroc_95ci": [
+            0.884,
+            0.9426
+          ]
+        }
+      },
+      "frozen_corcue_c3b_v12": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 137,
+        "fp": 116,
+        "tn": 118,
+        "fn": 4,
+        "sensitivity": 0.9716,
+        "specificity": 0.5043,
+        "ppv": 0.5415,
+        "npv": 0.9672,
+        "challenge_2015_score": 0.6522,
+        "false_alarms_flagged_per_100": 50.43,
+        "genuine_alarms_missed_per_100": 2.84,
+        "auroc": 0.926,
+        "brier_score": 0.1434,
+        "abstention_count": 12,
+        "abstention_rate": 0.032,
+        "coverage_rate": 0.968,
+        "ci_95_episode_level": {
+          "sensitivity_95ci": [
+            0.9293,
+            0.9889
+          ],
+          "specificity_95ci": [
+            0.4407,
+            0.5677
+          ],
+          "ppv_95ci": [
+            0.4799,
+            0.6018
+          ],
+          "npv_95ci": [
+            0.9187,
+            0.9872
+          ],
+          "challenge_2015_score_95ci": [
+            0.5955,
+            0.7054
+          ],
+          "auroc_95ci": [
+            0.9014,
+            0.9503
+          ],
+          "abstention_rate_95ci": [
+            0.0184,
+            0.0551
+          ]
+        },
+        "selective_classification_covered_only": {
+          "covered_episodes": 363,
+          "excluded_abstentions": 12,
+          "tp": 130,
+          "fp": 111,
+          "tn": 118,
+          "fn": 4,
+          "sensitivity": 0.9701,
+          "specificity": 0.5153
+        },
+        "state_distribution": {
+          "Corroborating evidence": 241,
+          "Discordant evidence \u2014 manual review": 122,
+          "Insufficient evidence \u2014 manual review": 12
+        }
+      }
+    }
+  },
+  "external_validation": {
+    "evaluation_type": "Retrospective External Multi-Hospital Transfer Evaluation (NOT prospective clinical validation)",
+    "generated_at_utc": "2026-12-04T18:28:50Z",
+    "elapsed_sec": 135.3,
+    "dataset": {
+      "name": "PhysioNet VTaC: A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors",
+      "version": "1.1",
+      "doi": "10.13026/jg2e-tf67",
+      "license": "CC BY-SA 4.0",
+      "hospitals": "Three US hospitals; three bedside monitor manufacturers (Lehman et al., NeurIPS 2023)",
+      "source_path": "https://physionet.org/content/vtac/1.1/",
+      "non_overlap_evidence": "Lehman et al. (NeurIPS 2023) establish independent US multi-hospital cohort non-overlapping with PhysioNet Challenge 2015"
+    },
+    "split": "official_test",
+    "model_metadata": {
+      "model_id": "corcue-hybrid-rf-v1.2.0",
+      "frozen_threshold": 0.3736,
+      "pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc"
+    },
+    "predeclared_adapter": {
+      "pre_alarm_boundary_seconds": 300.0,
+      "max_samples": 75000,
+      "expected_sampling_rate_hz": 250.0,
+      "alarm_category_forced": "Ventricular_Tachycardia",
+      "channel_name_aliases": {
+        "PPG": "PLETH",
+        "PLETH": "PLETH",
+        "ABP": "ABP",
+        "ART": "ABP"
+      },
+      "ecg_lead_selection_priority": [
+        "II",
+        "V",
+        "V1",
+        "V2",
+        "V5",
+        "I",
+        "III",
+        "AVR",
+        "AVL",
+        "AVF",
+        "V3",
+        "V4",
+        "V6",
+        "MCL"
+      ],
+      "max_ecg_leads_selected": 2,
+      "adapter_rationale": "Preserves Challenge 2015 dual-lead training schema (ecg_lead_count <= 2, prioritizing II and V) strictly deterministically without inspecting waveform SQI, ground-truth labels, or model predictions."
+    },
+    "accounting": {
+      "episodes_attempted": 482,
+      "episodes_loaded": 482,
+      "load_failures": 0,
+      "feature_extraction_failures": 0,
+      "patient_records_unique": 226,
+      "observed_fs_hz": [
+        250.0
+      ],
+      "observed_raw_sig_lengths": [
+        90000
+      ],
+      "raw_ecg_leads_distribution": {
+        "3": 331,
+        "4": 138,
+        "7": 8,
+        "12": 5
+      },
+      "failure_log": []
+    },
+    "vtac_test_metrics": {
+      "episodes": 482,
+      "patient_records": 226,
+      "true_alarms": 137,
+      "false_alarms": 345,
+      "true_prevalence": 0.2842,
+      "tp": 130,
+      "fp": 223,
+      "tn": 122,
+      "fn": 7,
+      "sensitivity": 0.9489,
+      "specificity": 0.3536,
+      "ppv": 0.3683,
+      "npv": 0.9457,
+      "auroc": 0.767,
+      "brier_score_uncalibrated": 0.2128,
+      "challenge_2015_score": 0.4941,
+      "abstention_count": 48,
+      "abstention_rate": 0.0996,
+      "coverage_rate": 0.9004,
+      "patient_clustered_95ci_2000boot": {
+        "sensitivity_95ci": [
+          0.9097,
+          0.9828
+        ],
+        "specificity_95ci": [
+          0.2929,
+          0.4164
+        ],
+        "ppv_95ci": [
+          0.2927,
+          0.4467
+        ],
+        "npv_95ci": [
+          0.9037,
+          0.9829
+        ],
+        "challenge_2015_score_95ci": [
+          0.4345,
+          0.5528
+        ],
+        "auroc_95ci": [
+          0.7105,
+          0.8235
+        ],
+        "abstention_rate_95ci": [
+          0.0589,
+          0.146
+        ]
+      },
+      "selective_covered_only": {
+        "covered_episodes": 434,
+        "tp": 113,
+        "fp": 192,
+        "tn": 122,
+        "fn": 7,
+        "sensitivity": 0.9417,
+        "specificity": 0.3885
+      },
+      "state_distribution": {
+        "Corroborating evidence": 305,
+        "Discordant evidence \u2014 manual review": 129,
+        "Insufficient evidence \u2014 manual review": 48
+      }
+    },
+    "subgroups_diagnostic": {
+      "with_abp": {
+        "episodes": 183,
+        "true_alarms": 51,
+        "false_alarms": 132,
+        "tp": 46,
+        "fp": 56,
+        "tn": 76,
+        "fn": 5,
+        "sensitivity": 0.902,
+        "specificity": 0.5758,
+        "abstentions": 3
+      },
+      "without_abp": {
+        "episodes": 299,
+        "true_alarms": 86,
+        "false_alarms": 213,
+        "tp": 84,
+        "fp": 167,
+        "tn": 46,
+        "fn": 2,
+        "sensitivity": 0.9767,
+        "specificity": 0.216,
+        "abstentions": 45
+      }
+    },
+    "comparator_cinc2015_holdout_vt_only": {
+      "episodes": 172,
+      "true_alarms": 44,
+      "false_alarms": 128,
+      "tp": 42,
+      "fp": 65,
+      "tn": 63,
+      "fn": 2,
+      "sensitivity": 0.9545,
+      "specificity": 0.4922,
+      "ppv": 0.3925,
+      "npv": 0.9692,
+      "challenge_2015_score": 0.5833,
+      "false_alarms_flagged_per_100": 49.22,
+      "genuine_alarms_missed_per_100": 4.55,
+      "auroc": 0.8594,
+      "brier_score": 0.1722,
+      "abstention_count": 4,
+      "abstention_rate": 0.0233,
+      "coverage_rate": 0.9767,
+      "selective_classification_covered_only": {
+        "covered_episodes": 168,
+        "excluded_abstentions": 4,
+        "tp": 42,
+        "fp": 61,
+        "tn": 63,
+        "fn": 2,
+        "sensitivity": 0.9545,
+        "specificity": 0.5081
+      },
+      "state_counts": {
+        "Corroborating evidence": 103,
+        "Discordant evidence \u2014 manual review": 65,
+        "Insufficient evidence \u2014 manual review": 4
+      }
+    },
+    "latency_ms_per_episode": {
+      "load_mean_ms": 13.35,
+      "load_p95_ms": 18.51,
+      "feature_extract_median_ms": 100.98,
+      "feature_extract_p95_ms": 132.48,
+      "model_batch_total_ms": 95.38,
+      "end_to_end_median_ms": 113.51,
+      "end_to_end_p95_ms": 151.59
+    },
+    "sample_false_negatives": [
+      {
+        "event_id": "0fec9e_0108",
+        "patient_record_id": "0fec9e",
+        "final_prob": 0.360162,
+        "best_ecg_sqi_10s": 0.5884539073384857,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.7711401955236674,
+        "selected_ecg_leads": "II|V",
+        "abp_present": true,
+        "pleth_present": true
+      },
+      {
+        "event_id": "10edeb_0036",
+        "patient_record_id": "10edeb",
+        "final_prob": 0.327723,
+        "best_ecg_sqi_10s": 0.9950726475551045,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9945414085414898,
+        "selected_ecg_leads": "II|V",
+        "abp_present": true,
+        "pleth_present": true
+      },
+      {
+        "event_id": "2b2388_0079",
+        "patient_record_id": "2b2388",
+        "final_prob": 0.346689,
+        "best_ecg_sqi_10s": 0.6784422436190249,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.8893297019995063,
+        "selected_ecg_leads": "II|V",
+        "abp_present": false,
+        "pleth_present": true
+      },
+      {
+        "event_id": "3a2e14_0670",
+        "patient_record_id": "3a2e14",
+        "final_prob": 0.355348,
+        "best_ecg_sqi_10s": 0.6590325078968061,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9895541060748315,
+        "selected_ecg_leads": "II|V",
+        "abp_present": true,
+        "pleth_present": true
+      },
+      {
+        "event_id": "5934e6_0528",
+        "patient_record_id": "5934e6",
+        "final_prob": 0.359588,
+        "best_ecg_sqi_10s": 0.9913006570188602,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9856253243796157,
+        "selected_ecg_leads": "II|V",
+        "abp_present": true,
+        "pleth_present": true
+      },
+      {
+        "event_id": "80742f_2076",
+        "patient_record_id": "80742f",
+        "final_prob": 0.365907,
+        "best_ecg_sqi_10s": 0.6503839393862085,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9878042737273319,
+        "selected_ecg_leads": "II|V",
+        "abp_present": true,
+        "pleth_present": true
+      },
+      {
+        "event_id": "888e8a_0127",
+        "patient_record_id": "888e8a",
+        "final_prob": 0.367774,
+        "best_ecg_sqi_10s": 0.7989791178344536,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9728024521282276,
+        "selected_ecg_leads": "II|V",
+        "abp_present": false,
+        "pleth_present": true
+      }
+    ]
+  },
+  "failure_atlas": {
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "threshold": 0.3736,
+    "holdout_sensitivity": 0.9716,
+    "target_retention": 0.99,
+    "target_met": false,
+    "total_missed_genuine_alarms": 4,
+    "missed_genuine_alarms": [
+      {
+        "record_id": "f543l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "historical_label": "True Alarm (Expert Adjudicated)",
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3032,
+        "threshold": 0.3736,
+        "failure_group": "VF False Negative (Missed Genuine VF)",
+        "measurements": {
+          "ecg_leads": "II|V",
+          "best_ecg_sqi_10s": 0.169,
+          "best_ecg_rate_10s_bpm": 171.5,
+          "best_ecg_rate_60s_bpm": 163.9,
+          "best_ecg_qrs_width_15s_ms": 372.0,
+          "best_ecg_morph_corr": 0.554,
+          "best_ecg_vf_spectral_ratio_10s": 0.801,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.998,
+          "best_pulsatile_rate_10s_bpm": 200.0,
+          "abp_pp_ratio_10v60": null
+        },
+        "rationale": [
+          "Best ECG lead rate (10s onset): 171.5 bpm vs 163.9 bpm (60s); SQI 0.17.",
+          "Independent PLETH rate (10s): 200.0 bpm; SQI 1.00.",
+          "ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.80.",
+          "Uncalibrated RF model score: 0.303 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+        ],
+        "failure_hypothesis": "High-quality PLETH (SQI 1.00, 200 bpm) persisted briefly alongside low ECG SQI (0.17) during coarse fibrillatory onset (VF spectral ratio 0.80). Because development *s held only 2 true VF episodes, the tree ensemble discounted fibrillatory ECG energy when PLETH showed fast pulsatile oscillations (score 0.303 < 0.3736).",
+        "safety_lesson": "Detectable PLETH oscillations never exclude Ventricular Flutter/Fibrillation; low ECG SQI during chaotic VF amplitude drops must never trigger deprioritization."
+      },
+      {
+        "record_id": "f545l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "historical_label": "True Alarm (Expert Adjudicated)",
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3488,
+        "threshold": 0.3736,
+        "failure_group": "VF False Negative (Missed Genuine VF)",
+        "measurements": {
+          "ecg_leads": "II|V",
+          "best_ecg_sqi_10s": 0.353,
+          "best_ecg_rate_10s_bpm": 180.7,
+          "best_ecg_rate_60s_bpm": 137.6,
+          "best_ecg_qrs_width_15s_ms": 384.0,
+          "best_ecg_morph_corr": -0.04,
+          "best_ecg_vf_spectral_ratio_10s": 0.242,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.994,
+          "best_pulsatile_rate_10s_bpm": 150.0,
+          "abp_pp_ratio_10v60": null
+        },
+        "rationale": [
+          "Best ECG lead rate (10s onset): 180.7 bpm vs 137.6 bpm (60s); SQI 0.35.",
+          "Independent PLETH rate (10s): 150.0 bpm; SQI 0.99.",
+          "ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.24.",
+          "Uncalibrated RF model score: 0.349 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+        ],
+        "failure_hypothesis": "Moderate-low ECG template correlation (SQI 0.35) vs clean PLETH (SQI 0.99, 150 bpm) yielded borderline score 0.349 (< 0.3736). Insufficient VF training exemplars in development (n=2 true VF) under-weighted irregular 180.7 bpm electrical-to-150 bpm mechanical divergence.",
+        "safety_lesson": "Rare lethal arrhythmias (VF/VFL: 2/4 = 50% holdout sensitivity) cannot rely on statistical frequency priors from 2 training cases; original bedside alarms stay active unconditionally."
+      },
+      {
+        "record_id": "v221l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "historical_label": "True Alarm (Expert Adjudicated)",
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3219,
+        "threshold": 0.3736,
+        "failure_group": "VT False Negative (Missed Genuine VT)",
+        "measurements": {
+          "ecg_leads": "II|V",
+          "best_ecg_sqi_10s": 0.783,
+          "best_ecg_rate_10s_bpm": 82.0,
+          "best_ecg_rate_60s_bpm": 80.9,
+          "best_ecg_qrs_width_15s_ms": 112.0,
+          "best_ecg_morph_corr": 0.956,
+          "best_ecg_vf_spectral_ratio_10s": 0.361,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.943,
+          "best_pulsatile_rate_10s_bpm": 142.4,
+          "abp_pp_ratio_10v60": 0.947
+        },
+        "rationale": [
+          "Best ECG lead rate (10s onset): 82.0 bpm vs 80.9 bpm (60s); SQI 0.78.",
+          "Independent ABP rate (10s): 142.4 bpm; SQI 0.94.",
+          "Estimated ECG QRS width (15s template): 112 ms.",
+          "Onset vs baseline ECG QRS morphology correlation: 0.96.",
+          "Minimum 4s ABP pulse-pressure ratio vs baseline: 0.86.",
+          "ECG vs ABP rate difference: 60.5 bpm (rate disagreement alone does not exclude VT).",
+          "Uncalibrated RF model score: 0.322 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+        ],
+        "failure_hypothesis": "Regular narrow/preserved baseline-like QRS complexes in best-SQI window (112 ms, corr 0.96, 82.0 bpm) co-existed with rapid ABP (142.4 bpm, PP ratio 0.86), producing score 0.322 (< 0.3736). Electrical-mechanical discrepancy reflected VT paroxysm timing / R-wave undersensing rather than benign artifact.",
+        "safety_lesson": "Rate disagreement or partial perfusion never excludes true VT \u2014 transient bursts or undersensed ventricular complexes can miss onset peak thresholds."
+      },
+      {
+        "record_id": "v815l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "historical_label": "True Alarm (Expert Adjudicated)",
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3651,
+        "threshold": 0.3736,
+        "failure_group": "VT False Negative (Missed Genuine VT)",
+        "measurements": {
+          "ecg_leads": "II|V",
+          "best_ecg_sqi_10s": 0.98,
+          "best_ecg_rate_10s_bpm": 126.1,
+          "best_ecg_rate_60s_bpm": 114.5,
+          "best_ecg_qrs_width_15s_ms": 228.0,
+          "best_ecg_morph_corr": -0.246,
+          "best_ecg_vf_spectral_ratio_10s": 0.302,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.985,
+          "best_pulsatile_rate_10s_bpm": 124.0,
+          "abp_pp_ratio_10v60": 1.736
+        },
+        "rationale": [
+          "Best ECG lead rate (10s onset): 126.1 bpm vs 114.5 bpm (60s); SQI 0.98.",
+          "Independent ABP rate (10s): 124.0 bpm; SQI 0.98.",
+          "Estimated ECG QRS width (15s template): 228 ms.",
+          "Onset vs baseline ECG QRS morphology correlation: -0.25.",
+          "Minimum 4s ABP pulse-pressure ratio vs baseline: 1.21.",
+          "ECG vs ABP rate difference: 2.1 bpm (rate disagreement alone does not exclude VT).",
+          "Uncalibrated RF model score: 0.365 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+        ],
+        "failure_hypothesis": "Near-threshold borderline RF score 0.365 (just 0.008 below 0.3736 threshold). Both wide QRS morphology shift (228 ms width, -0.25 morph corr) and 126.1 bpm ECG matched 124.0 bpm ABP, yet preserved ABP pulse pressure (ratio 1.21) pushed weighted RF trees barely below operating cutoff.",
+        "safety_lesson": "Hemodynamically tolerated VT preserves pulsatile ABP/PLETH coupling; detectable pulse never rules out sustained VT."
+      }
+    ],
+    "tachycardia_zero_specificity_subset": {
+      "episodes_total": 68,
+      "false_alarms_count": 5,
+      "true_negatives": 0,
+      "specificity": 0.0,
+      "summary": "All 5 false Tachycardia alarms on holdout were conservatively retained (0.0% specificity): 4 abstained or fell above threshold because development contained only 4 false Tachycardia training episodes.",
+      "cases": [
+        {
+          "record_id": "t383l",
+          "historical_label": "False Alarm (Expert Adjudicated)",
+          "model_status": "Corroborating evidence",
+          "abstained": false,
+          "rf_score": 0.7413,
+          "best_ecg_sqi_10s": 0.922,
+          "best_ecg_rate_10s_bpm": 179.7,
+          "best_ecg_max_17beat_30s_bpm": 196.7,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.999,
+          "best_pulsatile_rate_10s_bpm": 95.5,
+          "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+        },
+        {
+          "record_id": "t409l",
+          "historical_label": "False Alarm (Expert Adjudicated)",
+          "model_status": "Corroborating evidence",
+          "abstained": false,
+          "rf_score": 0.6721,
+          "best_ecg_sqi_10s": 0.929,
+          "best_ecg_rate_10s_bpm": 234.4,
+          "best_ecg_max_17beat_30s_bpm": 193.1,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.984,
+          "best_pulsatile_rate_10s_bpm": 157.9,
+          "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+        },
+        {
+          "record_id": "t469l",
+          "historical_label": "False Alarm (Expert Adjudicated)",
+          "model_status": "Corroborating evidence",
+          "abstained": false,
+          "rf_score": 0.68,
+          "best_ecg_sqi_10s": 0.98,
+          "best_ecg_rate_10s_bpm": 97.7,
+          "best_ecg_max_17beat_30s_bpm": 93.6,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.992,
+          "best_pulsatile_rate_10s_bpm": 93.0,
+          "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+        },
+        {
+          "record_id": "t503l",
+          "historical_label": "False Alarm (Expert Adjudicated)",
+          "model_status": "Corroborating evidence",
+          "abstained": false,
+          "rf_score": 0.5598,
+          "best_ecg_sqi_10s": 0.399,
+          "best_ecg_rate_10s_bpm": 138.9,
+          "best_ecg_max_17beat_30s_bpm": 148.6,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.712,
+          "best_pulsatile_rate_10s_bpm": 127.1,
+          "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+        },
+        {
+          "record_id": "t817l",
+          "historical_label": "False Alarm (Expert Adjudicated)",
+          "model_status": "Corroborating evidence",
+          "abstained": false,
+          "rf_score": 0.4629,
+          "best_ecg_sqi_10s": 0.61,
+          "best_ecg_rate_10s_bpm": 200.0,
+          "best_ecg_max_17beat_30s_bpm": 204.1,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.999,
+          "best_pulsatile_rate_10s_bpm": 99.7,
+          "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+        }
+      ]
+    },
+    "vt_vf_limitations": [
+      "VF sensitivity is 2/4 (50.0%): development split held only 2 true Ventricular_Flutter_Fib alarms.",
+      "VT sensitivity is 42/44 (95.45%) and specificity 63/128 (49.22%): detectable pulse or high rate divergence never establishes a false ventricular alarm.",
+      "Original bedside ICU alarms remain visible and unchanged at all times."
+    ]
+  },
+  "signal_resilience": {
+    "study_type": "Synthetic Signal Resilience Stress Benchmark (In-Memory on Locked Holdout *l, n=375)",
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "threshold": 0.3736,
+    "generated_at_utc": "2026-12-04T18:17:38Z",
+    "elapsed_sec": 312.46,
+    "disclosure": "Synthetic perturbations applied strictly in memory; original PhysioNet WFDB recordings untouched.",
+    "scenarios": [
+      {
+        "mode": "clean",
+        "title": "Clean Pre-Alarm Recording (Reference)",
+        "description": "Unperturbed [0, 300)s holdout waveforms",
+        "episodes": 375,
+        "tp": 137,
+        "fp": 116,
+        "tn": 118,
+        "fn": 4,
+        "sensitivity": 0.9716,
+        "sensitivity_95ci": [
+          0.9293,
+          0.9889
+        ],
+        "specificity": 0.5043,
+        "specificity_95ci": [
+          0.4407,
+          0.5677
+        ],
+        "challenge_2015_score": 0.6522,
+        "abstentions": 12,
+        "abstention_rate": 0.032,
+        "decisions_changed_vs_clean": 0,
+        "true_alarms_newly_missed_vs_clean": 0,
+        "high_confidence_errors": 10
+      },
+      {
+        "mode": "ppg_removed",
+        "title": "PPG (PLETH) Channel Removed",
+        "description": "Explicitly removes photoplethysmography channel",
+        "episodes": 375,
+        "tp": 141,
+        "fp": 199,
+        "tn": 35,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "sensitivity_95ci": [
+          0.9735,
+          1.0
+        ],
+        "specificity": 0.1496,
+        "specificity_95ci": [
+          0.1096,
+          0.2009
+        ],
+        "challenge_2015_score": 0.4693,
+        "abstentions": 232,
+        "abstention_rate": 0.6187,
+        "decisions_changed_vs_clean": 236,
+        "true_alarms_newly_missed_vs_clean": 0,
+        "high_confidence_errors": 20
+      },
+      {
+        "mode": "abp_removed",
+        "title": "ABP Channel Removed",
+        "description": "Explicitly removes arterial blood pressure channel",
+        "episodes": 375,
+        "tp": 139,
+        "fp": 142,
+        "tn": 92,
+        "fn": 2,
+        "sensitivity": 0.9858,
+        "sensitivity_95ci": [
+          0.9498,
+          0.9961
+        ],
+        "specificity": 0.3932,
+        "specificity_95ci": [
+          0.3328,
+          0.457
+        ],
+        "challenge_2015_score": 0.6031,
+        "abstentions": 79,
+        "abstention_rate": 0.2107,
+        "decisions_changed_vs_clean": 83,
+        "true_alarms_newly_missed_vs_clean": 0,
+        "high_confidence_errors": 19
+      },
+      {
+        "mode": "all_pulsatile_removed",
+        "title": "All Pulsatile Channels Removed (ECG-Only)",
+        "description": "Drops both PLETH and ABP across all 375 episodes",
+        "episodes": 375,
+        "tp": 141,
+        "fp": 234,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "sensitivity_95ci": [
+          0.9735,
+          1.0
+        ],
+        "specificity": 0.0,
+        "specificity_95ci": [
+          0.0,
+          0.0162
+        ],
+        "challenge_2015_score": 0.376,
+        "abstentions": 375,
+        "abstention_rate": 1.0,
+        "decisions_changed_vs_clean": 363,
+        "true_alarms_newly_missed_vs_clean": 0,
+        "high_confidence_errors": 34
+      },
+      {
+        "mode": "primary_ecg_lead_removed",
+        "title": "Primary ECG Lead Lost",
+        "description": "Drops first ECG lead (flatlines onset if single-lead)",
+        "episodes": 375,
+        "tp": 134,
+        "fp": 109,
+        "tn": 125,
+        "fn": 7,
+        "sensitivity": 0.9504,
+        "sensitivity_95ci": [
+          0.9011,
+          0.9757
+        ],
+        "specificity": 0.5342,
+        "specificity_95ci": [
+          0.4702,
+          0.597
+        ],
+        "challenge_2015_score": 0.6427,
+        "abstentions": 12,
+        "abstention_rate": 0.032,
+        "decisions_changed_vs_clean": 26,
+        "true_alarms_newly_missed_vs_clean": 3,
+        "high_confidence_errors": 6
+      },
+      {
+        "mode": "ecg_gaussian_noise_30s",
+        "title": "ECG Sensor Noise (sigma=0.35 mV, [270\u2013300]s)",
+        "description": "Additive Gaussian motion/EMG noise on all ECG leads",
+        "episodes": 375,
+        "tp": 115,
+        "fp": 61,
+        "tn": 173,
+        "fn": 26,
+        "sensitivity": 0.8156,
+        "sensitivity_95ci": [
+          0.7435,
+          0.8709
+        ],
+        "specificity": 0.7393,
+        "specificity_95ci": [
+          0.6795,
+          0.7914
+        ],
+        "challenge_2015_score": 0.6013,
+        "abstentions": 12,
+        "abstention_rate": 0.032,
+        "decisions_changed_vs_clean": 93,
+        "true_alarms_newly_missed_vs_clean": 22,
+        "high_confidence_errors": 2
+      },
+      {
+        "mode": "ecg_adc_clipping_15s",
+        "title": "ECG Rail Clipping (+/-0.30 mV, [285\u2013300]s)",
+        "description": "Simulates amplifier saturation prior to alarm onset",
+        "episodes": 375,
+        "tp": 134,
+        "fp": 115,
+        "tn": 119,
+        "fn": 7,
+        "sensitivity": 0.9504,
+        "sensitivity_95ci": [
+          0.9011,
+          0.9757
+        ],
+        "specificity": 0.5085,
+        "specificity_95ci": [
+          0.4449,
+          0.5719
+        ],
+        "challenge_2015_score": 0.6278,
+        "abstentions": 12,
+        "abstention_rate": 0.032,
+        "decisions_changed_vs_clean": 46,
+        "true_alarms_newly_missed_vs_clean": 3,
+        "high_confidence_errors": 7
+      },
+      {
+        "mode": "pulsatile_flatline_onset_10s",
+        "title": "Pulsatile Sensor Detachment ([290\u2013300]s Flatline)",
+        "description": "Flatlines PLETH and ABP during EC13 onset window",
+        "episodes": 375,
+        "tp": 141,
+        "fp": 234,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "sensitivity_95ci": [
+          0.9735,
+          1.0
+        ],
+        "specificity": 0.0,
+        "specificity_95ci": [
+          0.0,
+          0.0162
+        ],
+        "challenge_2015_score": 0.376,
+        "abstentions": 375,
+        "abstention_rate": 1.0,
+        "decisions_changed_vs_clean": 363,
+        "true_alarms_newly_missed_vs_clean": 0,
+        "high_confidence_errors": 30
+      },
+      {
+        "mode": "nan_burst_dropout_20pct_15s",
+        "title": "20% Telemetry Burst NaN Dropout ([285\u2013300]s)",
+        "description": "Deterministic random missing sample bursts across active channels",
+        "episodes": 375,
+        "tp": 141,
+        "fp": 234,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "sensitivity_95ci": [
+          0.9735,
+          1.0
+        ],
+        "specificity": 0.0,
+        "specificity_95ci": [
+          0.0,
+          0.0162
+        ],
+        "challenge_2015_score": 0.376,
+        "abstentions": 375,
+        "abstention_rate": 1.0,
+        "decisions_changed_vs_clean": 363,
+        "true_alarms_newly_missed_vs_clean": 0,
+        "high_confidence_errors": 0
+      }
+    ]
+  },
+  "cpu_latency_profile": {
+    "benchmark_scope": "Single-episode sequential CPU latency over n=375 locked holdout WFDB episodes (after 3 warmup records)",
+    "measured_at_utc": "2026-12-04T18:20:10Z",
+    "environment": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+      "logical_cpus": 4,
+      "python_version": "3.11.9",
+      "numpy_version": "2.4.6",
+      "scipy_version": "1.17.1",
+      "sklearn_version": "1.9.1",
+      "wfdb_version": "5.17.0"
+    },
+    "stages": {
+      "record_loading": {
+        "mean_ms": 17.94,
+        "median_ms": 16.15,
+        "p95_ms": 25.78
+      },
+      "feature_extraction": {
+        "mean_ms": 179.01,
+        "median_ms": 157.74,
+        "p95_ms": 320.2
+      },
+      "model_and_policy_inference": {
+        "mean_ms": 116.63,
+        "median_ms": 104.16,
+        "p95_ms": 183.76
+      },
+      "end_to_end_single_episode": {
+        "mean_ms": 313.58,
+        "median_ms": 281.09,
+        "p95_ms": 513.93
       }
     }
   }

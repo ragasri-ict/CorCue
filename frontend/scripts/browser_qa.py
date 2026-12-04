@@ -89,6 +89,15 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.wait_for_selector(".case-id-large:has-text('v579l')", timeout=5000)
         page.wait_for_timeout(250)
 
+        # 3c. Verify Printable Evidence Passport modal opens cleanly
+        passport_btn = page.locator("button", has_text="Evidence Passport")
+        if passport_btn.count() > 0:
+            passport_btn.first.click()
+            page.wait_for_selector(".passport-sheet", timeout=4000)
+            checks["functional_tests"]["evidence_passport_rendered"] = True
+            page.locator(".passport-toolbar button", has_text="Close").click()
+            page.wait_for_timeout(150)
+
         # 4. Functional test: Evidence Comparison + independent ECG lead selector
         page.locator("button", has_text="Evidence Comparison").click()
         page.wait_for_selector(".comparison-shell", timeout=5000)
@@ -132,11 +141,17 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.wait_for_timeout(250)
         checks["functional_tests"]["keyboard_next_record"] = page.locator(".case-id-large").inner_text()
 
-        # 6. Evidence Lab checks & navigation from Failure Analysis back to Workspace
+        # 6. Evidence Lab checks & navigation from Failure Atlas back to Workspace
         page.locator(".mode-tab", has_text="Evidence Lab").click()
         page.wait_for_selector(".lab-title", timeout=10000)
         page.wait_for_timeout(400)
         page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_top.png"))
+
+        external_heading = page.locator(".lab-card-title", has_text="External")
+        if external_heading.count() > 0:
+            external_heading.first.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_external.png"))
 
         ablation_heading = page.locator(".lab-card-title", has_text="Ablation")
         if ablation_heading.count() > 0:
@@ -144,11 +159,17 @@ def run_qa(out_dir: Path, stage: str) -> int:
             page.wait_for_timeout(250)
             page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_ablation.png"))
 
-        failure_heading = page.locator(".lab-card-title", has_text="Failure Analysis")
+        failure_heading = page.locator(".lab-card-title", has_text="Failure Atlas")
         if failure_heading.count() > 0:
             failure_heading.first.scroll_into_view_if_needed()
             page.wait_for_timeout(250)
             page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_failure.png"))
+
+        resilience_heading = page.locator(".lab-card-title", has_text="Resilience")
+        if resilience_heading.count() > 0:
+            resilience_heading.first.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_resilience.png"))
 
         # Mobile Evidence Lab check
         page.set_viewport_size({"width": 390, "height": 844})
@@ -158,11 +179,11 @@ def run_qa(out_dir: Path, stage: str) -> int:
         )
         page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_mobile.png"))
 
-        # Navigate from failure button back to Workspace
+        # Navigate from Failure Atlas button back to Workspace
         page.set_viewport_size({"width": 1440, "height": 900})
-        inspect_v221 = page.locator("button.lab-action-btn", has_text="Inspect v221l")
-        if inspect_v221.count() > 0:
-            inspect_v221.first.click()
+        inspect_btn = page.locator(".atlas-case-card button.lab-action-btn", has_text="Inspect waveform")
+        if inspect_btn.count() > 0:
+            inspect_btn.first.click()
             page.wait_for_selector(".case-id-large", timeout=5000)
             page.wait_for_timeout(350)
             checks["functional_tests"]["failure_link_navigated_to"] = page.locator(".case-id-large").inner_text()

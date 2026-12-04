@@ -1,0 +1,12 @@
+{
+  "vtac_version": "1.1",
+  "split": "test",
+  "events_expected": 482,
+  "patient_records_expected": 226,
+  "files_expected": 964,
+  "status_counts": {
+    "downloaded_ok": 964
+  },
+  "failures": [],
+  "elapsed_sec": 1433.35
+}

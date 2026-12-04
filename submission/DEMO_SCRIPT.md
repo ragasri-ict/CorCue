@@ -16,8 +16,8 @@
 ### 1:05–1:25 — Case 3: Honest Quality Abstention (`a185l`)
 > "Click **`3. a185l`**. ECG pauses reach `~5s`, while `PLETH` is flatlined (`SQI 0.00`) and `ABP` is absent. Because independent confirmation is unavailable, Corcue abstains as **`Insufficient evidence — manual review`** rather than guessing."
 
-### 1:25–1:45 — Case 4: Transparent Failure Mode (`v221l`) + Evidence Lab
-> "Click **`4. v221l`** — one of **4 genuine holdout alarms missed** (`FN=4/141`, sensitivity **`97.16%`**, below our `99%` dev target). This is exactly why Corcue never suppresses alarms. Switching to **Evidence Lab**, you see all locked holdout numbers (`50.43%` false-alarm specificity, `97.16%` sensitivity, `3.20%` abstention) side-by-side with rare-class limits (`2/4` VF) and development-only ablation."
+### 1:25–1:45 — Failure Atlas, External VTaC Transfer & Resilience (`v221l` + Evidence Lab)
+> "Click **`4. v221l`** — one of **4 genuine holdout alarms missed** (`FN=4/141`, sensitivity **`97.16%`**, below our `99%` dev target). That is why Corcue never suppresses alarms. Switching to **Evidence Lab**, you see our locked holdout (`50.43%` specificity, score `0.6522` vs Li & Silva baseline adaptation `0.4087`), untouched external cross-hospital **VTaC v1.1** transfer across 482 VT alarms (`94.89%` sensitivity, `35.36%` specificity, `AUROC 0.7670`), the complete Failure Atlas (`4` FNs + zero-specificity Tachycardia subset), and synthetic Signal Resilience boundaries (`81.56%` sensitivity under severe ECG noise)."
 
-### 1:45–2:00 — Closing & Static/API Parity
-> "In static deployment, judges replay precomputed `300s` predictions alongside the `60s` waveform strip with zero faked inference; locally, FastAPI runs exact `75,000`-sample parity against frozen artifacts."
+### 1:45–2:00 — Evidence Passport, Static/API Parity & Closing
+> "Judges can inspect any case in static mode (`36` exported recordings, zero faked inference), validate de-identified local JSON traces, or export a case **Evidence Passport**, while local FastAPI runs `75,000`-sample CPU verification in `281.09 ms` median."

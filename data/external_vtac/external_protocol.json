@@ -1,0 +1,43 @@
+{
+  "external_protocol_version": "1.0.0",
+  "dataset": {
+    "name": "PhysioNet VTaC: A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors",
+    "version": "1.1",
+    "doi": "10.13026/jg2e-tf67",
+    "license": "CC BY-SA 4.0",
+    "hospitals": "Three US hospitals; three bedside monitor manufacturers (Lehman et al., NeurIPS 2023)",
+    "source_path": "https://physionet.org/content/vtac/1.1/",
+    "non_overlap_evidence": "Lehman et al. (NeurIPS 2023) establish independent US multi-hospital cohort non-overlapping with PhysioNet Challenge 2015"
+  },
+  "evaluation_split": {
+    "official_split": "test",
+    "split_source": "benchmark_data_split.csv",
+    "unit_of_clustering": "patient_record_id (prefix before '_' in event_id)",
+    "expected_events": 482,
+    "expected_patient_records": 226
+  },
+  "predeclared_adapter_rules": {
+    "pre_alarm_boundary_seconds": 300.0,
+    "max_samples": 75000,
+    "expected_sampling_rate_hz": 250.0,
+    "alarm_category_forced": "Ventricular_Tachycardia",
+    "channel_name_aliases": {
+      "PPG": "PLETH",
+      "PLETH": "PLETH",
+      "ABP": "ABP",
+      "ART": "ABP"
+    },
+    "ecg_lead_selection_priority": [
+      "II", "V", "V1", "V2", "V5", "I", "III", "AVR", "AVL", "AVF", "V3", "V4", "V6", "MCL"
+    ],
+    "max_ecg_leads_selected": 2,
+    "adapter_rationale": "Preserves Challenge 2015 dual-lead training schema (ecg_lead_count <= 2, prioritizing II and V) strictly deterministically without inspecting waveform SQI, ground-truth labels, or model predictions."
+  },
+  "frozen_model": {
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "frozen_threshold": 0.3736,
+    "recalibration_allowed": false,
+    "threshold_tuning_allowed": false
+  },
+  "intended_interpretation": "Retrospective external cross-hospital transfer evaluation ONLY — NOT prospective clinical validation."
+}

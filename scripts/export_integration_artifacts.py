@@ -93,6 +93,10 @@ def main() -> int:
     }
     (REPORTS / "frontend_integration_bundle.json").write_text(json.dumps(bundle, indent=2), encoding="utf-8")
 
+    def _opt_json(fname: str) -> dict | None:
+        p = REPORTS / fname
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
     if FRONTEND_LAB_JSON.parent.exists():
         lab_payload = {
             "protocol": protocol,
@@ -101,7 +105,13 @@ def main() -> int:
             "phase2_dev_experiments": bundle["development_experiments"],
             "holdout_results": holdout_eval,
             "failure_analysis": failure,
+            "selected_demonstration_cases": demo_cases,
             "model_metadata": bundle["model_metadata"],
+            "baselines_comparison": _opt_json("baselines_comparison.json"),
+            "external_validation": _opt_json("external_results.json"),
+            "failure_atlas": _opt_json("failure_atlas.json"),
+            "signal_resilience": _opt_json("signal_resilience.json"),
+            "cpu_latency_profile": _opt_json("cpu_latency_profile.json"),
         }
         FRONTEND_LAB_JSON.write_text(json.dumps(lab_payload, indent=2), encoding="utf-8")
 

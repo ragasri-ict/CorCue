@@ -1,0 +1,376 @@
+record_id,label,repro_status,repro_pred,repro_prob,repro_abstained
+a103l,0,Discordant evidence — manual review,0,0.291024,False
+a105l,0,Corroborating evidence,1,0.406136,False
+a109l,0,Corroborating evidence,1,0.466104,False
+a123l,0,Corroborating evidence,1,0.481554,False
+a145l,0,Corroborating evidence,1,0.6903,False
+a161l,1,Corroborating evidence,1,0.673891,False
+a163l,0,Discordant evidence — manual review,0,0.229678,False
+a165l,0,Discordant evidence — manual review,0,0.138316,False
+a167l,1,Corroborating evidence,1,0.632265,False
+a171l,0,Discordant evidence — manual review,0,0.270358,False
+a185l,1,Insufficient evidence — manual review,1,0.867905,True
+a203l,1,Corroborating evidence,1,0.607592,False
+a219l,0,Corroborating evidence,1,0.639675,False
+a223l,0,Discordant evidence — manual review,0,0.201849,False
+a225l,0,Discordant evidence — manual review,0,0.098104,False
+a239l,0,Discordant evidence — manual review,0,0.319727,False
+a267l,0,Corroborating evidence,1,0.412016,False
+a273l,0,Discordant evidence — manual review,0,0.322415,False
+a279l,0,Discordant evidence — manual review,0,0.132143,False
+a287l,0,Discordant evidence — manual review,0,0.235816,False
+a297l,0,Discordant evidence — manual review,0,0.205934,False
+a301l,0,Discordant evidence — manual review,0,0.304755,False
+a311l,0,Discordant evidence — manual review,0,0.291717,False
+a315l,0,Corroborating evidence,1,0.861091,False
+a345l,1,Insufficient evidence — manual review,1,0.646947,True
+a363l,0,Corroborating evidence,1,0.328712,False
+a377l,0,Discordant evidence — manual review,0,0.297996,False
+a385l,1,Corroborating evidence,1,0.463194,False
+a391l,0,Corroborating evidence,1,0.21044,False
+a397l,0,Discordant evidence — manual review,0,0.208398,False
+a429l,0,Discordant evidence — manual review,0,0.296567,False
+a435l,0,Discordant evidence — manual review,0,0.30726,False
+a439l,0,Corroborating evidence,1,0.378485,False
+a443l,1,Corroborating evidence,1,0.548947,False
+a449l,1,Corroborating evidence,1,0.65815,False
+a457l,0,Discordant evidence — manual review,0,0.357081,False
+a461l,0,Discordant evidence — manual review,0,0.216797,False
+a465l,0,Corroborating evidence,1,0.173398,False
+a527l,0,Discordant evidence — manual review,0,0.289043,False
+a539l,0,Corroborating evidence,1,0.375709,False
+a555l,0,Discordant evidence — manual review,0,0.286162,False
+a591l,0,Corroborating evidence,1,0.742029,False
+a599l,0,Discordant evidence — manual review,0,0.125259,False
+a603l,0,Corroborating evidence,1,0.42908,False
+a631l,0,Discordant evidence — manual review,0,0.259188,False
+a639l,1,Insufficient evidence — manual review,1,0.819986,True
+a645l,0,Discordant evidence — manual review,0,0.121867,False
+a651l,0,Corroborating evidence,1,0.345719,False
+a653l,1,Corroborating evidence,1,0.728226,False
+a661l,0,Corroborating evidence,1,0.584352,False
+a667l,0,Corroborating evidence,1,0.709739,False
+a673l,0,Corroborating evidence,1,0.417356,False
+a675l,0,Discordant evidence — manual review,0,0.262379,False
+a699l,0,Corroborating evidence,1,0.490565,False
+a705l,0,Corroborating evidence,1,0.519429,False
+a715l,0,Discordant evidence — manual review,0,0.306207,False
+a723l,0,Discordant evidence — manual review,0,0.259157,False
+a735l,0,Discordant evidence — manual review,0,0.170076,False
+a785l,0,Corroborating evidence,1,0.641139,False
+a807l,0,Corroborating evidence,1,0.482627,False
+a819l,0,Corroborating evidence,1,0.379599,False
+a825l,0,Discordant evidence — manual review,0,0.184731,False
+a847l,0,Discordant evidence — manual review,0,0.3598,False
+b125l,1,Corroborating evidence,1,0.894054,False
+b183l,1,Corroborating evidence,1,0.889524,False
+b187l,1,Corroborating evidence,1,0.516087,False
+b215l,0,Corroborating evidence,1,0.455333,False
+b227l,1,Corroborating evidence,1,0.904711,False
+b229l,1,Corroborating evidence,1,0.945469,False
+b231l,0,Discordant evidence — manual review,0,0.311381,False
+b265l,1,Corroborating evidence,1,0.945807,False
+b269l,1,Corroborating evidence,1,0.871889,False
+b285l,0,Corroborating evidence,1,0.408821,False
+b299l,1,Corroborating evidence,1,0.945172,False
+b313l,1,Corroborating evidence,1,0.784925,False
+b331l,0,Discordant evidence — manual review,0,0.10786,False
+b339l,0,Corroborating evidence,1,0.734414,False
+b341l,0,Corroborating evidence,1,0.828937,False
+b349l,0,Corroborating evidence,1,0.542496,False
+b379l,1,Corroborating evidence,1,0.611098,False
+b387l,0,Corroborating evidence,1,0.492479,False
+b389l,0,Corroborating evidence,1,0.58527,False
+b451l,0,Discordant evidence — manual review,0,0.152428,False
+b455l,1,Corroborating evidence,1,0.836186,False
+b485l,0,Corroborating evidence,1,0.541358,False
+b487l,0,Corroborating evidence,1,0.599793,False
+b495l,1,Corroborating evidence,1,0.847126,False
+b497l,1,Corroborating evidence,1,0.885521,False
+b515l,1,Corroborating evidence,1,0.723443,False
+b517l,1,Corroborating evidence,1,0.759718,False
+b537l,1,Corroborating evidence,1,0.932581,False
+b553l,0,Discordant evidence — manual review,0,0.262681,False
+b561l,1,Corroborating evidence,1,0.876402,False
+b587l,0,Discordant evidence — manual review,0,0.307208,False
+b617l,0,Corroborating evidence,1,0.551422,False
+b659l,1,Corroborating evidence,1,0.73467,False
+b669l,0,Discordant evidence — manual review,0,0.297253,False
+b681l,0,Corroborating evidence,1,0.44743,False
+b685l,0,Discordant evidence — manual review,0,0.344971,False
+b695l,0,Discordant evidence — manual review,0,0.159567,False
+b703l,0,Insufficient evidence — manual review,1,0.837387,True
+b753l,0,Corroborating evidence,1,0.620465,False
+b757l,1,Corroborating evidence,1,0.830735,False
+b835l,0,Discordant evidence — manual review,0,0.162559,False
+b839l,1,Corroborating evidence,1,0.899314,False
+b841l,0,Corroborating evidence,1,0.406312,False
+b849l,0,Discordant evidence — manual review,0,0.188895,False
+f121l,0,Discordant evidence — manual review,0,0.318947,False
+f129l,0,Corroborating evidence,1,0.387958,False
+f137l,0,Discordant evidence — manual review,0,0.321835,False
+f189l,0,Discordant evidence — manual review,0,0.35116,False
+f237l,0,Corroborating evidence,1,0.461956,False
+f261l,0,Discordant evidence — manual review,0,0.218368,False
+f281l,0,Discordant evidence — manual review,0,0.275738,False
+f321l,0,Discordant evidence — manual review,0,0.316129,False
+f407l,0,Discordant evidence — manual review,0,0.232636,False
+f415l,0,Corroborating evidence,1,0.736142,False
+f441l,0,Discordant evidence — manual review,0,0.310319,False
+f493l,0,Corroborating evidence,1,0.519518,False
+f499l,0,Corroborating evidence,1,0.693123,False
+f529l,0,Discordant evidence — manual review,0,0.28743,False
+f543l,1,Discordant evidence — manual review,0,0.303231,False
+f545l,1,Discordant evidence — manual review,0,0.348758,False
+f563l,1,Corroborating evidence,1,0.613241,False
+f593l,0,Discordant evidence — manual review,0,0.304728,False
+f605l,0,Discordant evidence — manual review,0,0.361174,False
+f613l,0,Corroborating evidence,1,0.481106,False
+f637l,0,Discordant evidence — manual review,0,0.240244,False
+f657l,0,Discordant evidence — manual review,0,0.183851,False
+f691l,0,Corroborating evidence,1,0.506866,False
+f697l,1,Corroborating evidence,1,0.451677,False
+f751l,0,Corroborating evidence,1,0.536915,False
+f789l,0,Corroborating evidence,1,0.521592,False
+f799l,0,Discordant evidence — manual review,0,0.177476,False
+f829l,0,Discordant evidence — manual review,0,0.304307,False
+t107l,1,Corroborating evidence,1,0.956011,False
+t117l,1,Corroborating evidence,1,0.939411,False
+t149l,1,Corroborating evidence,1,0.922068,False
+t151l,1,Corroborating evidence,1,0.834189,False
+t157l,1,Corroborating evidence,1,0.934658,False
+t173l,1,Corroborating evidence,1,0.823557,False
+t175l,1,Corroborating evidence,1,0.822698,False
+t191l,1,Corroborating evidence,1,0.946534,False
+t193l,1,Corroborating evidence,1,0.780295,False
+t195l,1,Corroborating evidence,1,0.823886,False
+t209l,1,Insufficient evidence — manual review,1,0.813808,True
+t213l,1,Corroborating evidence,1,0.891597,False
+t235l,1,Corroborating evidence,1,0.940548,False
+t249l,1,Corroborating evidence,1,0.72708,False
+t251l,1,Corroborating evidence,1,0.903782,False
+t263l,1,Corroborating evidence,1,0.957635,False
+t277l,1,Corroborating evidence,1,0.877194,False
+t305l,1,Insufficient evidence — manual review,1,0.795455,True
+t333l,1,Corroborating evidence,1,0.936318,False
+t335l,1,Corroborating evidence,1,0.942463,False
+t343l,1,Corroborating evidence,1,0.914926,False
+t351l,1,Corroborating evidence,1,0.931142,False
+t357l,1,Corroborating evidence,1,0.926626,False
+t383l,0,Corroborating evidence,1,0.741292,False
+t393l,1,Corroborating evidence,1,0.970571,False
+t409l,0,Corroborating evidence,1,0.67208,False
+t411l,1,Corroborating evidence,1,0.892846,False
+t413l,1,Corroborating evidence,1,0.886945,False
+t417l,1,Corroborating evidence,1,0.859196,False
+t425l,1,Corroborating evidence,1,0.892347,False
+t445l,1,Corroborating evidence,1,0.90074,False
+t447l,1,Corroborating evidence,1,0.965289,False
+t467l,1,Corroborating evidence,1,0.671354,False
+t469l,0,Corroborating evidence,1,0.679985,False
+t477l,1,Corroborating evidence,1,0.927517,False
+t503l,0,Corroborating evidence,1,0.559792,False
+t507l,1,Corroborating evidence,1,0.930051,False
+t509l,1,Corroborating evidence,1,0.850362,False
+t521l,1,Insufficient evidence — manual review,1,0.861897,True
+t547l,1,Corroborating evidence,1,0.90485,False
+t565l,1,Corroborating evidence,1,0.954907,False
+t567l,1,Corroborating evidence,1,0.95193,False
+t577l,1,Corroborating evidence,1,0.976819,False
+t589l,1,Corroborating evidence,1,0.827045,False
+t595l,1,Corroborating evidence,1,0.926906,False
+t665l,1,Corroborating evidence,1,0.930735,False
+t677l,1,Corroborating evidence,1,0.80686,False
+t679l,1,Corroborating evidence,1,0.968973,False
+t683l,1,Corroborating evidence,1,0.879474,False
+t689l,1,Corroborating evidence,1,0.988404,False
+t693l,1,Corroborating evidence,1,0.960195,False
+t707l,1,Corroborating evidence,1,0.930595,False
+t709l,1,Corroborating evidence,1,0.919412,False
+t717l,1,Corroborating evidence,1,0.846335,False
+t719l,1,Corroborating evidence,1,0.52286,False
+t731l,1,Corroborating evidence,1,0.772202,False
+t737l,1,Corroborating evidence,1,0.933986,False
+t739l,1,Corroborating evidence,1,0.731714,False
+t741l,1,Corroborating evidence,1,0.94809,False
+t745l,1,Corroborating evidence,1,0.932946,False
+t747l,1,Corroborating evidence,1,0.944336,False
+t755l,1,Corroborating evidence,1,0.959585,False
+t771l,1,Corroborating evidence,1,0.904526,False
+t777l,1,Corroborating evidence,1,0.597227,False
+t787l,1,Corroborating evidence,1,0.88428,False
+t801l,1,Insufficient evidence — manual review,1,0.923001,True
+t817l,0,Corroborating evidence,1,0.462927,False
+t821l,1,Corroborating evidence,1,0.933807,False
+v101l,0,Corroborating evidence,1,0.457715,False
+v111l,0,Corroborating evidence,1,0.547698,False
+v113l,0,Corroborating evidence,1,0.677264,False
+v115l,0,Discordant evidence — manual review,0,0.276321,False
+v119l,0,Corroborating evidence,1,0.632266,False
+v127l,0,Discordant evidence — manual review,0,0.345589,False
+v131l,1,Corroborating evidence,1,0.484157,False
+v133l,1,Corroborating evidence,1,0.651147,False
+v135l,0,Corroborating evidence,1,0.445929,False
+v139l,1,Corroborating evidence,1,0.583509,False
+v141l,0,Corroborating evidence,1,0.387084,False
+v143l,1,Corroborating evidence,1,0.589784,False
+v147l,0,Discordant evidence — manual review,0,0.181348,False
+v153l,0,Discordant evidence — manual review,0,0.290855,False
+v155l,0,Discordant evidence — manual review,0,0.36851,False
+v159l,1,Corroborating evidence,1,0.595267,False
+v169l,0,Discordant evidence — manual review,0,0.278375,False
+v177l,0,Corroborating evidence,1,0.556422,False
+v179l,0,Discordant evidence — manual review,0,0.075216,False
+v181l,0,Corroborating evidence,1,0.421347,False
+v197l,1,Corroborating evidence,1,0.682628,False
+v199l,1,Corroborating evidence,1,0.59456,False
+v201l,0,Corroborating evidence,1,0.437754,False
+v205l,0,Discordant evidence — manual review,0,0.248463,False
+v207l,0,Discordant evidence — manual review,0,0.133998,False
+v211l,0,Corroborating evidence,1,0.54011,False
+v217l,0,Discordant evidence — manual review,0,0.221151,False
+v221l,1,Discordant evidence — manual review,0,0.321884,False
+v233l,0,Discordant evidence — manual review,0,0.138481,False
+v241l,0,Discordant evidence — manual review,0,0.206854,False
+v243l,0,Discordant evidence — manual review,0,0.264533,False
+v245l,0,Discordant evidence — manual review,0,0.160647,False
+v247l,0,Discordant evidence — manual review,0,0.092708,False
+v253l,1,Corroborating evidence,1,0.591927,False
+v255l,1,Corroborating evidence,1,0.559102,False
+v257l,0,Corroborating evidence,1,0.472116,False
+v259l,0,Insufficient evidence — manual review,1,0.550411,True
+v271l,0,Corroborating evidence,1,0.643991,False
+v275l,1,Corroborating evidence,1,0.577796,False
+v283l,0,Discordant evidence — manual review,0,0.274607,False
+v289l,0,Corroborating evidence,1,0.554008,False
+v291l,0,Corroborating evidence,1,0.455536,False
+v293l,0,Corroborating evidence,1,0.523769,False
+v295l,0,Corroborating evidence,1,0.405705,False
+v303l,0,Corroborating evidence,1,0.478617,False
+v307l,0,Discordant evidence — manual review,0,0.324152,False
+v309l,1,Corroborating evidence,1,0.48049,False
+v317l,0,Discordant evidence — manual review,0,0.130868,False
+v319l,0,Discordant evidence — manual review,0,0.220672,False
+v323l,0,Corroborating evidence,1,0.575608,False
+v325l,0,Discordant evidence — manual review,0,0.198884,False
+v327l,0,Discordant evidence — manual review,0,0.333674,False
+v329l,1,Corroborating evidence,1,0.429571,False
+v337l,0,Corroborating evidence,1,0.377735,False
+v347l,0,Discordant evidence — manual review,0,0.352244,False
+v353l,0,Discordant evidence — manual review,0,0.180086,False
+v355l,0,Discordant evidence — manual review,0,0.352859,False
+v359l,0,Discordant evidence — manual review,0,0.288481,False
+v361l,0,Corroborating evidence,1,0.379202,False
+v365l,0,Corroborating evidence,1,0.492398,False
+v367l,0,Corroborating evidence,1,0.495091,False
+v369l,1,Corroborating evidence,1,0.644405,False
+v371l,0,Discordant evidence — manual review,0,0.302151,False
+v373l,0,Discordant evidence — manual review,0,0.34641,False
+v375l,0,Discordant evidence — manual review,0,0.361339,False
+v381l,0,Discordant evidence — manual review,0,0.237664,False
+v395l,0,Discordant evidence — manual review,0,0.358594,False
+v399l,0,Corroborating evidence,1,0.610559,False
+v401l,0,Corroborating evidence,1,0.497628,False
+v403l,0,Corroborating evidence,1,0.753931,False
+v405l,0,Discordant evidence — manual review,0,0.229514,False
+v419l,0,Corroborating evidence,1,0.481555,False
+v421l,0,Corroborating evidence,1,0.666951,False
+v423l,0,Corroborating evidence,1,0.474815,False
+v427l,0,Discordant evidence — manual review,0,0.3568,False
+v431l,0,Discordant evidence — manual review,0,0.135925,False
+v433l,0,Corroborating evidence,1,0.374561,False
+v437l,0,Discordant evidence — manual review,0,0.287185,False
+v453l,0,Discordant evidence — manual review,0,0.164819,False
+v459l,0,Corroborating evidence,1,0.509188,False
+v463l,0,Insufficient evidence — manual review,1,0.304328,True
+v471l,1,Corroborating evidence,1,0.76115,False
+v473l,0,Corroborating evidence,1,0.494871,False
+v475l,0,Insufficient evidence — manual review,1,0.502872,True
+v479l,0,Corroborating evidence,1,0.672835,False
+v481l,0,Corroborating evidence,1,0.501317,False
+v483l,0,Discordant evidence — manual review,0,0.320375,False
+v489l,0,Corroborating evidence,1,0.4283,False
+v491l,0,Discordant evidence — manual review,0,0.134373,False
+v501l,0,Discordant evidence — manual review,0,0.231208,False
+v505l,0,Corroborating evidence,1,0.530423,False
+v511l,0,Discordant evidence — manual review,0,0.198637,False
+v513l,0,Corroborating evidence,1,0.422873,False
+v519l,0,Discordant evidence — manual review,0,0.113531,False
+v523l,1,Corroborating evidence,1,0.673607,False
+v525l,1,Corroborating evidence,1,0.716457,False
+v531l,0,Insufficient evidence — manual review,1,0.353954,True
+v533l,0,Corroborating evidence,1,0.567699,False
+v535l,0,Discordant evidence — manual review,0,0.128001,False
+v541l,1,Corroborating evidence,1,0.786589,False
+v549l,0,Corroborating evidence,1,0.461559,False
+v551l,0,Corroborating evidence,1,0.455389,False
+v557l,0,Discordant evidence — manual review,0,0.171005,False
+v559l,1,Corroborating evidence,1,0.570551,False
+v569l,0,Discordant evidence — manual review,0,0.326586,False
+v571l,1,Corroborating evidence,1,0.787943,False
+v573l,1,Corroborating evidence,1,0.600084,False
+v575l,0,Discordant evidence — manual review,0,0.189297,False
+v579l,1,Corroborating evidence,1,0.834853,False
+v581l,0,Corroborating evidence,1,0.561687,False
+v583l,0,Corroborating evidence,1,0.556424,False
+v585l,0,Discordant evidence — manual review,0,0.297898,False
+v597l,1,Corroborating evidence,1,0.590526,False
+v601l,0,Discordant evidence — manual review,0,0.218019,False
+v607l,1,Corroborating evidence,1,0.545454,False
+v609l,0,Corroborating evidence,1,0.408586,False
+v611l,0,Discordant evidence — manual review,0,0.276203,False
+v615l,0,Discordant evidence — manual review,0,0.285464,False
+v619l,0,Corroborating evidence,1,0.595494,False
+v621l,0,Discordant evidence — manual review,0,0.293118,False
+v623l,0,Discordant evidence — manual review,0,0.128291,False
+v625l,1,Corroborating evidence,1,0.656994,False
+v627l,0,Corroborating evidence,1,0.442741,False
+v629l,1,Corroborating evidence,1,0.389912,False
+v633l,0,Corroborating evidence,1,0.430087,False
+v635l,1,Corroborating evidence,1,0.417299,False
+v641l,0,Discordant evidence — manual review,0,0.352311,False
+v643l,0,Discordant evidence — manual review,0,0.354444,False
+v647l,0,Corroborating evidence,1,0.743654,False
+v649l,0,Corroborating evidence,1,0.451082,False
+v655l,0,Discordant evidence — manual review,0,0.241574,False
+v663l,0,Discordant evidence — manual review,0,0.215979,False
+v671l,0,Discordant evidence — manual review,0,0.264675,False
+v687l,0,Discordant evidence — manual review,0,0.36412,False
+v701l,1,Corroborating evidence,1,0.727905,False
+v711l,0,Discordant evidence — manual review,0,0.304843,False
+v713l,0,Corroborating evidence,1,0.551115,False
+v721l,0,Corroborating evidence,1,0.389268,False
+v725l,0,Corroborating evidence,1,0.645609,False
+v727l,0,Discordant evidence — manual review,0,0.272115,False
+v729l,1,Corroborating evidence,1,0.595697,False
+v733l,1,Corroborating evidence,1,0.444904,False
+v743l,0,Discordant evidence — manual review,0,0.105055,False
+v749l,0,Corroborating evidence,1,0.423492,False
+v759l,0,Corroborating evidence,1,0.479434,False
+v761l,1,Corroborating evidence,1,0.55705,False
+v763l,0,Corroborating evidence,1,0.634183,False
+v765l,1,Corroborating evidence,1,0.712152,False
+v767l,0,Discordant evidence — manual review,0,0.338561,False
+v769l,1,Corroborating evidence,1,0.585005,False
+v773l,1,Corroborating evidence,1,0.499031,False
+v775l,0,Corroborating evidence,1,0.556075,False
+v779l,0,Corroborating evidence,1,0.505855,False
+v781l,0,Corroborating evidence,1,0.573986,False
+v783l,1,Corroborating evidence,1,0.811029,False
+v791l,0,Corroborating evidence,1,0.532271,False
+v793l,1,Corroborating evidence,1,0.584678,False
+v795l,0,Corroborating evidence,1,0.577833,False
+v797l,1,Corroborating evidence,1,0.74896,False
+v803l,1,Corroborating evidence,1,0.603209,False
+v805l,1,Corroborating evidence,1,0.743653,False
+v809l,0,Discordant evidence — manual review,0,0.302169,False
+v811l,0,Corroborating evidence,1,0.470107,False
+v813l,1,Corroborating evidence,1,0.623579,False
+v815l,1,Discordant evidence — manual review,0,0.365148,False
+v823l,1,Corroborating evidence,1,0.616086,False
+v827l,0,Corroborating evidence,1,0.596604,False
+v831l,1,Corroborating evidence,1,0.5505,False
+v833l,0,Discordant evidence — manual review,0,0.214431,False
+v837l,1,Corroborating evidence,1,0.540587,False
+v843l,0,Discordant evidence — manual review,0,0.335063,False
+v845l,0,Corroborating evidence,1,0.615526,False

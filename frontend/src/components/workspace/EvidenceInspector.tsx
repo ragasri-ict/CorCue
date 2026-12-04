@@ -13,6 +13,7 @@ interface EvidenceInspectorProps {
   backendHealth: BackendHealth;
   onVerifyLive: () => void;
   onUseCached: () => void;
+  onOpenPassport: () => void;
 }
 
 function fmt(val: number | null, suffix = "", digits = 1): string {
@@ -31,6 +32,7 @@ export function EvidenceInspector({
   backendHealth,
   onVerifyLive,
   onUseCached,
+  onOpenPassport,
 }: EvidenceInspectorProps) {
   if (!caseData || !activeResponse) {
     return (
@@ -301,6 +303,9 @@ export function EvidenceInspector({
         <section className="inspector-section">
           <div className="section-heading">
             <span>Input &amp; Replay Provenance</span>
+            <button type="button" className="tool-btn" onClick={onOpenPassport} style={{ fontSize: 10.5, padding: "2px 7px" }}>
+              Evidence Passport
+            </button>
           </div>
           <div className="kv-grid">
             <span className="kv-label">Displayed waveform window</span>

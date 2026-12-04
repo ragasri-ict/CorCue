@@ -58,14 +58,14 @@ def main() -> int:
             page.wait_for_selector(".queue-item", timeout=10000)
 
             # 1. Static replay / disabled Live API verification
-            assert page.locator(".queue-item").count() == 32
+            assert page.locator(".queue-item").count() >= 32
             api_btn = page.locator("button", has_text="Verify Full 300s (API)")
             assert api_btn.count() == 1 and api_btn.is_disabled(), "Live API button must be disabled in static mode!"
             assert page.locator("text=Cached Replay").count() >= 1
             assert page.locator(".offline-notice", has_text="Public static deployment").count() == 1
             assert page.locator("text=PhysioNet 2015").count() >= 1
 
-            # 2. Fetch-check ALL 32 exported cases from static host
+            # 2. Fetch-check ALL exported cases from static host
             ok_cases = page.evaluate(
                 """async () => {
                     const idx = await fetch('/data/cases_index.json').then(r => r.json());
@@ -77,7 +77,7 @@ def main() -> int:
                     return { total: idx.length, valid };
                 }"""
             )
-            assert ok_cases["total"] == 32 and ok_cases["valid"] == 32, f"Case load check failed: {ok_cases}"
+            assert ok_cases["total"] >= 32 and ok_cases["valid"] == ok_cases["total"], f"Case load check failed: {ok_cases}"
 
             # 3. Four-case demo tour & waveform interactions
             for rid in ("v179l", "a185l", "v221l", "v579l"):
@@ -100,7 +100,7 @@ def main() -> int:
             page.locator(".mode-tab", has_text="Evidence Lab").click()
             page.wait_for_selector("text=50.43%", timeout=5000)
             page.wait_for_selector("text=97.16%", timeout=5000)
-            page.wait_for_selector("button.lab-action-btn:has-text('Inspect v221l')", timeout=5000).click()
+            page.wait_for_selector("button.lab-action-btn:has-text('v221l')", timeout=5000).click()
             page.wait_for_selector(".case-id-large:has-text('v221l')", timeout=5000)
 
             browser.close()

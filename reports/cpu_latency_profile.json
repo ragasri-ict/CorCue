@@ -1,0 +1,36 @@
+{
+  "benchmark_scope": "Single-episode sequential CPU latency over n=375 locked holdout WFDB episodes (after 3 warmup records)",
+  "measured_at_utc": "2026-12-04T18:20:10Z",
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+    "logical_cpus": 4,
+    "python_version": "3.11.9",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.17.1",
+    "sklearn_version": "1.9.1",
+    "wfdb_version": "5.17.0"
+  },
+  "stages": {
+    "record_loading": {
+      "mean_ms": 17.94,
+      "median_ms": 16.15,
+      "p95_ms": 25.78
+    },
+    "feature_extraction": {
+      "mean_ms": 179.01,
+      "median_ms": 157.74,
+      "p95_ms": 320.2
+    },
+    "model_and_policy_inference": {
+      "mean_ms": 116.63,
+      "median_ms": 104.16,
+      "p95_ms": 183.76
+    },
+    "end_to_end_single_episode": {
+      "mean_ms": 313.58,
+      "median_ms": 281.09,
+      "p95_ms": 513.93
+    }
+  }
+}

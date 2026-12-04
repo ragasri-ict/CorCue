@@ -5,6 +5,8 @@ import { SafetyBanner } from "./components/ui/SafetyBanner";
 import { CaseQueue } from "./components/workspace/CaseQueue";
 import { WaveformViewer } from "./components/workspace/WaveformViewer";
 import { EvidenceInspector } from "./components/workspace/EvidenceInspector";
+import { EvidencePassportModal } from "./components/workspace/EvidencePassportModal";
+import { CustomUploadModal } from "./components/workspace/CustomUploadModal";
 import { EvidenceLab } from "./components/evidence/EvidenceLab";
 
 type ActiveTab = "workspace" | "evidence";
@@ -40,6 +42,9 @@ export function App() {
 
   const [labData, setLabData] = useState<EvidenceLabData | null>(null);
   const [loadingLab, setLoadingLab] = useState<boolean>(true);
+  const [showPassport, setShowPassport] = useState<boolean>(false);
+  const [showUpload, setShowUpload] = useState<boolean>(false);
+  const [uploadBanner, setUploadBanner] = useState<string | null>(null);
 
   const selectedIdRef = useRef<string | null>(null);
   const liveAbortRef = useRef<AbortController | null>(null);
@@ -259,6 +264,15 @@ export function App() {
         </nav>
 
         <div className="top-meta-group">
+          <button
+            type="button"
+            className="tool-btn"
+            onClick={() => setShowUpload(true)}
+            title="Validate and inspect a de-identified local 250 Hz 300s JSON recording"
+            style={{ fontSize: 11 }}
+          >
+            Inspect Local JSON
+          </button>
           <span className="prototype-pill">Research Prototype &middot; Not Validated for Clinical Use</span>
         </div>
       </header>
@@ -297,11 +311,42 @@ export function App() {
             onUseCached={() => {
               setLiveResponse(null);
               setLiveError(null);
+              setUploadBanner(null);
             }}
+            onOpenPassport={() => setShowPassport(true)}
           />
         </div>
       ) : (
         <EvidenceLab data={labData} loading={loadingLab} onInspectCase={handleInspectCaseFromLab} />
+      )}
+
+      {uploadBanner && (
+        <div className="upload-toast no-print">
+          <span>{uploadBanner}</span>
+          <button type="button" className="tool-btn" onClick={() => setUploadBanner(null)}>
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {showPassport && caseData && activeResponse && (
+        <EvidencePassportModal
+          caseData={caseData}
+          response={activeResponse}
+          liveMode={liveResponse !== null && liveResponse.record_id === caseData.record_id}
+          onClose={() => setShowPassport(false)}
+        />
+      )}
+
+      {showUpload && (
+        <CustomUploadModal
+          liveAvailable={backendHealth.online && backendHealth.rawAvailable}
+          onResult={(resp, fname) => {
+            setLiveResponse(resp);
+            setUploadBanner(`Verified custom de-identified file '${fname}' via live 300s FastAPI -> ${resp.status}`);
+          }}
+          onClose={() => setShowUpload(false)}
+        />
       )}
     </div>
   );

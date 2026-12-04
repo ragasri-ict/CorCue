@@ -15,7 +15,9 @@ When an ICU monitor triggers one of five critical alarms (`Asystole`, `Bradycard
 - **Missed Genuine Alarms (False Negatives):** `4 / 141` (`f543l`, `f545l`, `v221l`, `v815l`) — below the `99%` retention target set in development.
 - **Abstention Rate (`Insufficient evidence`):** `3.20%` (`12/375`)
 - **Challenge 2015 Score / AUROC / Uncalibrated Brier:** `0.6522` / `0.9260` / `0.1434`
-- **Development-Only Ablation (`*s`, `n = 375`):** Adding independent `PLETH`/`ABP` eliminated dev CV false negatives (`2->0` HistGB, `1->0` RF) and raised dev CV specificity (`+8.11 pp` HistGB, `+11.26 pp` RF).
+- **Official Challenge 2015 Baseline Adaptation (`Li & Silva v0.5`, Python):** Holdout Sens `72.34%` (`FN=39`), Spec `49.15%`, Score `0.4087`.
+- **Untouched External Cross-Hospital Transfer (`VTaC v1.1` Test, `n = 482` VT / `226` US ICU Patients):** Sensitivity **`94.89%`** (`130/137`, `FN=7`, clustered 95% CI `90.97%–98.28%`), Specificity **`35.36%`** (`122/345`, CI `29.29%–41.64%`), AUROC `0.7670`, Score `0.4941`, Abstention `9.96%` (`48/482`).
+- **Development-Only Ablation (`*s`, `n = 375`), Resilience & Latency:** Multi-signal inputs lowered dev-CV FNs (`2->0` HistGB, `1->0` RF) and raised specificity (`+8.11 pp` / `+11.26 pp`). Under synthetic holdout stress (`9` conditions), lost pulsatile channels trigger `100%` abstention, while `0.35 mV` ECG noise reduces sensitivity to `81.56%` (`FN=26`). CPU inference runs in `281.09 ms` median (`513.93 ms` p95), verified with `375/375` clean-env reproduction parity (`requirements.txt`).
 
 ### Boundaries & Ethics
 Corcue is **not clinically validated**, makes no claim of workload reduction or patient-outcome improvement, and **never suppresses bedside alarms**. Source code is proposed for MIT release pending owner sign-off ([LICENSE_PROPOSED_MIT.txt](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt)), separate from PhysioNet Challenge 2015 waveform excerpts governed by ODC-By v1.0. AI-assisted software development is disclosed throughout documentation.

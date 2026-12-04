@@ -1,0 +1,244 @@
+{
+  "study_type": "Synthetic Signal Resilience Stress Benchmark (In-Memory on Locked Holdout *l, n=375)",
+  "model_id": "corcue-hybrid-rf-v1.2.0",
+  "threshold": 0.3736,
+  "generated_at_utc": "2026-12-04T18:17:38Z",
+  "elapsed_sec": 312.46,
+  "disclosure": "Synthetic perturbations applied strictly in memory; original PhysioNet WFDB recordings untouched.",
+  "scenarios": [
+    {
+      "mode": "clean",
+      "title": "Clean Pre-Alarm Recording (Reference)",
+      "description": "Unperturbed [0, 300)s holdout waveforms",
+      "episodes": 375,
+      "tp": 137,
+      "fp": 116,
+      "tn": 118,
+      "fn": 4,
+      "sensitivity": 0.9716,
+      "sensitivity_95ci": [
+        0.9293,
+        0.9889
+      ],
+      "specificity": 0.5043,
+      "specificity_95ci": [
+        0.4407,
+        0.5677
+      ],
+      "challenge_2015_score": 0.6522,
+      "abstentions": 12,
+      "abstention_rate": 0.032,
+      "decisions_changed_vs_clean": 0,
+      "true_alarms_newly_missed_vs_clean": 0,
+      "high_confidence_errors": 10
+    },
+    {
+      "mode": "ppg_removed",
+      "title": "PPG (PLETH) Channel Removed",
+      "description": "Explicitly removes photoplethysmography channel",
+      "episodes": 375,
+      "tp": 141,
+      "fp": 199,
+      "tn": 35,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "sensitivity_95ci": [
+        0.9735,
+        1.0
+      ],
+      "specificity": 0.1496,
+      "specificity_95ci": [
+        0.1096,
+        0.2009
+      ],
+      "challenge_2015_score": 0.4693,
+      "abstentions": 232,
+      "abstention_rate": 0.6187,
+      "decisions_changed_vs_clean": 236,
+      "true_alarms_newly_missed_vs_clean": 0,
+      "high_confidence_errors": 20
+    },
+    {
+      "mode": "abp_removed",
+      "title": "ABP Channel Removed",
+      "description": "Explicitly removes arterial blood pressure channel",
+      "episodes": 375,
+      "tp": 139,
+      "fp": 142,
+      "tn": 92,
+      "fn": 2,
+      "sensitivity": 0.9858,
+      "sensitivity_95ci": [
+        0.9498,
+        0.9961
+      ],
+      "specificity": 0.3932,
+      "specificity_95ci": [
+        0.3328,
+        0.457
+      ],
+      "challenge_2015_score": 0.6031,
+      "abstentions": 79,
+      "abstention_rate": 0.2107,
+      "decisions_changed_vs_clean": 83,
+      "true_alarms_newly_missed_vs_clean": 0,
+      "high_confidence_errors": 19
+    },
+    {
+      "mode": "all_pulsatile_removed",
+      "title": "All Pulsatile Channels Removed (ECG-Only)",
+      "description": "Drops both PLETH and ABP across all 375 episodes",
+      "episodes": 375,
+      "tp": 141,
+      "fp": 234,
+      "tn": 0,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "sensitivity_95ci": [
+        0.9735,
+        1.0
+      ],
+      "specificity": 0.0,
+      "specificity_95ci": [
+        0.0,
+        0.0162
+      ],
+      "challenge_2015_score": 0.376,
+      "abstentions": 375,
+      "abstention_rate": 1.0,
+      "decisions_changed_vs_clean": 363,
+      "true_alarms_newly_missed_vs_clean": 0,
+      "high_confidence_errors": 34
+    },
+    {
+      "mode": "primary_ecg_lead_removed",
+      "title": "Primary ECG Lead Lost",
+      "description": "Drops first ECG lead (flatlines onset if single-lead)",
+      "episodes": 375,
+      "tp": 134,
+      "fp": 109,
+      "tn": 125,
+      "fn": 7,
+      "sensitivity": 0.9504,
+      "sensitivity_95ci": [
+        0.9011,
+        0.9757
+      ],
+      "specificity": 0.5342,
+      "specificity_95ci": [
+        0.4702,
+        0.597
+      ],
+      "challenge_2015_score": 0.6427,
+      "abstentions": 12,
+      "abstention_rate": 0.032,
+      "decisions_changed_vs_clean": 26,
+      "true_alarms_newly_missed_vs_clean": 3,
+      "high_confidence_errors": 6
+    },
+    {
+      "mode": "ecg_gaussian_noise_30s",
+      "title": "ECG Sensor Noise (sigma=0.35 mV, [270\u2013300]s)",
+      "description": "Additive Gaussian motion/EMG noise on all ECG leads",
+      "episodes": 375,
+      "tp": 115,
+      "fp": 61,
+      "tn": 173,
+      "fn": 26,
+      "sensitivity": 0.8156,
+      "sensitivity_95ci": [
+        0.7435,
+        0.8709
+      ],
+      "specificity": 0.7393,
+      "specificity_95ci": [
+        0.6795,
+        0.7914
+      ],
+      "challenge_2015_score": 0.6013,
+      "abstentions": 12,
+      "abstention_rate": 0.032,
+      "decisions_changed_vs_clean": 93,
+      "true_alarms_newly_missed_vs_clean": 22,
+      "high_confidence_errors": 2
+    },
+    {
+      "mode": "ecg_adc_clipping_15s",
+      "title": "ECG Rail Clipping (+/-0.30 mV, [285\u2013300]s)",
+      "description": "Simulates amplifier saturation prior to alarm onset",
+      "episodes": 375,
+      "tp": 134,
+      "fp": 115,
+      "tn": 119,
+      "fn": 7,
+      "sensitivity": 0.9504,
+      "sensitivity_95ci": [
+        0.9011,
+        0.9757
+      ],
+      "specificity": 0.5085,
+      "specificity_95ci": [
+        0.4449,
+        0.5719
+      ],
+      "challenge_2015_score": 0.6278,
+      "abstentions": 12,
+      "abstention_rate": 0.032,
+      "decisions_changed_vs_clean": 46,
+      "true_alarms_newly_missed_vs_clean": 3,
+      "high_confidence_errors": 7
+    },
+    {
+      "mode": "pulsatile_flatline_onset_10s",
+      "title": "Pulsatile Sensor Detachment ([290\u2013300]s Flatline)",
+      "description": "Flatlines PLETH and ABP during EC13 onset window",
+      "episodes": 375,
+      "tp": 141,
+      "fp": 234,
+      "tn": 0,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "sensitivity_95ci": [
+        0.9735,
+        1.0
+      ],
+      "specificity": 0.0,
+      "specificity_95ci": [
+        0.0,
+        0.0162
+      ],
+      "challenge_2015_score": 0.376,
+      "abstentions": 375,
+      "abstention_rate": 1.0,
+      "decisions_changed_vs_clean": 363,
+      "true_alarms_newly_missed_vs_clean": 0,
+      "high_confidence_errors": 30
+    },
+    {
+      "mode": "nan_burst_dropout_20pct_15s",
+      "title": "20% Telemetry Burst NaN Dropout ([285\u2013300]s)",
+      "description": "Deterministic random missing sample bursts across active channels",
+      "episodes": 375,
+      "tp": 141,
+      "fp": 234,
+      "tn": 0,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "sensitivity_95ci": [
+        0.9735,
+        1.0
+      ],
+      "specificity": 0.0,
+      "specificity_95ci": [
+        0.0,
+        0.0162
+      ],
+      "challenge_2015_score": 0.376,
+      "abstentions": 375,
+      "abstention_rate": 1.0,
+      "decisions_changed_vs_clean": 363,
+      "true_alarms_newly_missed_vs_clean": 0,
+      "high_confidence_errors": 0
+    }
+  ]
+}

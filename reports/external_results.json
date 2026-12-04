@@ -1,0 +1,285 @@
+{
+  "evaluation_type": "Retrospective External Multi-Hospital Transfer Evaluation (NOT prospective clinical validation)",
+  "generated_at_utc": "2026-12-04T18:28:50Z",
+  "elapsed_sec": 135.3,
+  "dataset": {
+    "name": "PhysioNet VTaC: A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors",
+    "version": "1.1",
+    "doi": "10.13026/jg2e-tf67",
+    "license": "CC BY-SA 4.0",
+    "hospitals": "Three US hospitals; three bedside monitor manufacturers (Lehman et al., NeurIPS 2023)",
+    "source_path": "https://physionet.org/content/vtac/1.1/",
+    "non_overlap_evidence": "Lehman et al. (NeurIPS 2023) establish independent US multi-hospital cohort non-overlapping with PhysioNet Challenge 2015"
+  },
+  "split": "official_test",
+  "model_metadata": {
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "frozen_threshold": 0.3736,
+    "pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc"
+  },
+  "predeclared_adapter": {
+    "pre_alarm_boundary_seconds": 300.0,
+    "max_samples": 75000,
+    "expected_sampling_rate_hz": 250.0,
+    "alarm_category_forced": "Ventricular_Tachycardia",
+    "channel_name_aliases": {
+      "PPG": "PLETH",
+      "PLETH": "PLETH",
+      "ABP": "ABP",
+      "ART": "ABP"
+    },
+    "ecg_lead_selection_priority": [
+      "II",
+      "V",
+      "V1",
+      "V2",
+      "V5",
+      "I",
+      "III",
+      "AVR",
+      "AVL",
+      "AVF",
+      "V3",
+      "V4",
+      "V6",
+      "MCL"
+    ],
+    "max_ecg_leads_selected": 2,
+    "adapter_rationale": "Preserves Challenge 2015 dual-lead training schema (ecg_lead_count <= 2, prioritizing II and V) strictly deterministically without inspecting waveform SQI, ground-truth labels, or model predictions."
+  },
+  "accounting": {
+    "episodes_attempted": 482,
+    "episodes_loaded": 482,
+    "load_failures": 0,
+    "feature_extraction_failures": 0,
+    "patient_records_unique": 226,
+    "observed_fs_hz": [
+      250.0
+    ],
+    "observed_raw_sig_lengths": [
+      90000
+    ],
+    "raw_ecg_leads_distribution": {
+      "3": 331,
+      "4": 138,
+      "7": 8,
+      "12": 5
+    },
+    "failure_log": []
+  },
+  "vtac_test_metrics": {
+    "episodes": 482,
+    "patient_records": 226,
+    "true_alarms": 137,
+    "false_alarms": 345,
+    "true_prevalence": 0.2842,
+    "tp": 130,
+    "fp": 223,
+    "tn": 122,
+    "fn": 7,
+    "sensitivity": 0.9489,
+    "specificity": 0.3536,
+    "ppv": 0.3683,
+    "npv": 0.9457,
+    "auroc": 0.767,
+    "brier_score_uncalibrated": 0.2128,
+    "challenge_2015_score": 0.4941,
+    "abstention_count": 48,
+    "abstention_rate": 0.0996,
+    "coverage_rate": 0.9004,
+    "patient_clustered_95ci_2000boot": {
+      "sensitivity_95ci": [
+        0.9097,
+        0.9828
+      ],
+      "specificity_95ci": [
+        0.2929,
+        0.4164
+      ],
+      "ppv_95ci": [
+        0.2927,
+        0.4467
+      ],
+      "npv_95ci": [
+        0.9037,
+        0.9829
+      ],
+      "challenge_2015_score_95ci": [
+        0.4345,
+        0.5528
+      ],
+      "auroc_95ci": [
+        0.7105,
+        0.8235
+      ],
+      "abstention_rate_95ci": [
+        0.0589,
+        0.146
+      ]
+    },
+    "selective_covered_only": {
+      "covered_episodes": 434,
+      "tp": 113,
+      "fp": 192,
+      "tn": 122,
+      "fn": 7,
+      "sensitivity": 0.9417,
+      "specificity": 0.3885
+    },
+    "state_distribution": {
+      "Corroborating evidence": 305,
+      "Discordant evidence \u2014 manual review": 129,
+      "Insufficient evidence \u2014 manual review": 48
+    }
+  },
+  "subgroups_diagnostic": {
+    "with_abp": {
+      "episodes": 183,
+      "true_alarms": 51,
+      "false_alarms": 132,
+      "tp": 46,
+      "fp": 56,
+      "tn": 76,
+      "fn": 5,
+      "sensitivity": 0.902,
+      "specificity": 0.5758,
+      "abstentions": 3
+    },
+    "without_abp": {
+      "episodes": 299,
+      "true_alarms": 86,
+      "false_alarms": 213,
+      "tp": 84,
+      "fp": 167,
+      "tn": 46,
+      "fn": 2,
+      "sensitivity": 0.9767,
+      "specificity": 0.216,
+      "abstentions": 45
+    }
+  },
+  "comparator_cinc2015_holdout_vt_only": {
+    "episodes": 172,
+    "true_alarms": 44,
+    "false_alarms": 128,
+    "tp": 42,
+    "fp": 65,
+    "tn": 63,
+    "fn": 2,
+    "sensitivity": 0.9545,
+    "specificity": 0.4922,
+    "ppv": 0.3925,
+    "npv": 0.9692,
+    "challenge_2015_score": 0.5833,
+    "false_alarms_flagged_per_100": 49.22,
+    "genuine_alarms_missed_per_100": 4.55,
+    "auroc": 0.8594,
+    "brier_score": 0.1722,
+    "abstention_count": 4,
+    "abstention_rate": 0.0233,
+    "coverage_rate": 0.9767,
+    "selective_classification_covered_only": {
+      "covered_episodes": 168,
+      "excluded_abstentions": 4,
+      "tp": 42,
+      "fp": 61,
+      "tn": 63,
+      "fn": 2,
+      "sensitivity": 0.9545,
+      "specificity": 0.5081
+    },
+    "state_counts": {
+      "Corroborating evidence": 103,
+      "Discordant evidence \u2014 manual review": 65,
+      "Insufficient evidence \u2014 manual review": 4
+    }
+  },
+  "latency_ms_per_episode": {
+    "load_mean_ms": 13.35,
+    "load_p95_ms": 18.51,
+    "feature_extract_median_ms": 100.98,
+    "feature_extract_p95_ms": 132.48,
+    "model_batch_total_ms": 95.38,
+    "end_to_end_median_ms": 113.51,
+    "end_to_end_p95_ms": 151.59
+  },
+  "sample_false_negatives": [
+    {
+      "event_id": "0fec9e_0108",
+      "patient_record_id": "0fec9e",
+      "final_prob": 0.360162,
+      "best_ecg_sqi_10s": 0.5884539073384857,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.7711401955236674,
+      "selected_ecg_leads": "II|V",
+      "abp_present": true,
+      "pleth_present": true
+    },
+    {
+      "event_id": "10edeb_0036",
+      "patient_record_id": "10edeb",
+      "final_prob": 0.327723,
+      "best_ecg_sqi_10s": 0.9950726475551045,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9945414085414898,
+      "selected_ecg_leads": "II|V",
+      "abp_present": true,
+      "pleth_present": true
+    },
+    {
+      "event_id": "2b2388_0079",
+      "patient_record_id": "2b2388",
+      "final_prob": 0.346689,
+      "best_ecg_sqi_10s": 0.6784422436190249,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.8893297019995063,
+      "selected_ecg_leads": "II|V",
+      "abp_present": false,
+      "pleth_present": true
+    },
+    {
+      "event_id": "3a2e14_0670",
+      "patient_record_id": "3a2e14",
+      "final_prob": 0.355348,
+      "best_ecg_sqi_10s": 0.6590325078968061,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9895541060748315,
+      "selected_ecg_leads": "II|V",
+      "abp_present": true,
+      "pleth_present": true
+    },
+    {
+      "event_id": "5934e6_0528",
+      "patient_record_id": "5934e6",
+      "final_prob": 0.359588,
+      "best_ecg_sqi_10s": 0.9913006570188602,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9856253243796157,
+      "selected_ecg_leads": "II|V",
+      "abp_present": true,
+      "pleth_present": true
+    },
+    {
+      "event_id": "80742f_2076",
+      "patient_record_id": "80742f",
+      "final_prob": 0.365907,
+      "best_ecg_sqi_10s": 0.6503839393862085,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9878042737273319,
+      "selected_ecg_leads": "II|V",
+      "abp_present": true,
+      "pleth_present": true
+    },
+    {
+      "event_id": "888e8a_0127",
+      "patient_record_id": "888e8a",
+      "final_prob": 0.367774,
+      "best_ecg_sqi_10s": 0.7989791178344536,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9728024521282276,
+      "selected_ecg_leads": "II|V",
+      "abp_present": false,
+      "pleth_present": true
+    }
+  ]
+}

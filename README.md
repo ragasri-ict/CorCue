@@ -73,12 +73,27 @@ corcue/policy.py — Uncalibrated RF score vs threshold (tau = 0.3736) + quality
 | Model (Dev `*s` Trained Only) | TP / 141 | FP | TN / 234 | FN | Sensitivity (95% CI) | Specificity (95% CI) | Challenge Score | AUROC | Brier (Uncalib.) |
 |---|---:|---:|---:|---:|---|---|---|---|---:|
 | Baseline 0 (All Genuine) | 141 | 234 | 0 | 0 | 100.0% | 0.0% | 0.3760 | — | — |
-| Baseline 1 (Deterministic Rule) | 127 | 130 | 104 | 14 | 90.07% | 44.44% | 0.5360 | — | — |
+| Challenge 2015 Sample (Li & Silva v0.5, Python Adapt.) | 102 | 119 | 115 | 39 | 72.34% | 49.15% | 0.4087 | — | — |
+| Baseline 1 (Deterministic Multi-Window Rule) | 127 | 130 | 104 | 14 | 90.07% | 44.44% | 0.5360 | — | — |
 | `C0` Original HistGB (`v1.1.0`) | 139 | 163 | 71 | 2 | 98.58% (94.98–99.61%) | 30.34% (24.81–36.51%) | 0.5483 | 0.9146 | 0.1230 |
 | **`C3b` Corcue Hybrid RF (`v1.2.0`)** | **137** | **116** | **118** | **4** | **97.16%** (92.93–98.89%) | **50.43%** (44.07–56.77%) | **0.6522** (0.5955–0.7054) | **0.9260** | 0.1434 |
 
 - **Abstention (`Insufficient evidence — manual review`):** `3.20%` (`12/375`, 95% CI `1.84%–5.51%`), giving `96.80%` coverage (`363/375`; selective covered sensitivity `97.01%`, specificity `51.53%`).
 - **Multisignal Ablation (Development CV `*s` Only, `n = 375`):** Adding `PLETH`/`ABP` to ECG reduced dev FNs (`2->0` HistGB, `1->0` RF) and increased dev specificity (`+8.11 pp` HistGB, `+11.26 pp` RF).
+
+### Untouched External Multi-Hospital Clinical Transfer ([`reports/external_validation_report.md`](file:///c:/Users/Lenovo/Projects/CorCue/reports/external_validation_report.md))
+- **Dataset:** Open-access [PhysioNet VTaC v1.1](https://doi.org/10.13026/jg2e-tf67) official `test` split (`DOI: 10.13026/jg2e-tf67`, `CC BY-SA 4.0`, three non-overlapping US hospitals & monitor vendors, `964/964` WFDB files SHA-256 verified): **`482`** VT events across **`226`** unique patient records (`True=137`, `False=345`, `0` load/extraction failures).
+- **Zero-Tuning Frozen Evaluation (`corcue-hybrid-rf-v1.2.0`, `tau = 0.3736`, `[0, 300.0)s` predeclared 2-lead ECG adapter):**
+  - **Sensitivity (True VT Retention):** **`94.89%`** (`130/137`, `FN=7`, patient-clustered 95% CI `90.97%–98.28%`)
+  - **Specificity (False VT Flagged):** **`35.36%`** (`122/345`, patient-clustered 95% CI `29.29%–41.64%`)
+  - **AUROC / Challenge Score / Uncalibrated Brier:** **`0.7670`** (`0.7105–0.8235`) / **`0.4941`** (`0.4345–0.5528`) / `0.2128`
+  - **Abstention:** **`9.96%`** (`48/482`, CI `5.89%–14.60%`); **With ABP (`n=183`):** Sens `90.20%`, Spec `57.58%`, FN `5`; **Without ABP (`n=299`):** Sens `97.67%`, Spec `21.60%`, FN `2`.
+  - Shows honest cross-hospital distribution shift vs. Challenge 2015 Holdout VT (`n=172`: Sens `95.45%`, Spec `49.22%`, AUROC `0.8594`).
+
+### Failure Atlas, Signal Resilience & Measured CPU Latency
+- **Clinical Failure Atlas ([`reports/failure_atlas.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/failure_atlas.json)):** Audits all `4` held-out missed genuine alarms (`f543l`, `f545l`, `v221l`, `v815l`) and zero-specificity Tachycardia retention (`0/5` TN, e.g. `t383l`), all exported for waveform inspection (`36` static cases).
+- **Signal Resilience Stress ([`reports/signal_resilience.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/signal_resilience.json)):** Across `9` in-memory holdout perturbations (`n=375`), `all_pulsatile_removed`, `pulsatile_flatline_onset_10s`, and `nan_burst_dropout_20pct_15s` trigger `100%` (`375/375`) safety abstention with `0` FNs, while **`ecg_gaussian_noise_30s` (`0.35 mV`) exposed a negative safety finding**: sensitivity dropped from `97.16%` to `81.56%` (`FN=26`) because clean pulsatile signals satisfied single-modality sufficiency despite noisy ECG.
+- **CPU Inference Profile ([`reports/cpu_latency_profile.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/cpu_latency_profile.json)):** Over `n=375` sequential WFDB episodes (Python `3.11.9`, 4 logical CPUs): median **`281.09 ms`** (mean `313.58 ms`, p95 `513.93 ms`).
 
 ### Failure Analysis & Known Limitations ([`LIMITATIONS.md`](file:///c:/Users/Lenovo/Projects/CorCue/LIMITATIONS.md))
 - **Missed 99% dev retention target on holdout:** `4` genuine alarms missed (`f543l`, `f545l`, `v221l`, `v815l`), yielding `97.16%` sensitivity (`FN=4/141`).
@@ -114,7 +129,7 @@ python3 -m venv .venv
 Open `http://127.0.0.1:5173`.
 
 ### Offline / Static Replay vs. Live FastAPI Inference & Vercel Deployment
-- **Static Public Demo (Vercel via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json)):** Built with `VITE_STATIC_DEMO=true npm run build` inside `frontend/`. Serves all 32 precomputed recorded cases (`frontend/public/data/cases/*.json`) and frozen `Evidence Lab` artifacts (`frontend/public/data/evidence_lab.json`) with zero Python backend; `Verify Full 300s (API)` is cleanly disabled with explicit static-demo labeling.
+- **Static Public Demo (Vercel via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json)):** Built with `VITE_STATIC_DEMO=true npm run build` inside `frontend/`. Serves all 36 precomputed recorded cases (`frontend/public/data/cases/*.json`), resilience trace comparisons (`frontend/public/data/resilience_cases.json`), printable Evidence Passport export, de-identified local JSON schema validation, and frozen `Evidence Lab` artifacts (`frontend/public/data/evidence_lab.json`) with zero Python backend; `Verify Full 300s (API)` is cleanly disabled with explicit static-demo labeling.
 - **With FastAPI backend + local PhysioNet files running:** Clicking **Verify Full 300s (API)** sends `record_id` to `POST /api/v1/verify-recorded-case`, loading the full `75,000`-sample pre-alarm recording (`[0, 300s)`) verified against the manifest for exact parity with frozen evaluation.
 - **Without backend or raw PhysioNet files (Offline / Static Mode):** The UI runs cleanly from precomputed 300s frozen case artifacts (`frontend/public/data/cases/*.json`) while displaying the synchronized final `60s` waveform strip (`[240, 300s)`). Offline unavailability is surfaced explicitly in the inspector.
 
@@ -141,9 +156,9 @@ In the left queue **4-Case Demo Tour (Holdout Examples)**, inspect these four pr
 | 5. Feature Cache & Baselines | `.\.venv\Scripts\python.exe scripts\run_baselines.py` | Executed in Phase 1; `v1.1.0` vs `v1.2.0` shared feature parity (`69` cols, `atol=1e-12`) re-verified in `test_phase4_fixes.py`. |
 | 6. Dev Experiments (CV & Ablation) | `.\.venv\Scripts\python.exe scripts\run_phase2_experiments.py` | Executed in Phase 2 (`*s` only); frozen results preserved without re-running. |
 | 7. Model Freeze (`C3b`) | `.\.venv\Scripts\python.exe scripts\freeze_final_model.py` | Frozen prior to holdout (`a678f73...`); pipeline SHA-256 (`e8f0edaabe0ecf02...`) re-verified in Phase 5. |
-| 8. Held-Out Evaluation (`*l`) | `.\.venv\Scripts\python.exe scripts\evaluate_holdout.py` | Executed once post-freeze; predictions (`TP=137, FP=116, TN=118, FN=4`) independently recomputed in Phase 5. |
-| 9. Unit & Regression Tests | `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` | **Re-verified directly in Phase 5 (`24/24` passed).** |
-| 10. Static & Local App Launch | `.\start_corcue.ps1` or `cd frontend; $env:VITE_STATIC_DEMO="true"; npm run build` | **Re-verified directly in Phase 5** (FastAPI + Vite + pure static `frontend/dist/` Playwright QA). |
+| 8. Held-Out & Clean-Env Repro | `.\.venv\Scripts\python.exe scripts\verify_clean_repro.py` | Executed inside fresh isolated Python 3.11.9 venv from `requirements.txt` (`198.3s`); `375/375` exact holdout parity (`TP=137, FP=116, TN=118, FN=4`, `max_abs_score_diff=0.0`). |
+| 9. External VTaC & Sprint Tests | `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` | **`29/29` passed (`3.453s`)** across core integrity, API parity, baselines, failure atlas, resilience, latency, and VTaC (`482/482`). |
+| 10. Static & Local App Launch | `.\start_corcue.ps1` or `cd frontend; $env:VITE_STATIC_DEMO="true"; npm run build` | **Re-verified directly** (`36/36` static cases, Playwright desktop/mobile QA, `0` console/HTTP errors). |
 
 ---
 

@@ -32,6 +32,11 @@ function corcueArtifactsPlugin(): Plugin {
       const failureAnalysis = readJsonIfExists(path.join(repoRoot, "reports", "holdout_failure_analysis.json"));
       const selectedDemos = readJsonIfExists(path.join(repoRoot, "reports", "selected_demonstration_cases.json"));
       const modelConfig = readJsonIfExists(path.join(repoRoot, "models", "final_corcue_v1", "model_config.json"));
+      const baselinesComparison = readJsonIfExists(path.join(repoRoot, "reports", "baselines_comparison.json"));
+      const externalValidation = readJsonIfExists(path.join(repoRoot, "reports", "external_results.json"));
+      const failureAtlas = readJsonIfExists(path.join(repoRoot, "reports", "failure_atlas.json"));
+      const signalResilience = readJsonIfExists(path.join(repoRoot, "reports", "signal_resilience.json"));
+      const cpuLatencyProfile = readJsonIfExists(path.join(repoRoot, "reports", "cpu_latency_profile.json"));
 
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(
@@ -44,6 +49,11 @@ function corcueArtifactsPlugin(): Plugin {
           failure_analysis: failureAnalysis,
           selected_demonstration_cases: selectedDemos,
           model_metadata: modelConfig,
+          baselines_comparison: baselinesComparison,
+          external_validation: externalValidation,
+          failure_atlas: failureAtlas,
+          signal_resilience: signalResilience,
+          cpu_latency_profile: cpuLatencyProfile,
         })
       );
     });

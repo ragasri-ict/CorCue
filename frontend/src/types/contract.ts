@@ -356,4 +356,189 @@ export interface EvidenceLabData {
       rationale: string[];
     }>;
   } | null;
+  baselines_comparison?: {
+    official_sample_adaptation: {
+      name: string;
+      attribution: string;
+      protocol_enforced: string;
+      implementation_differences: string[];
+      development_375: BaselineMetricsBlock & { episodes: number };
+      locked_holdout_375: BaselineMetricsBlock & { episodes: number };
+    };
+  } | null;
+  external_validation?: {
+    evaluation_type: string;
+    dataset: {
+      name: string;
+      version: string;
+      doi: string;
+      license: string;
+      hospitals: string;
+    };
+    accounting: {
+      episodes_attempted: number;
+      episodes_loaded: number;
+      load_failures: number;
+      feature_extraction_failures: number;
+      patient_records_unique: number;
+      observed_fs_hz: number[];
+      observed_raw_sig_lengths: number[];
+    };
+    vtac_test_metrics: BaselineMetricsBlock & {
+      episodes: number;
+      patient_records: number;
+      true_alarms: number;
+      false_alarms: number;
+      true_prevalence: number;
+      ppv: number;
+      npv: number;
+      auroc: number;
+      brier_score_uncalibrated: number;
+      abstention_count: number;
+      abstention_rate: number;
+      coverage_rate: number;
+      patient_clustered_95ci_2000boot: Record<string, [number, number]>;
+      selective_covered_only: {
+        covered_episodes: number;
+        tp: number;
+        fp: number;
+        tn: number;
+        fn: number;
+        sensitivity: number;
+        specificity: number;
+      };
+      state_distribution: Record<string, number>;
+    };
+    subgroups_diagnostic: {
+      with_abp: { episodes: number; sensitivity: number; specificity: number; fn: number; abstentions: number };
+      without_abp: { episodes: number; sensitivity: number; specificity: number; fn: number; abstentions: number };
+    };
+    comparator_cinc2015_holdout_vt_only: BaselineMetricsBlock & {
+      episodes: number;
+      true_alarms: number;
+      false_alarms: number;
+      auroc: number;
+      brier_score: number;
+      abstention_count: number;
+      abstention_rate: number;
+    };
+  } | null;
+  failure_atlas?: {
+    model_id: string;
+    threshold: number;
+    holdout_sensitivity: number;
+    target_retention: number;
+    target_met: boolean;
+    total_missed_genuine_alarms: number;
+    missed_genuine_alarms: Array<{
+      record_id: string;
+      alarm_type: string;
+      historical_label: string;
+      model_status: string;
+      rf_score: number | null;
+      threshold: number;
+      failure_group: string;
+      measurements: {
+        ecg_leads: string;
+        best_ecg_sqi_10s: number | null;
+        best_ecg_rate_10s_bpm: number | null;
+        best_ecg_rate_60s_bpm: number | null;
+        best_ecg_qrs_width_15s_ms: number | null;
+        best_ecg_morph_corr: number | null;
+        best_ecg_vf_spectral_ratio_10s: number | null;
+        best_pulsatile_source: string | null;
+        best_pulsatile_sqi_10s: number | null;
+        best_pulsatile_rate_10s_bpm: number | null;
+        abp_pp_ratio_10v60: number | null;
+      };
+      rationale: string[];
+      failure_hypothesis: string;
+      safety_lesson: string;
+    }>;
+    tachycardia_zero_specificity_subset: {
+      episodes_total: number;
+      false_alarms_count: number;
+      true_negatives: number;
+      specificity: number;
+      summary: string;
+      cases: Array<{
+        record_id: string;
+        model_status: string;
+        abstained: boolean;
+        rf_score: number | null;
+        best_ecg_sqi_10s: number | null;
+        best_ecg_rate_10s_bpm: number | null;
+        best_ecg_max_17beat_30s_bpm: number | null;
+        best_pulsatile_source: string | null;
+        best_pulsatile_sqi_10s: number | null;
+        best_pulsatile_rate_10s_bpm: number | null;
+        why_retained: string;
+      }>;
+    };
+    vt_vf_limitations: string[];
+  } | null;
+  signal_resilience?: {
+    study_type: string;
+    model_id: string;
+    threshold: number;
+    disclosure: string;
+    scenarios: Array<{
+      mode: string;
+      title: string;
+      description: string;
+      episodes: number;
+      tp: number;
+      fp: number;
+      tn: number;
+      fn: number;
+      sensitivity: number;
+      specificity: number;
+      challenge_2015_score: number;
+      abstentions: number;
+      abstention_rate: number;
+      decisions_changed_vs_clean: number;
+      true_alarms_newly_missed_vs_clean: number;
+      high_confidence_errors: number;
+    }>;
+  } | null;
+  cpu_latency_profile?: {
+    benchmark_scope: string;
+    measured_at_utc: string;
+    environment: {
+      os: string;
+      processor: string;
+      logical_cpus: number;
+      python_version: string;
+      numpy_version: string;
+      scipy_version: string;
+      sklearn_version: string;
+      wfdb_version: string;
+    };
+    stages: Record<string, { mean_ms: number; median_ms: number; p95_ms: number }>;
+  } | null;
+}
+
+export interface ResilienceShowcaseCase {
+  record_id: string;
+  alarm_type: AlarmCategory;
+  historical_label: number;
+  fs: number;
+  window_start_sec: number;
+  window_end_sec: number;
+  dataset_attribution: string;
+  conditions: Record<
+    string,
+    {
+      title: string;
+      description: string;
+      status: PermittedStatus;
+      corroboration_score: number;
+      abstained: boolean;
+      rationale: string[];
+      best_ecg_sqi_10s: number | null;
+      best_pulsatile_sqi_10s: number | null;
+      sig_len: number;
+      channels: Array<{ name: string; samples: Array<number | null> }>;
+    }
+  >;
 }

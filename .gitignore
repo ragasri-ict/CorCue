@@ -7,6 +7,9 @@ __pycache__/
 
 # Raw PhysioNet dataset (never commit raw physiological data)
 data/raw/
+data/external_vtac/raw_test/
+data/external_vtac/sample_test/
+data/external_vtac/meta/
 *.dat
 *.hea
 *.atr

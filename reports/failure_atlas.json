@@ -1,0 +1,220 @@
+{
+  "model_id": "corcue-hybrid-rf-v1.2.0",
+  "threshold": 0.3736,
+  "holdout_sensitivity": 0.9716,
+  "target_retention": 0.99,
+  "target_met": false,
+  "total_missed_genuine_alarms": 4,
+  "missed_genuine_alarms": [
+    {
+      "record_id": "f543l",
+      "alarm_type": "Ventricular_Flutter_Fib",
+      "historical_label": "True Alarm (Expert Adjudicated)",
+      "model_status": "Discordant evidence \u2014 manual review",
+      "rf_score": 0.3032,
+      "threshold": 0.3736,
+      "failure_group": "VF False Negative (Missed Genuine VF)",
+      "measurements": {
+        "ecg_leads": "II|V",
+        "best_ecg_sqi_10s": 0.169,
+        "best_ecg_rate_10s_bpm": 171.5,
+        "best_ecg_rate_60s_bpm": 163.9,
+        "best_ecg_qrs_width_15s_ms": 372.0,
+        "best_ecg_morph_corr": 0.554,
+        "best_ecg_vf_spectral_ratio_10s": 0.801,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.998,
+        "best_pulsatile_rate_10s_bpm": 200.0,
+        "abp_pp_ratio_10v60": null
+      },
+      "rationale": [
+        "Best ECG lead rate (10s onset): 171.5 bpm vs 163.9 bpm (60s); SQI 0.17.",
+        "Independent PLETH rate (10s): 200.0 bpm; SQI 1.00.",
+        "ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.80.",
+        "Uncalibrated RF model score: 0.303 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+      ],
+      "failure_hypothesis": "High-quality PLETH (SQI 1.00, 200 bpm) persisted briefly alongside low ECG SQI (0.17) during coarse fibrillatory onset (VF spectral ratio 0.80). Because development *s held only 2 true VF episodes, the tree ensemble discounted fibrillatory ECG energy when PLETH showed fast pulsatile oscillations (score 0.303 < 0.3736).",
+      "safety_lesson": "Detectable PLETH oscillations never exclude Ventricular Flutter/Fibrillation; low ECG SQI during chaotic VF amplitude drops must never trigger deprioritization."
+    },
+    {
+      "record_id": "f545l",
+      "alarm_type": "Ventricular_Flutter_Fib",
+      "historical_label": "True Alarm (Expert Adjudicated)",
+      "model_status": "Discordant evidence \u2014 manual review",
+      "rf_score": 0.3488,
+      "threshold": 0.3736,
+      "failure_group": "VF False Negative (Missed Genuine VF)",
+      "measurements": {
+        "ecg_leads": "II|V",
+        "best_ecg_sqi_10s": 0.353,
+        "best_ecg_rate_10s_bpm": 180.7,
+        "best_ecg_rate_60s_bpm": 137.6,
+        "best_ecg_qrs_width_15s_ms": 384.0,
+        "best_ecg_morph_corr": -0.04,
+        "best_ecg_vf_spectral_ratio_10s": 0.242,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.994,
+        "best_pulsatile_rate_10s_bpm": 150.0,
+        "abp_pp_ratio_10v60": null
+      },
+      "rationale": [
+        "Best ECG lead rate (10s onset): 180.7 bpm vs 137.6 bpm (60s); SQI 0.35.",
+        "Independent PLETH rate (10s): 150.0 bpm; SQI 0.99.",
+        "ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.24.",
+        "Uncalibrated RF model score: 0.349 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+      ],
+      "failure_hypothesis": "Moderate-low ECG template correlation (SQI 0.35) vs clean PLETH (SQI 0.99, 150 bpm) yielded borderline score 0.349 (< 0.3736). Insufficient VF training exemplars in development (n=2 true VF) under-weighted irregular 180.7 bpm electrical-to-150 bpm mechanical divergence.",
+      "safety_lesson": "Rare lethal arrhythmias (VF/VFL: 2/4 = 50% holdout sensitivity) cannot rely on statistical frequency priors from 2 training cases; original bedside alarms stay active unconditionally."
+    },
+    {
+      "record_id": "v221l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "historical_label": "True Alarm (Expert Adjudicated)",
+      "model_status": "Discordant evidence \u2014 manual review",
+      "rf_score": 0.3219,
+      "threshold": 0.3736,
+      "failure_group": "VT False Negative (Missed Genuine VT)",
+      "measurements": {
+        "ecg_leads": "II|V",
+        "best_ecg_sqi_10s": 0.783,
+        "best_ecg_rate_10s_bpm": 82.0,
+        "best_ecg_rate_60s_bpm": 80.9,
+        "best_ecg_qrs_width_15s_ms": 112.0,
+        "best_ecg_morph_corr": 0.956,
+        "best_ecg_vf_spectral_ratio_10s": 0.361,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.943,
+        "best_pulsatile_rate_10s_bpm": 142.4,
+        "abp_pp_ratio_10v60": 0.947
+      },
+      "rationale": [
+        "Best ECG lead rate (10s onset): 82.0 bpm vs 80.9 bpm (60s); SQI 0.78.",
+        "Independent ABP rate (10s): 142.4 bpm; SQI 0.94.",
+        "Estimated ECG QRS width (15s template): 112 ms.",
+        "Onset vs baseline ECG QRS morphology correlation: 0.96.",
+        "Minimum 4s ABP pulse-pressure ratio vs baseline: 0.86.",
+        "ECG vs ABP rate difference: 60.5 bpm (rate disagreement alone does not exclude VT).",
+        "Uncalibrated RF model score: 0.322 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+      ],
+      "failure_hypothesis": "Regular narrow/preserved baseline-like QRS complexes in best-SQI window (112 ms, corr 0.96, 82.0 bpm) co-existed with rapid ABP (142.4 bpm, PP ratio 0.86), producing score 0.322 (< 0.3736). Electrical-mechanical discrepancy reflected VT paroxysm timing / R-wave undersensing rather than benign artifact.",
+      "safety_lesson": "Rate disagreement or partial perfusion never excludes true VT \u2014 transient bursts or undersensed ventricular complexes can miss onset peak thresholds."
+    },
+    {
+      "record_id": "v815l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "historical_label": "True Alarm (Expert Adjudicated)",
+      "model_status": "Discordant evidence \u2014 manual review",
+      "rf_score": 0.3651,
+      "threshold": 0.3736,
+      "failure_group": "VT False Negative (Missed Genuine VT)",
+      "measurements": {
+        "ecg_leads": "II|V",
+        "best_ecg_sqi_10s": 0.98,
+        "best_ecg_rate_10s_bpm": 126.1,
+        "best_ecg_rate_60s_bpm": 114.5,
+        "best_ecg_qrs_width_15s_ms": 228.0,
+        "best_ecg_morph_corr": -0.246,
+        "best_ecg_vf_spectral_ratio_10s": 0.302,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.985,
+        "best_pulsatile_rate_10s_bpm": 124.0,
+        "abp_pp_ratio_10v60": 1.736
+      },
+      "rationale": [
+        "Best ECG lead rate (10s onset): 126.1 bpm vs 114.5 bpm (60s); SQI 0.98.",
+        "Independent ABP rate (10s): 124.0 bpm; SQI 0.98.",
+        "Estimated ECG QRS width (15s template): 228 ms.",
+        "Onset vs baseline ECG QRS morphology correlation: -0.25.",
+        "Minimum 4s ABP pulse-pressure ratio vs baseline: 1.21.",
+        "ECG vs ABP rate difference: 2.1 bpm (rate disagreement alone does not exclude VT).",
+        "Uncalibrated RF model score: 0.365 (dev-CV operating threshold 0.374; not calibrated probability or physiological proof)."
+      ],
+      "failure_hypothesis": "Near-threshold borderline RF score 0.365 (just 0.008 below 0.3736 threshold). Both wide QRS morphology shift (228 ms width, -0.25 morph corr) and 126.1 bpm ECG matched 124.0 bpm ABP, yet preserved ABP pulse pressure (ratio 1.21) pushed weighted RF trees barely below operating cutoff.",
+      "safety_lesson": "Hemodynamically tolerated VT preserves pulsatile ABP/PLETH coupling; detectable pulse never rules out sustained VT."
+    }
+  ],
+  "tachycardia_zero_specificity_subset": {
+    "episodes_total": 68,
+    "false_alarms_count": 5,
+    "true_negatives": 0,
+    "specificity": 0.0,
+    "summary": "All 5 false Tachycardia alarms on holdout were conservatively retained (0.0% specificity): 4 abstained or fell above threshold because development contained only 4 false Tachycardia training episodes.",
+    "cases": [
+      {
+        "record_id": "t383l",
+        "historical_label": "False Alarm (Expert Adjudicated)",
+        "model_status": "Corroborating evidence",
+        "abstained": false,
+        "rf_score": 0.7413,
+        "best_ecg_sqi_10s": 0.922,
+        "best_ecg_rate_10s_bpm": 179.7,
+        "best_ecg_max_17beat_30s_bpm": 196.7,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.999,
+        "best_pulsatile_rate_10s_bpm": 95.5,
+        "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+      },
+      {
+        "record_id": "t409l",
+        "historical_label": "False Alarm (Expert Adjudicated)",
+        "model_status": "Corroborating evidence",
+        "abstained": false,
+        "rf_score": 0.6721,
+        "best_ecg_sqi_10s": 0.929,
+        "best_ecg_rate_10s_bpm": 234.4,
+        "best_ecg_max_17beat_30s_bpm": 193.1,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.984,
+        "best_pulsatile_rate_10s_bpm": 157.9,
+        "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+      },
+      {
+        "record_id": "t469l",
+        "historical_label": "False Alarm (Expert Adjudicated)",
+        "model_status": "Corroborating evidence",
+        "abstained": false,
+        "rf_score": 0.68,
+        "best_ecg_sqi_10s": 0.98,
+        "best_ecg_rate_10s_bpm": 97.7,
+        "best_ecg_max_17beat_30s_bpm": 93.6,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.992,
+        "best_pulsatile_rate_10s_bpm": 93.0,
+        "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+      },
+      {
+        "record_id": "t503l",
+        "historical_label": "False Alarm (Expert Adjudicated)",
+        "model_status": "Corroborating evidence",
+        "abstained": false,
+        "rf_score": 0.5598,
+        "best_ecg_sqi_10s": 0.399,
+        "best_ecg_rate_10s_bpm": 138.9,
+        "best_ecg_max_17beat_30s_bpm": 148.6,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.712,
+        "best_pulsatile_rate_10s_bpm": 127.1,
+        "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+      },
+      {
+        "record_id": "t817l",
+        "historical_label": "False Alarm (Expert Adjudicated)",
+        "model_status": "Corroborating evidence",
+        "abstained": false,
+        "rf_score": 0.4629,
+        "best_ecg_sqi_10s": 0.61,
+        "best_ecg_rate_10s_bpm": 200.0,
+        "best_ecg_max_17beat_30s_bpm": 204.1,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.999,
+        "best_pulsatile_rate_10s_bpm": 99.7,
+        "why_retained": "Only 4 false Tachycardia examples existed in development (*s), causing conservative high retention bias near threshold"
+      }
+    ]
+  },
+  "vt_vf_limitations": [
+    "VF sensitivity is 2/4 (50.0%): development split held only 2 true Ventricular_Flutter_Fib alarms.",
+    "VT sensitivity is 42/44 (95.45%) and specificity 63/128 (49.22%): detectable pulse or high rate divergence never establishes a false ventricular alarm.",
+    "Original bedside ICU alarms remain visible and unchanged at all times."
+  ]
+}
