@@ -46,6 +46,11 @@ function fmtNum(v: number | null | undefined, digits = 3): string {
   return v === null || v === undefined || Number.isNaN(v) ? "—" : v.toFixed(digits);
 }
 
+interface TopRfFeature {
+  feature: string;
+  gini_importance: number;
+}
+
 export function ChallengeCorcueView({
   labData,
   apiOnline,
@@ -54,6 +59,7 @@ export function ChallengeCorcueView({
   onJumpToEvidenceLab,
 }: ChallengeCorcueViewProps) {
   const [cases, setCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
+  const [topFeatures, setTopFeatures] = useState<TopRfFeature[]>([]);
   const [loadingCases, setLoadingCases] = useState(true);
   const [selectedRecordId, setSelectedRecordId] = useState<string>("v579l");
   const [selectedMode, setSelectedMode] = useState<string>("clean");
@@ -124,6 +130,15 @@ export function ChallengeCorcueView({
         setLoadingCases(false);
       })
       .catch(() => setLoadingCases(false));
+
+    fetch("/data/statistical_supplement.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s) => {
+        if (s?.global_rf_feature_importances?.top_15) {
+          setTopFeatures(s.global_rf_feature_importances.top_15.slice(0, 6));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Clear stale live runtime payload whenever controls change unless re-invoked explicitly
@@ -578,9 +593,19 @@ export function ChallengeCorcueView({
 
               <div className="ch-metrics-diff">
                 <div className="ch-diff-row">
+                  <span>Perturbation &amp; Repro Seed</span>
+                  <span className="mono">{selectedMode} &middot; seed 1337</span>
+                </div>
+                <div className="ch-diff-row">
                   <span>RF Operating Score (unc.)</span>
                   <span className="mono">
                     {fmtNum(origScore, 3)} &rarr; {fmtNum(modScore, 3)} (tau 0.374)
+                  </span>
+                </div>
+                <div className="ch-diff-row">
+                  <span>Threshold Margin (Perturbed)</span>
+                  <span className="mono">
+                    {modScore !== null ? `${modScore - 0.3736 >= 0 ? "+" : ""}${(modScore - 0.3736).toFixed(3)}` : "—"}
                   </span>
                 </div>
                 <div className="ch-diff-row">
@@ -656,6 +681,40 @@ export function ChallengeCorcueView({
                   <li key={i}>{line}</li>
                 ))}
               </ul>
+              {topFeatures.length > 0 && (
+                <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid var(--ws-border)" }}>
+                  <div className="ch-subhead" style={{ marginTop: 0 }}>
+                    Frozen RF Global Split Importances (Gini &mdash; Not Causal)
+                  </div>
+                  <div className="ch-metrics-diff">
+                    {topFeatures.map((tf) => (
+                      <div key={tf.feature} className="ch-diff-row" style={{ fontSize: 11 }}>
+                        <span className="mono">{tf.feature}</span>
+                        <span className="mono">{(tf.gini_importance * 100).toFixed(1)}%</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <a
+                  href="/data/SCIENTIFIC_INTEGRITY_REPORT.md"
+                  download="CORCUE_SCIENTIFIC_INTEGRITY_REPORT.md"
+                  className="btn-control"
+                  style={{ textDecoration: "none", fontSize: 11 }}
+                >
+                  Download Research Report (.md)
+                </a>
+                <a
+                  href="/data/statistical_supplement.json"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-control"
+                  style={{ textDecoration: "none", fontSize: 11 }}
+                >
+                  Statistical Supplement (.json)
+                </a>
+              </div>
             </section>
           </aside>
         </div>

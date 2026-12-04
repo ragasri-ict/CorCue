@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:15,000
+An ICU monitor sounds an alarm. But what happens when the signals disagree—and when AI investigating that alarm gets it wrong? CorCue verifies pre-alarm ECG against ABP and PLETH without ever suppressing bedside alerts.
+
+2
+00:00:15,000 --> 00:00:30,000
+In Challenge CorCue, genuine VT episode v579l shows coupled ECG (138 bpm) and ABP (126 bpm) -> Corroborating evidence (RF 0.835). Removing pulsatile channels triggers 100% safe abstention (375/375, 0 FNs).
+
+3
+00:00:30,000 --> 00:00:50,000
+Step 3 exposes our own model's failure: 0.35 mV ECG noise collapses lead SQI (0.99 -> 0.29), while clean ABP masks abstention (97.16% -> 81.56%, 26/26 FNs). Live serverless CPU inference verifies 75,000 samples in ~500 ms.
+
+4
+00:00:50,000 --> 00:01:05,000
+Step 4 toggles Dev-designed v1.3.0-exp bilateral gating, restoring Insufficient evidence — manual review when ECG falls unreadable (Dev noisy FNs 13 -> 1) with an explicit higher abstention trade-off.
+
+5
+00:01:05,000 --> 00:01:30,000
+Investigation Workspace inspects false VT v179l (noisy ECG vs calm ~79 bpm pulse -> Discordant evidence) alongside frozen v1.2.0 hash, non-imputed sensor inventory, and exportable Evidence Passports.
+
+6
+00:01:30,000 --> 00:01:55,000
+Locked Holdout (n=375): 97.16% sensitivity (+24.82 pp over adapted Li & Silva baseline, p<0.001), 50.43% specificity, 4 inspectable FNs. External VTaC (n=482, 226 patients): 94.89% sensitivity, 35.36% specificity, 375/375 & 482/482 clean-venv repro.
+
+7
+00:01:55,000 --> 00:02:10,000
+Positioned first for retrospective hospital biomedical engineering alarm audits before prospective clinical trials. CorCue. Beyond the beep.

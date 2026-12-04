@@ -242,6 +242,16 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
             <div>Protocol v{protocol.protocol_version}</div>
             <div>{holdout ? holdout.model_metadata.model_id : `Schema v${dev.feature_schema_version}`}</div>
             <div>Frozen Commit: a678f73</div>
+            <div style={{ marginTop: 6 }}>
+              <a
+                href="/data/SCIENTIFIC_INTEGRITY_REPORT.md"
+                download="CORCUE_SCIENTIFIC_INTEGRITY_REPORT.md"
+                className="lab-action-btn"
+                style={{ textDecoration: "none", display: "inline-block" }}
+              >
+                Download Scientific Report (.md) &darr;
+              </a>
+            </div>
           </div>
         </header>
 
@@ -1058,6 +1068,32 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                   </tr>
                 </tbody>
               </table>
+              <div className="lab-code-block" style={{ marginTop: 10 }}>
+                <div><strong>Reproduce Results (Separated Scopes):</strong></div>
+                <div>&bull; Inference &amp; Parity Check: <code>python scripts/verify_clean_repro.py --scope full</code></div>
+                <div>&bull; Paired Stats &amp; Calibration: <code>python scripts/compute_statistical_supplement.py</code></div>
+                <div>&bull; Test Suite: <code>python -m unittest discover -s tests -v</code></div>
+                <div>&bull; Dev-Only Model Fitting (*s): <code>python scripts/run_phase2_experiments.py</code></div>
+              </div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
+                <a
+                  href="/data/SCIENTIFIC_INTEGRITY_REPORT.md"
+                  download="CORCUE_SCIENTIFIC_INTEGRITY_REPORT.md"
+                  className="lab-action-btn"
+                  style={{ textDecoration: "none" }}
+                >
+                  Download Integrity Report (.md)
+                </a>
+                <a
+                  href="/data/statistical_supplement.json"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="lab-action-btn"
+                  style={{ textDecoration: "none" }}
+                >
+                  Paired CIs &amp; Calibration (.json)
+                </a>
+              </div>
             </div>
           </div>
         </section>

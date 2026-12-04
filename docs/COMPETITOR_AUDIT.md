@@ -15,6 +15,22 @@
 | **Somnibeat** | Browser-based EDF heartbeat / sleep apnea report generator | Evaluated against unseen hospital sleep EDF data (sleep duration, efficiency, wake bouts, apnea minutes). | Clean client-side browser EDF ingestion and clinician-style summary reporting. | Overnight outpatient/sleep domain; not real-time critical arrhythmia investigation (`[0, 300)s` pre-alarm ICU bounds). |
 | **ShiftDemand** | Operational EMS 6-hour incident demand forecasting | Trained on NYC dispatch records with external transfer check to San Francisco dispatch data. | Excellent **cross-city external transfer rigor** (`NYC -> SF`), privacy-preserving aggregate features. | Non-waveform operational dispatch forecasting; orthogonal clinical workflow. |
 | **Echo Vision** | OCR & audio accessibility reader for blind/low-vision students | Local OCR + section navigation for photographed study pages. | Strong accessibility craftsmanship and zero-server local extraction. | Accessibility tool outside bedside cardiac telemetry / physiology. |
+| **ThawStep** | Wearable freezing-of-gait (FoG) detector for Parkinson's disease (`Arleen April Chong`) | Wearable gait freeze detection evaluated for mobility assistance around doorway triggers. | Tactile wearable cueing focused cleanly on a high-burden neurological motor event. | Outpatient neurology mobility aid; distinct domain from multi-channel ICU cardiac telemetry. |
+| **AF Detect** | Single-lead ECG atrial fibrillation & rhythm screener (`9–61s` CSV/WFDB) | Outputs explicit `"Uncertain"` below `0.50` probability with beat-interval / Poincaré `"Why"` plots & error caveats. | Strong honesty framing, clear `"Why"` visualizations, and accessible file upload. | Single-lead short ECG rhythm screener rather than multi-signal ICU bedside alarm verification (`ECG + ABP + PLETH` `[0, 300)s`). |
+| **GenePath PGx Review** | Client-side pharmacist CPIC pharmacogenomic report matcher | Exact 2022 CPIC guideline row matching (e.g., *clopidogrel*, *rosuvastatin*) distinguishing missing data from no recommendation. | 100% client-side execution with crisp deterministic rule/guideline traceability. | Clinical pharmacology decision lookup rather than continuous bedside waveform monitoring. |
+| **Relay (`relay-x059vw`)** | Not publicly indexed at audit time | Partial/unindexed public Devpost listing during December 2026 search snapshot. | N/A | N/A |
+
+---
+
+### Internal Competitive Gap Priority Matrix (By Award Track)
+
+| Award Criterion | Closest Public Benchmarks | What Competitors Lack | CorCue Implemented Advantage |
+|---|---|---|---|
+| **Research & Reproducibility** | `Cordoubt`, `ShiftDemand`, `PulseGate` | Paired CIs + McNemar tests, external multi-hospital ICU cohort with ABP subgroups, downloadable auto-generated integrity reports | Paired `2,000`-boot CIs + McNemar vs Li & Silva (`+24.82 pp` sens, `+0.2435` score), VTaC `482` events / `226` patient clusters, calibrated/uncalibrated ECE audit (`0.1658`), `verify_clean_repro.py` |
+| **Best Presentation & Flagship Demo** | `BreathBench`, `Cordoubt` | 60-second end-to-end guided failure-to-mitigation flow on real ICU telemetry with live runtime API | **Challenge CorCue** default flagship 4-step tour + synchronized canvas + `CORCUE_SUBTITLES.srt` + exact word-for-word script |
+| **Best User Interface** | `BreathBench`, `Somnibeat` | Editorial research monograph separated cleanly from dark high-density physiological telemetry + Passport export | Synchronized `60s` zoom/crosshair + **Challenge CorCue** + §1–§6 Monograph + upgraded **Evidence Passport** + `0 px` mobile overflow |
+| **Most Promising Venture** | `CTG-Escalate`, `ShiftDemand` | Non-suppression regulatory entry wedge grounded in JCAHO Alert #50 / ECRI alarm-fatigue audits | [`VENTURE_BRIEF.md`](file:///c:/Users/Lenovo/Projects/CorCue/docs/VENTURE_BRIEF.md): biomedical/clinical-engineering silent audit tool avoiding fatal alarm-suppression liability |
+| **Best Logo** | Typography/wordmark entries | Clinical pulse-coupled custom monogram preserving functional waveform color isolation | [`corcue-approved-logo.png`](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-approved-logo.png) (`C/Q` cardiac pulse monogram, `#780C1D`/`#1D1B1B`), minimal Devpost cover & favicons |
 
 ---
 

@@ -1,0 +1,885 @@
+{
+  "model_id": "corcue-hybrid-rf-v1.2.0",
+  "frozen_threshold": 0.3736,
+  "pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc",
+  "paired_holdout_comparisons": {
+    "vs_li_silva_v05_adapted": {
+      "n_episodes": 375,
+      "bootstrap_replicates": 2000,
+      "seed": 42,
+      "single_class_skipped": {
+        "sens": 0,
+        "spec": 0
+      },
+      "delta_sensitivity_pp": {
+        "point": 24.82,
+        "ci_95": [
+          17.24,
+          32.58
+        ]
+      },
+      "delta_specificity_pp": {
+        "point": 1.28,
+        "ci_95": [
+          -5.51,
+          8.51
+        ]
+      },
+      "delta_challenge_score": {
+        "point": 0.2435,
+        "ci_95": [
+          0.162,
+          0.3143
+        ]
+      },
+      "paired_mcnemar": {
+        "overall_corcue_only_right": 76,
+        "overall_comp_only_right": 38,
+        "overall_both_right": 179,
+        "overall_both_wrong": 82,
+        "overall_exact_p": 0.000475,
+        "false_alarms_corcue_only_right": 39,
+        "false_alarms_comp_only_right": 36,
+        "false_alarms_exact_p": 0.817554,
+        "true_alarms_corcue_only_right": 37,
+        "true_alarms_comp_only_right": 2,
+        "true_alarms_exact_p": 0.0
+      }
+    },
+    "vs_baseline_1_rule": {
+      "n_episodes": 375,
+      "bootstrap_replicates": 2000,
+      "seed": 42,
+      "single_class_skipped": {
+        "sens": 0,
+        "spec": 0
+      },
+      "delta_sensitivity_pp": {
+        "point": 7.09,
+        "ci_95": [
+          2.08,
+          12.23
+        ]
+      },
+      "delta_specificity_pp": {
+        "point": 5.98,
+        "ci_95": [
+          -2.07,
+          13.62
+        ]
+      },
+      "delta_challenge_score": {
+        "point": 0.1162,
+        "ci_95": [
+          0.0437,
+          0.1843
+        ]
+      },
+      "paired_mcnemar": {
+        "overall_corcue_only_right": 63,
+        "overall_comp_only_right": 39,
+        "overall_both_right": 192,
+        "overall_both_wrong": 81,
+        "overall_exact_p": 0.022298,
+        "false_alarms_corcue_only_right": 51,
+        "false_alarms_comp_only_right": 37,
+        "false_alarms_exact_p": 0.165441,
+        "true_alarms_corcue_only_right": 12,
+        "true_alarms_comp_only_right": 2,
+        "true_alarms_exact_p": 0.012939
+      }
+    },
+    "vs_baseline_0_all_genuine": {
+      "n_episodes": 375,
+      "bootstrap_replicates": 2000,
+      "seed": 42,
+      "single_class_skipped": {
+        "sens": 0,
+        "spec": 0
+      },
+      "delta_sensitivity_pp": {
+        "point": -2.84,
+        "ci_95": [
+          -5.96,
+          -0.65
+        ]
+      },
+      "delta_specificity_pp": {
+        "point": 50.43,
+        "ci_95": [
+          44.08,
+          57.01
+        ]
+      },
+      "delta_challenge_score": {
+        "point": 0.2762,
+        "ci_95": [
+          0.2166,
+          0.3328
+        ]
+      },
+      "paired_mcnemar": {
+        "overall_corcue_only_right": 118,
+        "overall_comp_only_right": 4,
+        "overall_both_right": 137,
+        "overall_both_wrong": 116,
+        "overall_exact_p": 0.0,
+        "false_alarms_corcue_only_right": 118,
+        "false_alarms_comp_only_right": 0,
+        "false_alarms_exact_p": 0.0,
+        "true_alarms_corcue_only_right": 0,
+        "true_alarms_comp_only_right": 4,
+        "true_alarms_exact_p": 0.125
+      }
+    },
+    "vs_c0_histgb_v11": {
+      "n_episodes": 375,
+      "bootstrap_replicates": 2000,
+      "seed": 42,
+      "single_class_skipped": {
+        "sens": 0,
+        "spec": 0
+      },
+      "delta_sensitivity_pp": {
+        "point": -1.42,
+        "ci_95": [
+          -4.41,
+          1.41
+        ]
+      },
+      "delta_specificity_pp": {
+        "point": 20.09,
+        "ci_95": [
+          13.84,
+          26.18
+        ]
+      },
+      "delta_challenge_score": {
+        "point": 0.1039,
+        "ci_95": [
+          0.0502,
+          0.1579
+        ]
+      },
+      "paired_mcnemar": {
+        "overall_corcue_only_right": 56,
+        "overall_comp_only_right": 11,
+        "overall_both_right": 199,
+        "overall_both_wrong": 109,
+        "overall_exact_p": 0.0,
+        "false_alarms_corcue_only_right": 55,
+        "false_alarms_comp_only_right": 8,
+        "false_alarms_exact_p": 0.0,
+        "true_alarms_corcue_only_right": 1,
+        "true_alarms_comp_only_right": 3,
+        "true_alarms_exact_p": 0.625
+      }
+    }
+  },
+  "per_100_tradeoff": {
+    "challenge_2015_holdout_375": {
+      "n_episodes": 375,
+      "ci_method": "Episode-level 95% Wilson CI",
+      "clinical_caveat": "Retrospective classification distribution ONLY \u2014 CorCue never suppressed alarms and measured clinical time savings are zero/untested.",
+      "breakdown": {
+        "corroborating_total_per_100": {
+          "count": 241,
+          "denominator": 375,
+          "per_100": 64.27,
+          "per_100_95ci": [
+            59.29,
+            68.95
+          ]
+        },
+        "corroborating_genuine_per_100": {
+          "count": 130,
+          "denominator": 375,
+          "per_100": 34.67,
+          "per_100_95ci": [
+            30.03,
+            39.62
+          ]
+        },
+        "corroborating_false_passthrough_per_100": {
+          "count": 111,
+          "denominator": 375,
+          "per_100": 29.6,
+          "per_100_95ci": [
+            25.21,
+            34.41
+          ]
+        },
+        "discordant_flagged_total_per_100": {
+          "count": 122,
+          "denominator": 375,
+          "per_100": 32.53,
+          "per_100_95ci": [
+            27.99,
+            37.43
+          ]
+        },
+        "discordant_true_false_alarm_per_100": {
+          "count": 118,
+          "denominator": 375,
+          "per_100": 31.47,
+          "per_100_95ci": [
+            26.97,
+            36.33
+          ]
+        },
+        "discordant_missed_genuine_fn_per_100": {
+          "count": 4,
+          "denominator": 375,
+          "per_100": 1.07,
+          "per_100_95ci": [
+            0.42,
+            2.71
+          ]
+        },
+        "insufficient_manual_review_per_100": {
+          "count": 12,
+          "denominator": 375,
+          "per_100": 3.2,
+          "per_100_95ci": [
+            1.84,
+            5.51
+          ]
+        },
+        "insufficient_true_retained_per_100": {
+          "count": 7,
+          "denominator": 375,
+          "per_100": 1.87,
+          "per_100_95ci": [
+            0.91,
+            3.8
+          ]
+        },
+        "insufficient_false_retained_per_100": {
+          "count": 5,
+          "denominator": 375,
+          "per_100": 1.33,
+          "per_100_95ci": [
+            0.57,
+            3.08
+          ]
+        }
+      }
+    },
+    "challenge_2015_holdout_vt_only_172": {
+      "n_episodes": 172,
+      "ci_method": "Episode-level 95% Wilson CI",
+      "clinical_caveat": "Retrospective classification distribution ONLY \u2014 CorCue never suppressed alarms and measured clinical time savings are zero/untested.",
+      "breakdown": {
+        "corroborating_total_per_100": {
+          "count": 103,
+          "denominator": 172,
+          "per_100": 59.88,
+          "per_100_95ci": [
+            52.42,
+            66.92
+          ]
+        },
+        "corroborating_genuine_per_100": {
+          "count": 42,
+          "denominator": 172,
+          "per_100": 24.42,
+          "per_100_95ci": [
+            18.6,
+            31.35
+          ]
+        },
+        "corroborating_false_passthrough_per_100": {
+          "count": 61,
+          "denominator": 172,
+          "per_100": 35.47,
+          "per_100_95ci": [
+            28.7,
+            42.86
+          ]
+        },
+        "discordant_flagged_total_per_100": {
+          "count": 65,
+          "denominator": 172,
+          "per_100": 37.79,
+          "per_100_95ci": [
+            30.89,
+            45.23
+          ]
+        },
+        "discordant_true_false_alarm_per_100": {
+          "count": 63,
+          "denominator": 172,
+          "per_100": 36.63,
+          "per_100_95ci": [
+            29.79,
+            44.05
+          ]
+        },
+        "discordant_missed_genuine_fn_per_100": {
+          "count": 2,
+          "denominator": 172,
+          "per_100": 1.16,
+          "per_100_95ci": [
+            0.32,
+            4.14
+          ]
+        },
+        "insufficient_manual_review_per_100": {
+          "count": 4,
+          "denominator": 172,
+          "per_100": 2.33,
+          "per_100_95ci": [
+            0.91,
+            5.83
+          ]
+        },
+        "insufficient_true_retained_per_100": {
+          "count": 0,
+          "denominator": 172,
+          "per_100": 0.0,
+          "per_100_95ci": [
+            0.0,
+            2.18
+          ]
+        },
+        "insufficient_false_retained_per_100": {
+          "count": 4,
+          "denominator": 172,
+          "per_100": 2.33,
+          "per_100_95ci": [
+            0.91,
+            5.83
+          ]
+        }
+      }
+    },
+    "external_vtac_482": {
+      "n_episodes": 482,
+      "ci_method": "Patient-clustered 95% CI (2000 boot, seed=42)",
+      "clinical_caveat": "Retrospective classification distribution ONLY \u2014 CorCue never suppressed alarms and measured clinical time savings are zero/untested.",
+      "breakdown": {
+        "corroborating_total_per_100": {
+          "count": 305,
+          "denominator": 482,
+          "per_100": 63.28,
+          "per_100_95ci": [
+            56.99,
+            69.17
+          ]
+        },
+        "corroborating_genuine_per_100": {
+          "count": 113,
+          "denominator": 482,
+          "per_100": 23.44,
+          "per_100_95ci": [
+            19.88,
+            27.43
+          ]
+        },
+        "corroborating_false_passthrough_per_100": {
+          "count": 192,
+          "denominator": 482,
+          "per_100": 39.83,
+          "per_100_95ci": [
+            35.56,
+            44.27
+          ]
+        },
+        "discordant_flagged_total_per_100": {
+          "count": 129,
+          "denominator": 482,
+          "per_100": 26.76,
+          "per_100_95ci": [
+            23.01,
+            30.89
+          ]
+        },
+        "discordant_true_false_alarm_per_100": {
+          "count": 122,
+          "denominator": 482,
+          "per_100": 25.31,
+          "per_100_95ci": [
+            20.45,
+            30.6
+          ]
+        },
+        "discordant_missed_genuine_fn_per_100": {
+          "count": 7,
+          "denominator": 482,
+          "per_100": 1.45,
+          "per_100_95ci": [
+            0.44,
+            2.54
+          ]
+        },
+        "insufficient_manual_review_per_100": {
+          "count": 48,
+          "denominator": 482,
+          "per_100": 9.96,
+          "per_100_95ci": [
+            5.89,
+            14.6
+          ]
+        },
+        "insufficient_true_retained_per_100": {
+          "count": 17,
+          "denominator": 482,
+          "per_100": 3.53,
+          "per_100_95ci": [
+            2.21,
+            5.58
+          ]
+        },
+        "insufficient_false_retained_per_100": {
+          "count": 31,
+          "denominator": 482,
+          "per_100": 6.43,
+          "per_100_95ci": [
+            4.57,
+            8.98
+          ]
+        }
+      }
+    }
+  },
+  "operating_point_sweep_posthoc": {
+    "note": "Post-hoc descriptive threshold sweep on frozen scores (locked threshold 0.3736 unchanged).",
+    "holdout_375": [
+      {
+        "threshold": 0.15,
+        "is_frozen_operating_point": false,
+        "tp": 141,
+        "fp": 217,
+        "tn": 17,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.0726,
+        "challenge_score": 0.4213,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "is_frozen_operating_point": false,
+        "tp": 141,
+        "fp": 181,
+        "tn": 53,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.2265,
+        "challenge_score": 0.5173,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "is_frozen_operating_point": false,
+        "tp": 141,
+        "fp": 154,
+        "tn": 80,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.3419,
+        "challenge_score": 0.5893,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.0
+      },
+      {
+        "threshold": 0.3736,
+        "is_frozen_operating_point": true,
+        "tp": 137,
+        "fp": 116,
+        "tn": 118,
+        "fn": 4,
+        "sensitivity": 0.9716,
+        "specificity": 0.5043,
+        "challenge_score": 0.6522,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.011
+      },
+      {
+        "threshold": 0.45,
+        "is_frozen_operating_point": false,
+        "tp": 133,
+        "fp": 91,
+        "tn": 143,
+        "fn": 8,
+        "sensitivity": 0.9433,
+        "specificity": 0.6111,
+        "challenge_score": 0.6781,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.022
+      },
+      {
+        "threshold": 0.5,
+        "is_frozen_operating_point": false,
+        "tp": 128,
+        "fp": 70,
+        "tn": 164,
+        "fn": 13,
+        "sensitivity": 0.9078,
+        "specificity": 0.7009,
+        "challenge_score": 0.6838,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.0358
+      },
+      {
+        "threshold": 0.6,
+        "is_frozen_operating_point": false,
+        "tp": 108,
+        "fp": 38,
+        "tn": 196,
+        "fn": 33,
+        "sensitivity": 0.766,
+        "specificity": 0.8376,
+        "challenge_score": 0.5996,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.0909
+      },
+      {
+        "threshold": 0.7,
+        "is_frozen_operating_point": false,
+        "tp": 95,
+        "fp": 22,
+        "tn": 212,
+        "fn": 46,
+        "sensitivity": 0.6738,
+        "specificity": 0.906,
+        "challenge_score": 0.5492,
+        "abstentions": 12,
+        "coverage_rate": 0.968,
+        "covered_selective_fn_risk": 0.1267
+      }
+    ]
+  },
+  "calibration_descriptive": {
+    "holdout_375": {
+      "note": "Descriptive post-hoc audit of UNCALIBRATED frozen RF operating scores; no calibration model was fitted on holdout or external sets.",
+      "n_episodes": 375,
+      "brier_uncalibrated": 0.1434,
+      "ece_quantile_8bin": 0.1658,
+      "mce_quantile_8bin": 0.2881,
+      "bins": [
+        {
+          "bin": 1,
+          "count": 47,
+          "true_events": 0,
+          "score_min": 0.0752,
+          "score_max": 0.2295,
+          "mean_score": 0.1665,
+          "observed_true_rate": 0.0,
+          "abs_gap": 0.1665
+        },
+        {
+          "bin": 2,
+          "count": 47,
+          "true_events": 1,
+          "score_min": 0.2297,
+          "score_max": 0.3103,
+          "mean_score": 0.2795,
+          "observed_true_rate": 0.0213,
+          "abs_gap": 0.2582
+        },
+        {
+          "bin": 3,
+          "count": 47,
+          "true_events": 4,
+          "score_min": 0.3114,
+          "score_max": 0.4063,
+          "mean_score": 0.3549,
+          "observed_true_rate": 0.0851,
+          "abs_gap": 0.2697
+        },
+        {
+          "bin": 4,
+          "count": 47,
+          "true_events": 8,
+          "score_min": 0.4086,
+          "score_max": 0.5013,
+          "mean_score": 0.4583,
+          "observed_true_rate": 0.1702,
+          "abs_gap": 0.2881
+        },
+        {
+          "bin": 5,
+          "count": 47,
+          "true_events": 17,
+          "score_min": 0.5029,
+          "score_max": 0.5946,
+          "mean_score": 0.5522,
+          "observed_true_rate": 0.3617,
+          "abs_gap": 0.1905
+        },
+        {
+          "bin": 6,
+          "count": 47,
+          "true_events": 27,
+          "score_min": 0.5953,
+          "score_max": 0.7317,
+          "mean_score": 0.6523,
+          "observed_true_rate": 0.5745,
+          "abs_gap": 0.0779
+        },
+        {
+          "bin": 7,
+          "count": 47,
+          "true_events": 38,
+          "score_min": 0.7344,
+          "score_max": 0.8916,
+          "mean_score": 0.8169,
+          "observed_true_rate": 0.8085,
+          "abs_gap": 0.0084
+        },
+        {
+          "bin": 8,
+          "count": 46,
+          "true_events": 46,
+          "score_min": 0.8923,
+          "score_max": 0.9884,
+          "mean_score": 0.9346,
+          "observed_true_rate": 1.0,
+          "abs_gap": 0.0654
+        }
+      ]
+    },
+    "external_vtac_482": {
+      "note": "Descriptive post-hoc audit of UNCALIBRATED frozen RF operating scores; no calibration model was fitted on holdout or external sets.",
+      "n_episodes": 482,
+      "brier_uncalibrated": 0.2128,
+      "ece_quantile_8bin": 0.2067,
+      "mce_quantile_8bin": 0.2678,
+      "bins": [
+        {
+          "bin": 1,
+          "count": 61,
+          "true_events": 0,
+          "score_min": 0.1288,
+          "score_max": 0.2847,
+          "mean_score": 0.2238,
+          "observed_true_rate": 0.0,
+          "abs_gap": 0.2238
+        },
+        {
+          "bin": 2,
+          "count": 61,
+          "true_events": 5,
+          "score_min": 0.2873,
+          "score_max": 0.3649,
+          "mean_score": 0.329,
+          "observed_true_rate": 0.082,
+          "abs_gap": 0.247
+        },
+        {
+          "bin": 3,
+          "count": 60,
+          "true_events": 8,
+          "score_min": 0.3654,
+          "score_max": 0.434,
+          "mean_score": 0.4011,
+          "observed_true_rate": 0.1333,
+          "abs_gap": 0.2678
+        },
+        {
+          "bin": 4,
+          "count": 60,
+          "true_events": 13,
+          "score_min": 0.4342,
+          "score_max": 0.4932,
+          "mean_score": 0.4626,
+          "observed_true_rate": 0.2167,
+          "abs_gap": 0.246
+        },
+        {
+          "bin": 5,
+          "count": 60,
+          "true_events": 22,
+          "score_min": 0.4993,
+          "score_max": 0.559,
+          "mean_score": 0.5273,
+          "observed_true_rate": 0.3667,
+          "abs_gap": 0.1606
+        },
+        {
+          "bin": 6,
+          "count": 60,
+          "true_events": 27,
+          "score_min": 0.56,
+          "score_max": 0.6078,
+          "mean_score": 0.5832,
+          "observed_true_rate": 0.45,
+          "abs_gap": 0.1332
+        },
+        {
+          "bin": 7,
+          "count": 60,
+          "true_events": 30,
+          "score_min": 0.6086,
+          "score_max": 0.7041,
+          "mean_score": 0.6545,
+          "observed_true_rate": 0.5,
+          "abs_gap": 0.1545
+        },
+        {
+          "bin": 8,
+          "count": 60,
+          "true_events": 32,
+          "score_min": 0.7085,
+          "score_max": 0.8473,
+          "mean_score": 0.7533,
+          "observed_true_rate": 0.5333,
+          "abs_gap": 0.22
+        }
+      ]
+    }
+  },
+  "global_rf_feature_importances": {
+    "method": "Gini mean decrease in impurity across frozen RandomForestClassifier development trees (NOT causal explanation).",
+    "total_transformed_features": 136,
+    "top_15": [
+      {
+        "feature": "best_ecg_sqi_30s",
+        "gini_importance": 0.0589
+      },
+      {
+        "feature": "best_ecg_rate_10s_bpm",
+        "gini_importance": 0.0468
+      },
+      {
+        "feature": "alarm_type_Tachycardia",
+        "gini_importance": 0.0437
+      },
+      {
+        "feature": "best_ecg_sqi_60s",
+        "gini_importance": 0.0383
+      },
+      {
+        "feature": "ecg_lead_sqi_diff_15s",
+        "gini_importance": 0.0371
+      },
+      {
+        "feature": "best_pulsatile_max_pause_10s_sec",
+        "gini_importance": 0.0361
+      },
+      {
+        "feature": "best_ecg_sqi_10s",
+        "gini_importance": 0.0343
+      },
+      {
+        "feature": "pleth_max_pause_10s_sec",
+        "gini_importance": 0.0281
+      },
+      {
+        "feature": "best_ecg_rate_delta_10v60_bpm",
+        "gini_importance": 0.0262
+      },
+      {
+        "feature": "abp_min4s_pp_ratio_15vbase",
+        "gini_importance": 0.0255
+      },
+      {
+        "feature": "best_ecg_rr_cv_30s",
+        "gini_importance": 0.0255
+      },
+      {
+        "feature": "best_ecg_max_17beat_30s_bpm",
+        "gini_importance": 0.0234
+      },
+      {
+        "feature": "best_pulsatile_max_pause_15s_sec",
+        "gini_importance": 0.0227
+      },
+      {
+        "feature": "best_ecg_max_17beat_60s_bpm",
+        "gini_importance": 0.0219
+      },
+      {
+        "feature": "best_ecg_max_pause_10s_sec",
+        "gini_importance": 0.0217
+      }
+    ]
+  },
+  "cost_ratio_sensitivity_holdout": {
+    "disclaimer": "Hypothetical retrospective decision-cost sensitivity ONLY (Cost = c*FN + FP per 100 alarms; c in {1, 5, 10, 20}). Zero clinical cost, time, or morbidity claim is implied. CorCue never suppresses bedside alarms.",
+    "n_episodes": 375,
+    "fn_to_fp_ratios_evaluated": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "policies_clean_holdout_375": [
+      {
+        "policy_key": "always_positive_baseline_0",
+        "label": "Baseline 0 (Always Genuine)",
+        "tp": 141,
+        "fp": 234,
+        "tn": 0,
+        "fn": 0,
+        "fn_per_100_alarms": 0.0,
+        "fp_per_100_alarms": 62.4,
+        "cost_per_100_at_ratio": {
+          "1:1": 62.4,
+          "5:1": 62.4,
+          "10:1": 62.4,
+          "20:1": 62.4
+        }
+      },
+      {
+        "policy_key": "li_silva_v05_adapted",
+        "label": "Li & Silva v0.5 Adaptation",
+        "tp": 102,
+        "fp": 119,
+        "tn": 115,
+        "fn": 39,
+        "fn_per_100_alarms": 10.4,
+        "fp_per_100_alarms": 31.73,
+        "cost_per_100_at_ratio": {
+          "1:1": 42.13,
+          "5:1": 83.73,
+          "10:1": 135.73,
+          "20:1": 239.73
+        }
+      },
+      {
+        "policy_key": "frozen_corcue_v1_2_0",
+        "label": "CorCue Frozen v1.2.0 (tau=0.3736)",
+        "tp": 137,
+        "fp": 116,
+        "tn": 118,
+        "fn": 4,
+        "fn_per_100_alarms": 1.07,
+        "fp_per_100_alarms": 30.93,
+        "cost_per_100_at_ratio": {
+          "1:1": 32.0,
+          "5:1": 36.27,
+          "10:1": 41.6,
+          "20:1": 52.27
+        }
+      },
+      {
+        "policy_key": "experimental_v1_3_0_posthoc",
+        "label": "Exp v1.3.0-exp (Post-Hoc Exploratory on Holdout)",
+        "tp": 139,
+        "fp": 138,
+        "tn": 96,
+        "fn": 2,
+        "fn_per_100_alarms": 0.53,
+        "fp_per_100_alarms": 36.8,
+        "cost_per_100_at_ratio": {
+          "1:1": 37.33,
+          "5:1": 39.47,
+          "10:1": 42.13,
+          "20:1": 47.47
+        }
+      }
+    ],
+    "noisy_ecg_stress_note": "Under 0.35 mV ECG noise on Holdout (375): Frozen v1.2.0 incurs FN=26, whereas post-hoc exploratory v1.3.0-exp reduces FN to 12 while abstaining on 220/375 episodes."
+  }
+}

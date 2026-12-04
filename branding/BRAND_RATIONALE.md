@@ -1,0 +1,11 @@
+# CorCue Brand Identity Rationale
+
+- **Approved Primary Mark:** [`corcue-approved-logo.png`](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-approved-logo.png)
+- **Product:** CorCue &nbsp;|&nbsp; **Tagline:** *Beyond the beep.* &nbsp;|&nbsp; **Positioning:** Critical Care Alarm Intelligence
+- **Locked Palette:** Deep Maroon `#780C1D` (dark-surface lifted accent `#C1273E`) + Carbon Black `#1D1B1B` (`#09090C` telemetry ground).
+
+## Visual & Clinical Meaning
+1. **The Interlocked `C/Q` Cardiac Pulse Monogram:** The outer `C` represents **Care / Corroboration**, enclosing a sharp `Q`-tail formed as a stylized **ECG R-wave pulse spike anchored by a vital beat dot**—visually encoding CorCue's core scientific mechanism: pairing electrical cardiac waveforms inside an outer mechanical check ("Cue") without replacing the underlying signal.
+2. **Deep Maroon (`#780C1D`) & Carbon Black (`#1D1B1B`):** Maroon anchors physiological vitality (arterial oxygenation/blood perfusion) with calm clinical gravity, avoiding cliché bright neon cyan medical-tech tropes while reading cleanly against both dark bedside telemetry cockpits and ivory research-monograph pages.
+3. **Strict Clinical Color Isolation:** CorCue deliberately keeps brand maroon out of functional telemetry traces (`ECG #2EE59D`, `PLETH #38BDF8`, `ABP #F87171`) and safety warnings (`#F59E0B` / `#DC2626`) so clinicians never confuse decorative branding with active arrhythmia states.
+4. **Multi-Scale & Monochrome Fidelity:** Un-premultiplied alpha exports preserve sharp edges at `16 px` / `32 px` browser favicons ([favicon.ico](file:///c:/Users/Lenovo/Projects/CorCue/frontend/public/favicon.ico)), `1024×1024` icons ([corcue-icon-1024.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-icon-1024.png)), light paper headers ([corcue-logo-light.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-logo-light.png)), dark sidebars ([corcue-logo-dark.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-logo-dark.png)), and monochrome `Evidence Passport` print sheets (`corcue-monogram-transparent.png`), while [corcue-devpost-thumbnail.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-devpost-thumbnail.png) (`1280×720`) pairs `CorCue / Beyond the beep.` exclusively with authentic PhysioNet `v579l` ECG + ABP traces.

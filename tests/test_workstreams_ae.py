@@ -125,6 +125,26 @@ class WorkstreamsAtoETests(unittest.TestCase):
         self.assertEqual(body["original"]["response"]["status"], "Corroborating evidence")
         self.assertEqual(body["perturbed"]["response"]["status"], "Insufficient evidence — manual review")
 
+    def test_statistical_supplement_and_integrity_report_consistency(self) -> None:
+        supp_path = REPORTS / "statistical_supplement.json"
+        rep_path = REPORTS / "SCIENTIFIC_INTEGRITY_REPORT.md"
+        hold_path = REPORTS / "holdout_evaluation.json"
+        self.assertTrue(supp_path.exists())
+        self.assertTrue(rep_path.exists())
+        supp = json.loads(supp_path.read_text(encoding="utf-8"))
+        hold = json.loads(hold_path.read_text(encoding="utf-8"))
+        self.assertEqual(supp["model_id"], hold["model_metadata"]["model_id"])
+        self.assertAlmostEqual(float(supp["frozen_threshold"]), 0.3736, places=4)
+        paired_ls = supp["paired_holdout_comparisons"]["vs_li_silva_v05_adapted"]
+        self.assertEqual(paired_ls["bootstrap_replicates"], 2000)
+        self.assertGreater(paired_ls["delta_sensitivity_pp"]["point"], 20.0)
+        self.assertLess(paired_ls["paired_mcnemar"]["true_alarms_exact_p"], 0.001)
+        rep_txt = rep_path.read_text(encoding="utf-8")
+        self.assertIn("97.16%", rep_txt)
+        self.assertIn("50.43%", rep_txt)
+        self.assertIn("94.89%", rep_txt)
+        self.assertIn("35.36%", rep_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

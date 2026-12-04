@@ -1,0 +1,26 @@
+# OVERNIGHT_PROGRESS.md — Autonomous Sprint Execution Log
+
+**Sprint Window:** December 5, 2026 (`~01:10 AM – 01:45 AM IST`, well ahead of `8:30 AM IST` target / `10:15 AM IST` deadline)
+**Frozen Scientific Anchor Preserved:** `corcue-hybrid-rf-v1.2.0` (`pipeline_sha256: e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc`), threshold `0.3736`, locked Holdout `n=375`, untouched VTaC `n=482`.
+
+---
+
+## Completed Chronological Milestones & Verification Outcomes
+1. **`b734a58` — Brand Integration & Initial Deployment:** Locked approved C/Q monogram (`branding/corcue-approved-logo.png`, Deep Maroon `#780C1D`, Carbon Black `#1D1B1B`), generated multi-scale PNG/ICO/OG/thumbnail assets, aligned Workspace/Challenge/Evidence Lab/Passport UI cleanly (`0 px` mobile overflow), updated `ATTRIBUTION.md` & `SOURCES.md`, and deployed initial Vercel SPA.
+2. **`8458c0f` — Operation Cup Full-Stack Serverless Runtime & Flagship UX:**
+   - Built zero-cost Vercel Serverless Python API entrypoint ([api/index.py](file:///c:/Users/Lenovo/Projects/CorCue/api/index.py)), trimmed Playwright from `requirements.txt` into `requirements-dev.txt`, pinned `fastapi>=0.115.0,<0.116.0` after resolving an OpenTelemetry `_native_telemetry` collision observed in live Vercel logs, and implemented manifest-validated `/tmp` PhysioNet `.hea`/`.mat` caching in [corcue/api.py](file:///c:/Users/Lenovo/Projects/CorCue/corcue/api.py).
+   - Elevated **Challenge CorCue** to the default landing screen with a **60-Second Flagship Challenge Tour** (`v579l` real VT -> sensor loss abstention -> `v133l` `0.35 mV` ECG noise collapse -> `v1.3.0-exp` bilateral rescue), paired with automatic static fallback when offline.
+   - Independently verified `https://corcue-icu.vercel.app/` in fresh headless Chrome (`LIVE RUNTIME CPU INFERENCE`, `43` cases, `0` console/page/HTTP errors).
+3. **Final Red Team Sprint (Post-`8458c0f`):**
+   - **Competitor Audit ([docs/COMPETITOR_AUDIT.md](file:///c:/Users/Lenovo/Projects/CorCue/docs/COMPETITOR_AUDIT.md)):** Checked Devpost rules (`Dec 4 11:45 PM EST == Dec 5 10:15 AM IST`, mandatory Evaluation / Who Benefits & Harmed / 1-Month / AI Disclosure sections) + added `ThawStep`, `AF Detect`, `GenePath PGx Review`, and compact 6-award priority gap matrix.
+   - **Statistical Supplement & Cost Analysis ([scripts/compute_statistical_supplement.py](file:///c:/Users/Lenovo/Projects/CorCue/scripts/compute_statistical_supplement.py)):** Computed 2,000-rep paired Holdout differences + exact McNemar (`+24.82 pp` sens vs adapted Li & Silva `p < 1e-6`, `+20.09 pp` spec vs `C0` HistGB `p < 1e-6`), per-100 retrospective alarm trade-offs, `1:1 / 5:1 / 10:1 / 20:1` FN:FP cost sensitivity, descriptive uncalibrated `ECE` (`0.1658` Holdout, `0.2067` VTaC), global RF Gini importances, and auto-generated downloadable [reports/SCIENTIFIC_INTEGRITY_REPORT.md](file:///c:/Users/Lenovo/Projects/CorCue/reports/SCIENTIFIC_INTEGRITY_REPORT.md).
+   - **Red Team Verification Suite ([scripts/run_redteam_verification.py](file:///c:/Users/Lenovo/Projects/CorCue/scripts/run_redteam_verification.py)):** Verified `max_abs_feature_diff = 0.0` under post-`300.0s` adversarial poisoning across `36` real records (`26` Ch2015 `*l` + `10` VTaC); verified `0` duplicate pre-alarm waveform SHA-256 hashes across `375 + 375`; verified deterministic Dev RF retraining (`feature_importance_max_abs_diff = 0.0`, `375/375` identical Holdout decisions, `2.22e-16` max prob diff).
+   - **3-Level Judge Proof (`scripts/verify_submission_proof.py`):** Built & passed `--level 1` (`<1s` zero-raw CSV/hash audit) and `--level 2` (actual `75k` inference on 5 showcase cases + noise mitigation).
+   - **UI Fixes & Adversarial Tests:** Fixed duplicated `Input Signal Inventory` block caught during visual inspection of `vercel_live_passport.png`; added `tests/test_adversarial_redteam.py` -> **`37/37` Python tests passed**.
+   - **Handover & Strategy Package:** Authored [FOUNDER_DEFENSE.md](file:///c:/Users/Lenovo/Projects/CorCue/FOUNDER_DEFENSE.md), [RED_TEAM_AUDIT.md](file:///c:/Users/Lenovo/Projects/CorCue/RED_TEAM_AUDIT.md), [docs/VENTURE_BRIEF.md](file:///c:/Users/Lenovo/Projects/CorCue/docs/VENTURE_BRIEF.md), [docs/JUDGE_PROOF_INDEX.md](file:///c:/Users/Lenovo/Projects/CorCue/docs/JUDGE_PROOF_INDEX.md), [branding/BRAND_RATIONALE.md](file:///c:/Users/Lenovo/Projects/CorCue/branding/BRAND_RATIONALE.md), [submission/CORCUE_SUBTITLES.srt](file:///c:/Users/Lenovo/Projects/CorCue/submission/CORCUE_SUBTITLES.srt), [SUBMIT_NOW.md](file:///c:/Users/Lenovo/Projects/CorCue/SUBMIT_NOW.md), and [MORNING_READ_FIRST.md](file:///c:/Users/Lenovo/Projects/CorCue/MORNING_READ_FIRST.md).
+
+---
+
+## Remaining Blockers Requiring Human Action
+1. **GitHub Remote Push:** No `gh` CLI or configured git remote on host -> run `git remote add origin ...` + `git push -u origin master` (and rename `LICENSE_PROPOSED_MIT.txt` -> `LICENSE`).
+2. **2-Minute Video Recording & Devpost Form Submit:** No playable screen capture exists yet; record per [SCREEN_RECORDING_PLAN.md](file:///c:/Users/Lenovo/Projects/CorCue/submission/SCREEN_RECORDING_PLAN.md) & submit via [SUBMIT_NOW.md](file:///c:/Users/Lenovo/Projects/CorCue/SUBMIT_NOW.md).

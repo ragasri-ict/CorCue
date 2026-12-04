@@ -1,15 +1,38 @@
 import type { CaseDetail, VerificationResponse } from "../../types/contract";
 
+interface ChallengeAuditMeta {
+  title: string;
+  mode: string;
+  seed: number;
+  policyMode: string;
+  origStatus: string;
+  modStatus: string;
+  origScore: number | null;
+  modScore: number | null;
+}
+
 interface EvidencePassportModalProps {
   caseData: CaseDetail;
   response: VerificationResponse;
   liveMode: boolean;
+  challengeAudit?: ChallengeAuditMeta | null;
   onClose: () => void;
 }
 
-export function EvidencePassportModal({ caseData, response, liveMode, onClose }: EvidencePassportModalProps) {
+const FROZEN_PIPELINE_SHA_PREFIX = "e8f0edaabe0ecf02...f1cb9fc";
+
+export function EvidencePassportModal({
+  caseData,
+  response,
+  liveMode,
+  challengeAudit = null,
+  onClose,
+}: EvidencePassportModalProps) {
   const prov = response.provenance;
   const ev = response.physiological_evidence;
+  const presentSignals = response.channel_assessments.filter((c) => c.present).map((c) => c.channel_name);
+  const missingSignals = response.channel_assessments.filter((c) => !c.present).map((c) => c.channel_name);
+  const exportedUtc = new Date().toISOString();
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Printable Evidence Passport">
@@ -41,8 +64,10 @@ export function EvidencePassportModal({ caseData, response, liveMode, onClose }:
           </div>
           <div className="passport-meta">
             <div>Model: {prov.model_id}</div>
+            <div>Pipeline SHA-256: {FROZEN_PIPELINE_SHA_PREFIX}</div>
             <div>Source: {liveMode ? "Live FastAPI (300s)" : "Frozen Precomputed Replay"}</div>
             <div>Evaluated: {prov.samples_used.toLocaleString()} samples ({prov.duration_used_sec.toFixed(0)}s @ {caseData.fs} Hz)</div>
+            <div>Exported (UTC): {exportedUtc}</div>
           </div>
         </header>
 
@@ -74,7 +99,23 @@ export function EvidencePassportModal({ caseData, response, liveMode, onClose }:
               {ev.ecg_pulsatile_rate_diff_10s_bpm !== null ? `${ev.ecg_pulsatile_rate_diff_10s_bpm.toFixed(1)} bpm diff` : "N/A"}
             </div>
           </div>
+          <div>
+            <div className="passport-label">Input Signal Inventory</div>
+            <div className="passport-value">
+              Present: {presentSignals.join(", ") || "None"} &middot; Missing (not imputed):{" "}
+              {missingSignals.join(", ") || "None"}
+            </div>
+          </div>
         </section>
+
+        {challengeAudit && (
+          <section className="passport-safety" style={{ background: "#f8fafc", borderColor: "#cbd5e1", color: "#0f172a", marginTop: 10 }}>
+            <strong>CHALLENGE STRESS AUDIT ({challengeAudit.mode}, seed={challengeAudit.seed}):</strong>{" "}
+            {challengeAudit.title} &middot; Policy: <code>{challengeAudit.policyMode}</code> &middot; Baseline:{" "}
+            <strong>{challengeAudit.origStatus}</strong> ({challengeAudit.origScore?.toFixed(3) ?? "—"}) &rarr; Perturbed:{" "}
+            <strong>{challengeAudit.modStatus}</strong> ({challengeAudit.modScore?.toFixed(3) ?? "—"}).
+          </section>
+        )}
 
         <section style={{ marginTop: 12 }}>
           <div className="passport-section-title">Per-Channel Physiological Measurements (10s / 30s / 60s Pre-Alarm)</div>
@@ -118,6 +159,10 @@ export function EvidencePassportModal({ caseData, response, liveMode, onClose }:
         <footer className="passport-footer">
           <div>
             <strong>Historical Adjudication (Retrospective Reference Only):</strong> {caseData.historical_adjudication.label_text}
+          </div>
+          <div>
+            <strong>Reproduce Command:</strong>{" "}
+            <code>python scripts/verify_clean_repro.py --scope full</code> (Clean Python 3.11+ venv inference parity).
           </div>
           {caseData.dataset_attribution && <div>{caseData.dataset_attribution}</div>}
         </footer>

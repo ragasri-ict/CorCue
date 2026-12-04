@@ -40,6 +40,8 @@ def main() -> int:
         page.wait_for_selector(".challenge-title", timeout=15000)
         page.wait_for_selector(".guided-60s-band", timeout=10000)
         page.wait_for_selector(".ch-wave-grid canvas", timeout=10000)
+        rf_gini_visible = page.locator("text=Gini").count() > 0
+        seed_visible = page.locator("text=seed 1337").count() > 0
 
         for _ in range(2):
             page.locator(".guided-60s-head button").click()
@@ -70,6 +72,14 @@ def main() -> int:
         ws_75k = page.locator("text=75,000 samples").count() > 0
         page.screenshot(path=str(ROOT / "reports/screenshots/vercel_live_workspace.png"))
 
+        page.locator("button", has_text="Evidence Passport").first.click()
+        page.wait_for_selector(".passport-sheet", timeout=5000)
+        passport_sha_ok = page.locator("text=e8f0edaabe0ecf02").count() > 0
+        passport_repro_ok = page.locator("text=verify_clean_repro.py").count() > 0
+        page.screenshot(path=str(ROOT / "reports/screenshots/vercel_live_passport.png"))
+        page.locator(".passport-toolbar button", has_text="Close").click()
+        page.wait_for_timeout(150)
+
         page.locator(".mode-tab", has_text="Evidence Lab").click()
         page.wait_for_selector(".lab-title", timeout=10000)
         light_ok = page.evaluate(
@@ -97,8 +107,10 @@ def main() -> int:
         },
         "live_flagship_challenge_runtime": ch_live_text,
         "live_guided_step4_exp_verdict": exp_verdict,
+        "challenge_rf_gini_and_seed_visible": bool(rf_gini_visible and seed_visible),
         "live_workspace_queue_count": q_count,
         "live_workspace_75k_api_verified": ws_75k,
+        "passport_hash_and_repro_visible": bool(passport_sha_ok and passport_repro_ok),
         "evidence_lab_light_logo_ok": light_ok,
         "evidence_lab_vtac_visible": vtac_ok,
         "mobile_390x844_overflow": mobile_ov,
