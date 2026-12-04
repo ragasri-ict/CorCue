@@ -1,0 +1,158 @@
+"""Automated Playwright functional & visual QA script for Corcue."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+BASE_URL = "http://127.0.0.1:5173/"
+
+
+def run_qa(out_dir: Path, stage: str) -> int:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    failed_requests: list[str] = []
+    checks: dict[str, object] = {"stage": stage, "viewports": {}, "functional_tests": {}}
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        page = context.new_page()
+
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on(
+            "response",
+            lambda res: failed_requests.append(f"{res.status} {res.url}") if res.status >= 400 else None,
+        )
+
+        # 1. Capture Workspace at 1440x900, 1366x768, 1920x1080, 390x844
+        for name, w, h in [
+            ("workspace_1440x900", 1440, 900),
+            ("workspace_1366x768", 1366, 768),
+            ("workspace_1920x1080", 1920, 1080),
+            ("workspace_mobile_390x844", 390, 844),
+        ]:
+            page.set_viewport_size({"width": w, "height": h})
+            if name == "workspace_1440x900":
+                page.goto(BASE_URL, wait_until="networkidle")
+                page.wait_for_selector(".queue-item", timeout=10000)
+                page.wait_for_timeout(500)
+            else:
+                page.wait_for_timeout(350)
+
+            overflow = page.evaluate(
+                "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
+            )
+            checks["viewports"][name] = overflow
+            page.screenshot(path=str(out_dir / f"{stage}_{name}.png"))
+
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.wait_for_timeout(250)
+
+        # 2. Functional test: Hover crosshair
+        canvas_box = page.locator(".channel-canvas-box").first.bounding_box()
+        if canvas_box:
+            page.mouse.move(canvas_box["x"] + canvas_box["width"] * 0.72, canvas_box["y"] + canvas_box["height"] * 0.5)
+            page.wait_for_timeout(150)
+            checks["functional_tests"]["crosshair_text"] = page.locator(".crosshair-readout").inner_text()
+
+        # 3. Functional test: Live FastAPI verification button on default case (v579l)
+        verify_btn = page.locator("button", has_text="Verify Live API")
+        if verify_btn.count() > 0:
+            verify_btn.click()
+            page.wait_for_selector("text=LIVE FASTAPI", timeout=8000)
+            checks["functional_tests"]["live_api_verified"] = True
+
+        # 4. Functional test: Evidence Comparison signature experience
+        page.locator("button", has_text="Evidence Comparison").click()
+        page.wait_for_selector(".comparison-shell", timeout=5000)
+        page.wait_for_timeout(350)
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_comparison.png"))
+        checks["functional_tests"]["evidence_comparison_rendered"] = True
+
+        # Switch back to Multisignal Strips & 10s window
+        page.locator("button", has_text="Multisignal Strips").click()
+        page.locator("button", has_text="10s").click()
+        page.wait_for_timeout(200)
+
+        # 5. Functional test: Keyboard navigation in queue & Uncertain Case (a185l)
+        insuff_option = page.locator(".queue-item", has_text="a185l")
+        if insuff_option.count() > 0:
+            insuff_option.first.click()
+            page.wait_for_timeout(450)
+            page.screenshot(path=str(out_dir / f"{stage}_uncertain_case_a185l.png"))
+
+        # Test empty filter state & clear
+        search = page.locator(".queue-input")
+        search.fill("NONEXISTENT_ID")
+        page.wait_for_timeout(150)
+        checks["functional_tests"]["empty_state_visible"] = (
+            page.locator("text=No recorded cases match current filters.").count() > 0
+        )
+        search.fill("")
+        page.wait_for_timeout(150)
+
+        # Test ArrowDown keyboard navigation
+        ql = page.locator(".queue-list")
+        ql.focus()
+        page.keyboard.press("ArrowDown")
+        page.wait_for_timeout(250)
+        checks["functional_tests"]["keyboard_next_record"] = page.locator(".case-id-large").inner_text()
+
+        # 6. Evidence Lab checks & navigation from Failure Analysis back to Workspace
+        page.locator(".mode-tab", has_text="Evidence Lab").click()
+        page.wait_for_selector(".lab-title", timeout=10000)
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_top.png"))
+
+        ablation_heading = page.locator(".lab-card-title", has_text="Ablation")
+        if ablation_heading.count() > 0:
+            ablation_heading.first.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_ablation.png"))
+
+        failure_heading = page.locator(".lab-card-title", has_text="Failure Analysis")
+        if failure_heading.count() > 0:
+            failure_heading.first.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_failure.png"))
+
+        # Mobile Evidence Lab check
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(250)
+        checks["viewports"]["evidence_lab_mobile_390x844"] = page.evaluate(
+            "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_mobile.png"))
+
+        # Navigate from failure button back to Workspace
+        page.set_viewport_size({"width": 1440, "height": 900})
+        inspect_v221 = page.locator("button.lab-action-btn", has_text="Inspect v221l waveform")
+        if inspect_v221.count() > 0:
+            inspect_v221.first.click()
+            page.wait_for_selector(".case-id-large", timeout=5000)
+            page.wait_for_timeout(350)
+            checks["functional_tests"]["failure_link_navigated_to"] = page.locator(".case-id-large").inner_text()
+
+        browser.close()
+
+    checks["console_errors"] = console_errors
+    checks["page_errors"] = page_errors
+    checks["failed_requests"] = failed_requests
+    (out_dir / f"{stage}_qa_summary.json").write_text(json.dumps(checks, indent=2), encoding="utf-8")
+    print(json.dumps(checks, indent=2))
+    return 1 if (console_errors or page_errors or failed_requests) else 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", default="reports/screenshots")
+    parser.add_argument("--stage", default="pass1")
+    args = parser.parse_args()
+    raise SystemExit(run_qa(Path(args.out_dir), args.stage))

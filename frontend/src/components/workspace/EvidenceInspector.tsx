@@ -1,10 +1,16 @@
-import type { CaseDetail, ModelId } from "../../types/contract";
+import type { CaseDetail, ModelId, VerificationResponse } from "../../types/contract";
 import { StatusBadge } from "../ui/StatusBadge";
 
 interface EvidenceInspectorProps {
   caseData: CaseDetail | null;
+  activeResponse: VerificationResponse | null;
   modelId: ModelId;
   onModelChange: (modelId: ModelId) => void;
+  liveMode: boolean;
+  liveLoading: boolean;
+  liveError: string | null;
+  onVerifyLive: () => void;
+  onUseCached: () => void;
 }
 
 function fmt(val: number | null, suffix = "", digits = 1): string {
@@ -12,8 +18,18 @@ function fmt(val: number | null, suffix = "", digits = 1): string {
   return `${val.toFixed(digits)}${suffix}`;
 }
 
-export function EvidenceInspector({ caseData, modelId, onModelChange }: EvidenceInspectorProps) {
-  if (!caseData) {
+export function EvidenceInspector({
+  caseData,
+  activeResponse,
+  modelId,
+  onModelChange,
+  liveMode,
+  liveLoading,
+  liveError,
+  onVerifyLive,
+  onUseCached,
+}: EvidenceInspectorProps) {
+  if (!caseData || !activeResponse) {
     return (
       <aside className="pane-right" aria-label="Evidence inspector">
         <div className="pane-header">
@@ -24,9 +40,10 @@ export function EvidenceInspector({ caseData, modelId, onModelChange }: Evidence
     );
   }
 
-  const resp = caseData.responses[modelId];
+  const resp = activeResponse;
   const ev = resp.physiological_evidence;
   const prov = resp.provenance;
+  const isDemoFrozen = caseData.split.startsWith("demo_selected");
   const scorePct = resp.corroboration_score !== null ? Math.round(resp.corroboration_score * 100) : null;
   const thresholdPct = prov.calibrated_threshold !== null ? Math.round(prov.calibrated_threshold * 100) : null;
 
@@ -34,38 +51,66 @@ export function EvidenceInspector({ caseData, modelId, onModelChange }: Evidence
     <aside className="pane-right" aria-label="Evidence inspector">
       <div className="pane-header">
         <span className="pane-title">Evidence Inspector</span>
-        <select
-          className="model-select"
-          aria-label="Verification model"
-          value={modelId}
-          onChange={(e) => onModelChange(e.target.value as ModelId)}
-        >
-          <option value="baseline_1_rule">Baseline 1 · Physiological Rule</option>
-          <option value="baseline_4_rf_cv">Baseline 4 · Random Forest (Dev CV)</option>
-        </select>
+        {isDemoFrozen || liveMode ? (
+          <span className="mono" style={{ fontSize: 10.5, color: "var(--ws-text-secondary)" }}>
+            {prov.model_id}
+          </span>
+        ) : (
+          <select
+            className="model-select"
+            aria-label="Verification model"
+            value={modelId}
+            onChange={(e) => onModelChange(e.target.value as ModelId)}
+          >
+            <option value="baseline_1_rule">Baseline 1 · Physiological Rule</option>
+            <option value="baseline_4_rf_cv">Baseline 4 · Random Forest (Dev CV)</option>
+          </select>
+        )}
       </div>
 
       <div className="inspector-scroll">
-        {/* Verification State Card */}
+        {/* Replay vs Live API Control */}
         <section className="inspector-section">
           <div className="section-heading">
-            <span>Secondary Evidence Assessment</span>
+            <span>Verification Classification</span>
             <span className="mono" style={{ fontSize: 10 }}>
-              v{prov.feature_schema_version}
+              {liveMode ? "LIVE FASTAPI" : "CACHED REPLAY"}
             </span>
           </div>
 
-          <div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
             <StatusBadge status={resp.status} />
+            <div style={{ display: "flex", gap: 5 }}>
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={onVerifyLive}
+                disabled={liveLoading}
+                title="Send current 60s pre-alarm segment to FastAPI /api/v1/verify-alarm"
+              >
+                {liveLoading ? "Verifying..." : "Verify Live API"}
+              </button>
+              {liveMode && (
+                <button type="button" className="tool-btn" onClick={onUseCached}>
+                  Cached
+                </button>
+              )}
+            </div>
           </div>
+
+          {liveError && (
+            <div style={{ fontSize: 11, color: "var(--danger-muted)", background: "rgba(239,68,68,0.08)", padding: "5px 7px", borderRadius: 2 }}>
+              {liveError}
+            </div>
+          )}
 
           {scorePct !== null && (
             <div className="score-meter-wrap">
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
-                <span className="kv-label">Model corroboration score</span>
+                <span className="kv-label">Model-estimated probability</span>
                 <span className="mono">
                   {resp.corroboration_score?.toFixed(3)}
-                  {prov.calibrated_threshold !== null ? ` (thresh ${prov.calibrated_threshold.toFixed(2)})` : ""}
+                  {prov.calibrated_threshold !== null ? ` (thresh ${prov.calibrated_threshold.toFixed(4)})` : ""}
                 </span>
               </div>
               <div className="score-meter-track">
@@ -79,13 +124,13 @@ export function EvidenceInspector({ caseData, modelId, onModelChange }: Evidence
                 )}
               </div>
               <div style={{ fontSize: 10.5, color: "var(--ws-text-muted)" }}>
-                Out-of-fold dev CV probability; requires manual clinician verification.
+                Estimate only (not direct physiological proof). A low score never establishes an alarm is false.
               </div>
             </div>
           )}
 
           <div className="guard-callout">
-            Signal discordance triggers manual review only. Alarm suppression is permanently disabled.
+            Original alarm urgency remains unchanged. Signal discordance flags manual review only.
           </div>
         </section>
 
@@ -94,44 +139,46 @@ export function EvidenceInspector({ caseData, modelId, onModelChange }: Evidence
           <div className="section-heading">
             <span>Channel Quality &amp; Missingness</span>
             <span className="mono" style={{ fontSize: 10 }}>
-              10s / 30s
+              10s / 30s / 60s
             </span>
           </div>
 
-          <table className="channel-table">
-            <thead>
-              <tr>
-                <th>Ch</th>
-                <th>SQI 10s</th>
-                <th>10s</th>
-                <th>30s</th>
-                <th>60s</th>
-                <th>Pause</th>
-              </tr>
-            </thead>
-            <tbody>
-              {resp.channel_assessments.map((ca) => (
-                <tr key={ca.channel_name}>
-                  <td>{ca.channel_name}</td>
-                  {!ca.present ? (
-                    <td colSpan={5} style={{ color: "var(--ws-text-muted)", fontFamily: "var(--font-sans)", fontStyle: "italic" }}>
-                      Not recorded in file (null)
-                    </td>
-                  ) : (
-                    <>
-                      <td>{fmt(ca.sqi_10s, "", 2)}</td>
-                      <td>{fmt(ca.rate_10s_bpm, "", 0)}</td>
-                      <td>{fmt(ca.rate_30s_bpm, "", 0)}</td>
-                      <td>{fmt(ca.rate_60s_bpm, "", 0)}</td>
-                      <td>{fmt(ca.max_pause_10s_sec, "s", 2)}</td>
-                    </>
-                  )}
+          <div style={{ overflowX: "auto" }}>
+            <table className="channel-table">
+              <thead>
+                <tr>
+                  <th>Ch</th>
+                  <th>SQI 10s</th>
+                  <th>10s</th>
+                  <th>30s</th>
+                  <th>60s</th>
+                  <th>Pause</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {resp.channel_assessments.map((ca) => (
+                  <tr key={ca.channel_name}>
+                    <td>{ca.channel_name}</td>
+                    {!ca.present ? (
+                      <td colSpan={5} style={{ color: "var(--ws-text-muted)", fontFamily: "var(--font-sans)", fontStyle: "italic" }}>
+                        Not recorded in file (null)
+                      </td>
+                    ) : (
+                      <>
+                        <td>{fmt(ca.sqi_10s, "", 2)}</td>
+                        <td>{fmt(ca.rate_10s_bpm, "", 0)}</td>
+                        <td>{fmt(ca.rate_30s_bpm, "", 0)}</td>
+                        <td>{fmt(ca.rate_60s_bpm, "", 0)}</td>
+                        <td>{fmt(ca.max_pause_10s_sec, "s", 2)}</td>
+                      </>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div style={{ fontSize: 10, color: "var(--ws-text-muted)" }}>
-            Rates in bpm over trailing 10s, 30s, and 60s pre-alarm windows; pause in 10s onset window.
+            Measured rates (bpm) across trailing pre-alarm windows; max pause in 10s onset window.
           </div>
 
           {resp.channel_assessments.some((c) => c.present && c.channel_name === "ABP") && (
@@ -155,9 +202,9 @@ export function EvidenceInspector({ caseData, modelId, onModelChange }: Evidence
         {/* Measured Physiological Observations */}
         <section className="inspector-section">
           <div className="section-heading">
-            <span>Measured Observations</span>
+            <span>Measured Physiological Evidence</span>
             <span className="mono" style={{ fontSize: 10 }}>
-              Pre-alarm
+              Deterministic
             </span>
           </div>
           <div className="kv-grid">
@@ -224,8 +271,10 @@ export function EvidenceInspector({ caseData, modelId, onModelChange }: Evidence
             <span>Contract Provenance</span>
           </div>
           <div className="kv-grid">
-            <span className="kv-label">Protocol version</span>
-            <span className="kv-val">{prov.protocol_version}</span>
+            <span className="kv-label">Protocol / Schema</span>
+            <span className="kv-val">
+              v{prov.protocol_version} / v{prov.feature_schema_version}
+            </span>
             <span className="kv-label">Samples analyzed</span>
             <span className="kv-val">{prov.samples_used.toLocaleString()}</span>
             <span className="kv-label">Pre-alarm boundary</span>

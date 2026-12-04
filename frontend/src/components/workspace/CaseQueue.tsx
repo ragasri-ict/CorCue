@@ -98,7 +98,25 @@ export function CaseQueue({
         </div>
       </div>
 
-      <div className="queue-list" role="listbox" aria-label="Alarm cases">
+      <div
+        className="queue-list"
+        role="listbox"
+        aria-label="Alarm cases"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (filtered.length === 0) return;
+          const idx = filtered.findIndex((c) => c.record_id === selectedId);
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const next = filtered[Math.min(filtered.length - 1, idx + 1)];
+            onSelect(next.record_id);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const prev = filtered[Math.max(0, idx <= 0 ? 0 : idx - 1)];
+            onSelect(prev.record_id);
+          }
+        }}
+      >
         {filtered.length === 0 ? (
           <div style={{ padding: "16px 12px", color: "var(--ws-text-muted)" }}>
             No recorded cases match current filters.

@@ -2,12 +2,11 @@ export function SafetyBanner() {
   return (
     <div className="safety-strip" role="note" aria-label="Clinical safety notice">
       <div>
-        <strong>NON-SUPPRESSION MANDATE:</strong> Secondary physiological evidence review only. Never
-        suppresses, dismisses, or overrides bedside alarms. Signal discordance does not establish that an
-        alarm is false.
+        <strong>RESEARCH PROTOTYPE:</strong> Research prototype for recorded alarm investigation. Not validated
+        for clinical use. Does not suppress, replace or change the urgency of original alarms.
       </div>
       <div className="safety-strip-right">
-        RECORDED CASES ONLY (NOT LIVE PATIENTS) · PRE-ALARM BOUNDARY &le; 300.0s
+        RECORDED REPLAY ONLY &middot; PRE-ALARM BOUNDARY &le; 300.0s
       </div>
     </div>
   );

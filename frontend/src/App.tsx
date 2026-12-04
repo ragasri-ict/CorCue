@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { CaseDetail, CaseIndexItem, EvidenceLabData, ModelId } from "./types/contract";
+import type { CaseDetail, CaseIndexItem, EvidenceLabData, ModelId, VerificationResponse } from "./types/contract";
 import { SafetyBanner } from "./components/ui/SafetyBanner";
 import { CaseQueue } from "./components/workspace/CaseQueue";
 import { WaveformViewer } from "./components/workspace/WaveformViewer";
@@ -16,6 +16,10 @@ export function App() {
   const [loadingCase, setLoadingCase] = useState<boolean>(false);
   const [modelId, setModelId] = useState<ModelId>("baseline_1_rule");
 
+  const [liveResponse, setLiveResponse] = useState<VerificationResponse | null>(null);
+  const [liveLoading, setLiveLoading] = useState<boolean>(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [alarmFilter, setAlarmFilter] = useState<string>("ALL");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -23,26 +27,25 @@ export function App() {
   const [labData, setLabData] = useState<EvidenceLabData | null>(null);
   const [loadingLab, setLoadingLab] = useState<boolean>(true);
 
-  // Load exported recorded dev case index
   useEffect(() => {
     fetch("/data/cases_index.json")
       .then((r) => r.json())
       .then((items: CaseIndexItem[]) => {
         setCases(items);
         if (items.length > 0) {
-          // Prefer a rich multi-channel example like v254s if present
-          const preferred = items.find((i) => i.record_id === "v254s") ?? items[0];
+          const preferred = items.find((i) => i.record_id === "v579l") ?? items[0];
           setSelectedId(preferred.record_id);
         }
       })
       .catch(() => setCases([]));
   }, []);
 
-  // Load selected case waveforms + VerificationResponse
   useEffect(() => {
     if (!selectedId) return;
     let cancelled = false;
     setLoadingCase(true);
+    setLiveResponse(null);
+    setLiveError(null);
     fetch(`/data/cases/${selectedId}.json`)
       .then((r) => r.json())
       .then((detail: CaseDetail) => {
@@ -59,7 +62,6 @@ export function App() {
     };
   }, [selectedId]);
 
-  // Load live read-only artifacts via Vite middleware with static fallback
   useEffect(() => {
     setLoadingLab(true);
     fetch("/api/evidence-lab")
@@ -81,6 +83,53 @@ export function App() {
           .catch(() => setLoadingLab(false));
       });
   }, [activeTab]);
+
+  const activeResponse: VerificationResponse | null = liveResponse ?? (caseData ? caseData.responses[modelId] : null);
+
+  const handleVerifyLive = async () => {
+    if (!caseData) return;
+    setLiveLoading(true);
+    setLiveError(null);
+    try {
+      const resp = await fetch("/api/v1/verify-alarm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          record_id: caseData.record_id,
+          alarm_type: caseData.alarm_type,
+          sampling_rate_hz: caseData.fs,
+          alarm_trigger_offset_sec: 300.0,
+          channels: caseData.channels.map((ch) => ({
+            name: ch.name,
+            unit: ch.unit,
+            samples: ch.samples,
+          })),
+        }),
+      });
+      if (!resp.ok) {
+        const text = await resp.text();
+        throw new Error(`API ${resp.status}: ${text}`);
+      }
+      const data: VerificationResponse = await resp.json();
+      setLiveResponse(data);
+    } catch (err) {
+      setLiveError(
+        err instanceof Error
+          ? `Live FastAPI unavailable (${err.message}). Showing cached artifact replay.`
+          : "Live FastAPI unavailable. Showing cached artifact replay."
+      );
+    } finally {
+      setLiveLoading(false);
+    }
+  };
+
+  const handleInspectCaseFromLab = (recordId: string) => {
+    setSearchQuery("");
+    setAlarmFilter("ALL");
+    setStatusFilter("ALL");
+    setSelectedId(recordId);
+    setActiveTab("workspace");
+  };
 
   return (
     <div className="app-shell">
@@ -139,11 +188,27 @@ export function App() {
             onStatusFilterChange={setStatusFilter}
             modelId={modelId}
           />
-          <WaveformViewer caseData={caseData} loading={loadingCase} />
-          <EvidenceInspector caseData={caseData} modelId={modelId} onModelChange={setModelId} />
+          <WaveformViewer caseData={caseData} activeResponse={activeResponse} loading={loadingCase} />
+          <EvidenceInspector
+            caseData={caseData}
+            activeResponse={activeResponse}
+            modelId={modelId}
+            onModelChange={(m) => {
+              setLiveResponse(null);
+              setModelId(m);
+            }}
+            liveMode={liveResponse !== null}
+            liveLoading={liveLoading}
+            liveError={liveError}
+            onVerifyLive={handleVerifyLive}
+            onUseCached={() => {
+              setLiveResponse(null);
+              setLiveError(null);
+            }}
+          />
         </div>
       ) : (
-        <EvidenceLab data={labData} loading={loadingLab} />
+        <EvidenceLab data={labData} loading={loadingLab} onInspectCase={handleInspectCaseFromLab} />
       )}
     </div>
   );

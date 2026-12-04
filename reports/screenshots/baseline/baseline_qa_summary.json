@@ -1,0 +1,31 @@
+{
+  "stage": "baseline",
+  "viewports": {
+    "workspace_1440x900": {
+      "scrollW": 1440,
+      "innerW": 1440
+    },
+    "workspace_1366x768": {
+      "scrollW": 1366,
+      "innerW": 1366
+    },
+    "workspace_1920x1080": {
+      "scrollW": 1920,
+      "innerW": 1920
+    },
+    "workspace_mobile_390x844": {
+      "scrollW": 390,
+      "innerW": 390
+    },
+    "evidence_lab_mobile_390x844": {
+      "scrollW": 390,
+      "innerW": 390
+    }
+  },
+  "crosshair_text": "Cursor: 291.60s\n| Alarm 300.0s",
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "page_errors": [],
+  "failed_requests": []
+}

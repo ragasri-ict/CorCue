@@ -220,19 +220,22 @@ export function ChannelWaveformCanvas({
       ctx.stroke();
     }
 
-    // Beat / pulse markers
+    // Beat / pulse markers (crisp subtle tick marks tinted to match trace)
     if (showMarkers && channel.markers_sec.length > 0) {
-      ctx.fillStyle = "#f8fafc";
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.78;
+      ctx.lineWidth = 1.1;
       for (const mSec of channel.markers_sec) {
         if (mSec < viewStartSec || mSec > viewEndSec) continue;
         const x = secToX(mSec);
         ctx.beginPath();
-        ctx.moveTo(x, 3);
-        ctx.lineTo(x - 3, 9);
-        ctx.lineTo(x + 3, 9);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(x, 2);
+        ctx.lineTo(x, 8);
+        ctx.stroke();
+        ctx.fillRect(x - 1, 2, 2, 2);
       }
+      ctx.globalAlpha = 1.0;
     }
 
     // Alarm Trigger Line at 300.0s
@@ -343,7 +346,13 @@ export function ChannelWaveformCanvas({
         </div>
         <div>
           <div className="channel-live-val">
-            {liveValue !== null ? `${liveValue.toFixed(2)} ${channel.unit}` : channel.nan_samples === channel.total_samples ? "NaN / Disconn." : "—"}
+            {liveValue !== null ? (
+              `${liveValue.toFixed(2)} ${channel.unit}`
+            ) : channel.nan_samples === channel.total_samples ? (
+              "NaN / Disconn."
+            ) : (
+              <span style={{ color: "var(--ws-text-muted)", fontWeight: 400, fontSize: 10.5 }}>Hover trace</span>
+            )}
           </div>
           <div className="channel-submeta">
             [{yMin.toFixed(1)}, {yMax.toFixed(1)}]

@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
-import type { CaseDetail, WaveformChannel } from "../../types/contract";
+import type { CaseDetail, VerificationResponse, WaveformChannel } from "../../types/contract";
 import { ChannelWaveformCanvas } from "./ChannelWaveformCanvas";
+import { EvidenceComparisonCanvas } from "./EvidenceComparisonCanvas";
 
 interface WaveformViewerProps {
   caseData: CaseDetail | null;
+  activeResponse: VerificationResponse | null;
   loading: boolean;
 }
+
+type ViewMode = "strips" | "comparison";
 
 function getChannelColor(ch: WaveformChannel, ecgIdx: number): string {
   if (ch.role === "PLETH") return "#38bdf8";
@@ -14,7 +18,8 @@ function getChannelColor(ch: WaveformChannel, ecgIdx: number): string {
   return ecgIdx === 0 ? "#2ee59d" : "#76d7b0";
 }
 
-export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
+export function WaveformViewer({ caseData, activeResponse, loading }: WaveformViewerProps) {
+  const [viewMode, setViewMode] = useState<ViewMode>("strips");
   const [viewStart, setViewStart] = useState<number>(270.0);
   const [viewEnd, setViewEnd] = useState<number>(300.0);
   const [hiddenChannels, setHiddenChannels] = useState<Record<string, boolean>>({});
@@ -24,7 +29,6 @@ export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
 
   useEffect(() => {
     if (!caseData) return;
-    // Default to 30s pre-alarm window [270, 300]s; hide RESP by default for clarity
     setViewStart(Math.max(caseData.window_start_sec, caseData.window_end_sec - 30));
     setViewEnd(caseData.window_end_sec);
     const defaults: Record<string, boolean> = {};
@@ -108,7 +112,8 @@ export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
           <span className="case-id-large">{caseData.record_id}</span>
           <span className="case-alarm-tag">{caseData.alarm_type.replace(/_/g, " ")}</span>
           <span className="case-recorded-tag">
-            Recorded ICU Segment &middot; {caseData.fs} Hz &middot; Alarm @ {caseData.alarm_trigger_sec.toFixed(1)}s
+            {caseData.split.startsWith("demo_selected") ? "Selected Demo Case" : "Recorded Dev Case"} &middot;{" "}
+            {caseData.fs} Hz &middot; Alarm @ {caseData.alarm_trigger_sec.toFixed(1)}s
           </span>
         </div>
 
@@ -124,8 +129,24 @@ export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
       </div>
 
       <div className="waveform-toolbar">
-        <div className="toolbar-group" role="group" aria-label="Time window presets">
-          <span className="toolbar-label">Window</span>
+        <div className="toolbar-group" role="group" aria-label="Viewer mode and window presets">
+          <button
+            type="button"
+            className={`tool-btn ${viewMode === "strips" ? "active" : ""}`}
+            onClick={() => setViewMode("strips")}
+            aria-pressed={viewMode === "strips"}
+          >
+            Multisignal Strips
+          </button>
+          <button
+            type="button"
+            className={`tool-btn ${viewMode === "comparison" ? "active" : ""}`}
+            onClick={() => setViewMode("comparison")}
+            aria-pressed={viewMode === "comparison"}
+          >
+            Evidence Comparison
+          </button>
+          <span className="toolbar-divider" aria-hidden="true" />
           {[10, 30, 60].map((sec) => (
             <button
               key={sec}
@@ -148,22 +169,22 @@ export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
         </div>
 
         <div className="toolbar-group" role="group" aria-label="Signal visibility and overlays">
-          <span className="toolbar-label">Signals</span>
-          {coloredChannels.map(({ ch, color }) => {
-            const visible = !hiddenChannels[ch.name];
-            return (
-              <button
-                key={ch.name}
-                type="button"
-                className={`tool-btn ${visible ? "active" : ""}`}
-                onClick={() => toggleChannel(ch.name)}
-                aria-pressed={visible}
-              >
-                <span className="ch-swatch" style={{ background: color }} />
-                {ch.name}
-              </button>
-            );
-          })}
+          {viewMode === "strips" &&
+            coloredChannels.map(({ ch, color }) => {
+              const visible = !hiddenChannels[ch.name];
+              return (
+                <button
+                  key={ch.name}
+                  type="button"
+                  className={`tool-btn ${visible ? "active" : ""}`}
+                  onClick={() => toggleChannel(ch.name)}
+                  aria-pressed={visible}
+                >
+                  <span className="ch-swatch" style={{ background: color }} />
+                  {ch.name}
+                </button>
+              );
+            })}
           <button
             type="button"
             className={`tool-btn ${showMarkers ? "active" : ""}`}
@@ -183,8 +204,23 @@ export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
         </div>
       </div>
 
-      <div className="waveform-canvas-wrap">
-        {visibleChannels.length === 0 ? (
+      <div className="waveform-canvas-wrap" onDoubleClick={resetView}>
+        {viewMode === "comparison" && activeResponse ? (
+          <EvidenceComparisonCanvas
+            caseData={caseData}
+            response={activeResponse}
+            viewStartSec={viewStart}
+            viewEndSec={viewEnd}
+            showMarkers={showMarkers}
+            showEc13Band={showEc13Band}
+            crosshairSec={crosshairSec}
+            onCrosshairMove={setCrosshairSec}
+            onZoomRange={(a, b) => {
+              setViewStart(Math.max(minSec, a));
+              setViewEnd(Math.min(maxSec, b));
+            }}
+          />
+        ) : visibleChannels.length === 0 ? (
           <div style={{ margin: "auto", color: "var(--ws-text-muted)" }}>
             Enable at least one physiological signal channel above.
           </div>
@@ -232,7 +268,7 @@ export function WaveformViewer({ caseData, loading }: WaveformViewerProps) {
             setViewEnd(Math.min(maxSec, nextStart + span));
           }}
         />
-        <span>Drag on trace to zoom</span>
+        <span>Drag trace to zoom &middot; Double-click to reset</span>
       </div>
     </main>
   );
