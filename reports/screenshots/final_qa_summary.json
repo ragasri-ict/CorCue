@@ -1,6 +1,10 @@
 {
   "stage": "final",
   "viewports": {
+    "challenge_corcue_mobile_390x844": {
+      "scrollW": 390,
+      "innerW": 390
+    },
     "workspace_1440x900": {
       "scrollW": 1440,
       "innerW": 1440
@@ -17,10 +21,6 @@
       "scrollW": 390,
       "innerW": 390
     },
-    "challenge_corcue_mobile_390x844": {
-      "scrollW": 390,
-      "innerW": 390
-    },
     "evidence_lab_mobile_390x844": {
       "scrollW": 390,
       "innerW": 390
@@ -28,6 +28,8 @@
   },
   "functional_tests": {
     "dark_logo_loaded": true,
+    "guided_tour_step4_verdict": "Insufficient evidence \u2014 manual review",
+    "challenge_corcue_live_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 1524.1 ms \u00b7 75,000 samples/ch",
     "crosshair_text": "Cursor: 291.60s\n| Alarm 300.0s",
     "live_api_verified": true,
     "live_api_75k_provenance": true,
@@ -41,8 +43,6 @@
     "evidence_comparison_rendered": true,
     "empty_state_visible": true,
     "keyboard_next_record": "v221l",
-    "challenge_corcue_live_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 599.0 ms \u00b7 75,000 samples/ch",
-    "challenge_corcue_exp_verdict": "Insufficient evidence \u2014 manual review",
     "light_logo_loaded": true,
     "failure_link_navigated_to": "0fec9e_0108",
     "offline_notice_visible": "Live FastAPI backend is offline. Static cached replay active."

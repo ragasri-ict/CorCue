@@ -19,6 +19,8 @@ from pathlib import Path
 import re
 import time
 from typing import Any, Literal
+import urllib.error
+import urllib.request
 
 import joblib
 import numpy as np
@@ -47,6 +49,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = ROOT_DIR / "models" / "final_corcue_v1"
 MANIFESTS_DIR = ROOT_DIR / "data" / "manifests"
 RAW_DIR = ROOT_DIR / "data" / "raw" / "training"
+TMP_WFDB_DIR = Path(os.environ.get("TMPDIR", "/tmp")) / "corcue_wfdb"
+PHYSIONET_TRAINING_BASE_URL = "https://physionet.org/files/challenge-2015/1.0.0/training"
+MAX_PHYSIONET_FILE_BYTES = 8 * 1024 * 1024  # 8 MiB per WFDB record guard
 
 EXPECTED_FS_HZ = 250.0
 EXPECTED_PRE_ALARM_SAMPLES = 75000
@@ -250,12 +255,62 @@ def _run_frozen_inference(
     return resp.to_dict()
 
 
+def _remote_fetch_enabled() -> bool:
+    return os.environ.get("CORCUE_ENABLE_PHYSIONET_FETCH", "1").strip() not in ("0", "false", "False", "no")
+
+
+def _load_wfdb_record(rec_id: str) -> wfdb.Record:
+    """Load validated Challenge 2015 WFDB record from local raw dir or /tmp PhysioNet cache."""
+    if not RECORD_ID_PATTERN.match(rec_id):
+        raise HTTPException(status_code=422, detail="Invalid record_id format.")
+    manifests = _get_manifest_index()
+    if rec_id not in manifests:
+        raise HTTPException(status_code=404, detail=f"record_id {rec_id!r} not found in frozen manifests.")
+
+    local_hea = RAW_DIR / f"{rec_id}.hea"
+    local_mat = RAW_DIR / f"{rec_id}.mat"
+    if local_hea.exists() and local_mat.exists():
+        return wfdb.rdrecord(str(RAW_DIR / rec_id))
+
+    if not _remote_fetch_enabled():
+        raise HTTPException(
+            status_code=503,
+            detail="Full local PhysioNet recordings (data/raw/training) are not present on this host.",
+        )
+
+    TMP_WFDB_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_hea = TMP_WFDB_DIR / f"{rec_id}.hea"
+    tmp_mat = TMP_WFDB_DIR / f"{rec_id}.mat"
+    if not (tmp_hea.exists() and tmp_mat.exists() and tmp_hea.stat().st_size > 0 and tmp_mat.stat().st_size > 0):
+        for ext, dest in (("hea", tmp_hea), ("mat", tmp_mat)):
+            url = f"{PHYSIONET_TRAINING_BASE_URL}/{rec_id}.{ext}"
+            part = TMP_WFDB_DIR / f".{rec_id}.{ext}.part"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "CorCue-Research-Runtime/1.2"})
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    payload = resp.read(MAX_PHYSIONET_FILE_BYTES + 1)
+                if not payload or len(payload) > MAX_PHYSIONET_FILE_BYTES:
+                    raise ValueError(f"Unexpected payload size for {rec_id}.{ext}")
+                part.write_bytes(payload)
+                os.replace(part, dest)
+            except Exception as exc:
+                if part.exists():
+                    part.unlink(missing_ok=True)
+                raise HTTPException(
+                    status_code=503,
+                    detail=f"Public PhysioNet record fetch unavailable for {rec_id}.{ext}: {exc}",
+                ) from exc
+
+    return wfdb.rdrecord(str(TMP_WFDB_DIR / rec_id))
+
+
 @app.get("/api/v1/health")
 def health() -> dict[str, Any]:
     bundle = _get_bundle()
     cfg = bundle["config"]
     manifests = _get_manifest_index()
     raw_available = RAW_DIR.exists()
+    remote_fetch = _remote_fetch_enabled()
     return {
         "status": "ok",
         "model_id": cfg["model_id"],
@@ -264,6 +319,9 @@ def health() -> dict[str, Any]:
         "pre_alarm_boundary_seconds": cfg["pre_alarm_boundary_seconds"],
         "manifest_records_indexed": len(manifests),
         "raw_physionet_dir_available": raw_available,
+        "physionet_remote_fetch_enabled": remote_fetch,
+        "recorded_case_inference_available": raw_available or remote_fetch,
+        "runtime_environment": "vercel-serverless" if os.environ.get("VERCEL") else "local-host",
         "safety_notice": SAFETY_MANDATE_NOTICE,
     }
 
@@ -280,14 +338,7 @@ def verify_recorded_case(req: VerifyRecordedCaseRequest) -> dict[str, Any]:
     if meta is None:
         raise HTTPException(status_code=404, detail=f"record_id {rec_id!r} not found in frozen manifests.")
 
-    hea_path = RAW_DIR / f"{rec_id}.hea"
-    if not hea_path.exists():
-        raise HTTPException(
-            status_code=503,
-            detail="Full local PhysioNet recordings (data/raw/training) are not present on this host.",
-        )
-
-    rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+    rec = _load_wfdb_record(rec_id)
     fs = float(rec.fs)
     if abs(fs - EXPECTED_FS_HZ) > 1e-6:
         raise HTTPException(status_code=422, detail=f"Unsupported sampling rate {fs} Hz; evaluated rate is 250.0 Hz.")
@@ -422,15 +473,8 @@ def challenge_corcue(req: ChallengeCorcueRequest) -> dict[str, Any]:
     if meta is None:
         raise HTTPException(status_code=404, detail=f"record_id {rec_id!r} not found in frozen manifests.")
 
-    hea_path = RAW_DIR / f"{rec_id}.hea"
-    if not hea_path.exists():
-        raise HTTPException(
-            status_code=503,
-            detail="Full local PhysioNet recordings (data/raw/training) are not present on this host.",
-        )
-
     t0 = time.perf_counter()
-    rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+    rec = _load_wfdb_record(rec_id)
     fs = float(rec.fs)
     max_samples = min(EXPECTED_PRE_ALARM_SAMPLES, int(rec.sig_len))
     if abs(fs - EXPECTED_FS_HZ) > 1e-6 or max_samples < EXPECTED_PRE_ALARM_SAMPLES:

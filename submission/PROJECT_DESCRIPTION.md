@@ -1,9 +1,9 @@
 # Corcue — Project Description (Judge / Public Summary)
 
-**Corcue** is an audited open-source research prototype for **vendor-neutral secondary evidence verification of critical ICU arrhythmia alarms**.
+**CorCue** (*Beyond the beep.*) is an audited open-source research prototype for **vendor-neutral secondary evidence verification of critical ICU arrhythmia alarms**, deployed live with both interactive frontend visualization and serverless Python CPU inference (`https://corcue-icu.vercel.app`, with automatic static fallback).
 
-### Core Mechanism
-When an ICU monitor triggers one of five critical alarms (`Asystole`, `Bradycardia`, `Tachycardia`, `Ventricular_Tachycardia`, `Ventricular_Flutter_Fib`), Corcue extracts strictly pre-alarm (`[0, 300.0)s @ 250 Hz`) multi-window (`10s / 30s / 60s`) physiological measurements across ECG leads (`II`, `V`, etc.) and independent pulsatile channels (`ABP`, `PLETH`). A frozen quality-gated hybrid Random Forest (`corcue-hybrid-rf-v1.2.0`, dev-selected threshold `0.3736`) combines signal quality indices, transient heart-rate shifts, asystole pauses, VF spectral energy, and ECG-to-pulsatile rate coupling into one of three non-destructive decision-support states:
+### Core Mechanism & Flagship Experience
+Opening on the **60-Second Flagship Challenge CorCue Experience**, CorCue demonstrates real ICU corroboration (`v579l`), sensor-loss abstention (`100%`), severe ECG-noise failure under clean pulsatile masking (`97.16% -> 81.56%` sensitivity collapse across `26/26` noisy holdout FNs), and Dev-only experimental mitigation (`v1.3.0-exp`). For any alarm (`Asystole`, `Bradycardia`, `Tachycardia`, `Ventricular_Tachycardia`, `Ventricular_Flutter_Fib`), CorCue extracts strictly pre-alarm (`[0, 300.0)s @ 250 Hz`, `75,000` samples/ch) multi-window (`10s / 30s / 60s`) physiological measurements across ECG leads and independent pulsatile channels (`ABP`, `PLETH`), running a frozen quality-gated hybrid Random Forest (`corcue-hybrid-rf-v1.2.0`, dev-selected threshold `0.3736`) to map alarms non-destructively into:
 
 - `Corroborating evidence`
 - `Discordant evidence — manual review`

@@ -55,14 +55,62 @@ export function ChallengeCorcueView({
 }: ChallengeCorcueViewProps) {
   const [cases, setCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
   const [loadingCases, setLoadingCases] = useState(true);
-  const [selectedRecordId, setSelectedRecordId] = useState<string>("v133l");
-  const [selectedMode, setSelectedMode] = useState<string>("ecg_gaussian_noise_30s");
+  const [selectedRecordId, setSelectedRecordId] = useState<string>("v579l");
+  const [selectedMode, setSelectedMode] = useState<string>("clean");
   const [policyMode, setPolicyMode] = useState<"frozen_v1_2_0" | "experimental_bilateral_v1_3">("frozen_v1_2_0");
+  const [guidedStep, setGuidedStep] = useState<number>(1);
   const [cursorSec, setCursorSec] = useState<number | null>(null);
 
   const [liveResult, setLiveResult] = useState<ChallengeCorcueLiveResponse | null>(null);
   const [liveLoading, setLiveLoading] = useState(false);
   const [liveError, setLiveError] = useState<string | null>(null);
+
+  const GUIDED_STEPS = [
+    {
+      step: 1,
+      timing: "0–15s",
+      title: "1. Real ICU Recording (v579l)",
+      takeaway: "Genuine VT: ECG 138 bpm + ABP 126 bpm align -> Corroborating evidence (RF 0.835).",
+      recordId: "v579l",
+      mode: "clean",
+      policy: "frozen_v1_2_0" as const,
+    },
+    {
+      step: 2,
+      timing: "15–30s",
+      title: "2. Sensor Corruption (Pulse Lost)",
+      takeaway: "Remove ABP/PLETH -> frozen gate safely abstains across 100% (375/375, 0 FNs).",
+      recordId: "v579l",
+      mode: "all_pulsatile_removed",
+      policy: "frozen_v1_2_0" as const,
+    },
+    {
+      step: 3,
+      timing: "30–45s",
+      title: "3. Model Failure (0.35 mV ECG Noise)",
+      takeaway: "Clean pulse (SQI ~0.99) masks ruined ECG on v133l -> frozen sensitivity drops 97.16% -> 81.56% (26 FNs).",
+      recordId: "v133l",
+      mode: "ecg_gaussian_noise_30s",
+      policy: "frozen_v1_2_0" as const,
+    },
+    {
+      step: 4,
+      timing: "45–60s",
+      title: "4. Experimental Mitigation (v1.3.0-exp)",
+      takeaway: "Bilateral ECG+pulse gate detects unreadable ECG -> restores conservative abstention (Dev FNs 13 -> 1).",
+      recordId: "v133l",
+      mode: "ecg_gaussian_noise_30s",
+      policy: "experimental_bilateral_v1_3" as const,
+    },
+  ];
+
+  const activateGuidedStep = (stepNumber: number) => {
+    const target = GUIDED_STEPS.find((s) => s.step === stepNumber) ?? GUIDED_STEPS[0];
+    setGuidedStep(target.step);
+    setSelectedRecordId(target.recordId);
+    setSelectedMode(target.mode);
+    setPolicyMode(target.policy);
+  };
 
   useEffect(() => {
     fetch("/data/resilience_cases.json")
@@ -199,46 +247,86 @@ export function ChallengeCorcueView({
           ) : (
             <div className="prov-pill prov-static">
               {STATIC_DEMO_BUILD || !apiOnline
-                ? "PRECOMPUTED EXPERIMENTAL ARTIFACT (STATIC — ZERO RUNTIME INFERENCE)"
+                ? "PRECOMPUTED EXPERIMENTAL ARTIFACT (STATIC FALLBACK — RUNTIME UNAVAILABLE)"
                 : "PRECOMPUTED PREVIEW · CLICK RUN LIVE CPU INFERENCE FOR 300s RUNTIME EXECUTION"}
             </div>
           )}
           <div className="challenge-nav-links">
+            <button
+              type="button"
+              className="btn-primary"
+              disabled={!canRunLive || liveLoading}
+              onClick={handleRunLive}
+            >
+              {liveLoading
+                ? "Running 300s..."
+                : canRunLive
+                  ? "Run Live Runtime CPU Inference (300s)"
+                  : "Static Fallback Active"}
+            </button>
             <button type="button" className="btn-control" onClick={() => onJumpToWorkspace(selectedRecordId)}>
-              Open {selectedRecordId} in Workspace &rarr;
+              Inspect {selectedRecordId} Full 60s &rarr;
             </button>
             <button type="button" className="btn-control" onClick={onJumpToEvidenceLab}>
-              Evidence Lab &amp; VTaC Transfer &rarr;
+              Evidence Lab &amp; VTaC (n=482) &rarr;
             </button>
           </div>
         </div>
       </div>
 
-      {/* 8-Step Narrative Flow Strip (Task 6) */}
-      <div className="narrative-strip" role="navigation" aria-label="Research demonstration sequence">
-        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v579l"); setSelectedMode("clean"); }}>
-          <span className="ns-num">1</span> Critical Alarm (v579l)
+      {/* Flagship 60-Second Guided Experience */}
+      <section className="guided-60s-band" aria-label="60-second judge guided walkthrough">
+        <div className="guided-60s-head">
+          <div>
+            <strong>60-Second Flagship Challenge Tour</strong>
+            <span className="guided-60s-sub">
+              {" "}
+              &mdash; {GUIDED_STEPS[guidedStep - 1]?.takeaway}
+            </span>
+          </div>
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ padding: "5px 12px", fontSize: 12 }}
+            onClick={() => activateGuidedStep(guidedStep < 4 ? guidedStep + 1 : 1)}
+          >
+            {guidedStep < 4 ? `Next Step (${guidedStep + 1}/4) \u2192` : "Restart 60s Tour (1/4) \u21ba"}
+          </button>
+        </div>
+        <div className="guided-60s-grid">
+          {GUIDED_STEPS.map((g) => {
+            const active = guidedStep === g.step && selectedRecordId === g.recordId && selectedMode === g.mode && policyMode === g.policy;
+            return (
+              <button
+                key={g.step}
+                type="button"
+                className={`guided-step-card ${active ? "active" : ""} ${g.step === 3 ? "gs-warn" : ""} ${g.step === 4 ? "gs-exp" : ""}`}
+                onClick={() => activateGuidedStep(g.step)}
+              >
+                <div className="gs-top">
+                  <span className="gs-time mono">{g.timing}</span>
+                  <strong>{g.title}</strong>
+                </div>
+                <div className="gs-desc">{g.takeaway}</div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Deep-Dive Reference Strip */}
+      <div className="narrative-strip" role="navigation" aria-label="Research reference shortcuts">
+        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v179l"); setSelectedMode("clean"); setPolicyMode("frozen_v1_2_0"); }}>
+          <span className="ns-num">Alt</span> False VT Conflicting Pulse (v179l)
         </button>
-        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v179l"); setSelectedMode("clean"); }}>
-          <span className="ns-num">2</span> Conflicting Pulse (v179l)
+        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("b659l"); setSelectedMode("ecg_gaussian_noise_30s"); setPolicyMode("frozen_v1_2_0"); }}>
+          <span className="ns-num">Alt</span> Bradycardia Noise Masking (b659l)
         </button>
-        <button type="button" className="narrative-step" onClick={() => onJumpToWorkspace("v579l")}>
-          <span className="ns-num">3</span> Inspectable Score
-        </button>
-        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v579l"); setSelectedMode("all_pulsatile_removed"); setPolicyMode("frozen_v1_2_0"); }}>
-          <span className="ns-num">4</span> Sensor Failure (No Pulse)
-        </button>
-        <button type="button" className="narrative-step ns-alert" onClick={() => { setSelectedRecordId("v133l"); setSelectedMode("ecg_gaussian_noise_30s"); setPolicyMode("frozen_v1_2_0"); }}>
-          <span className="ns-num">5</span> Unexpected ECG-Noise Failure
-        </button>
-        <button type="button" className="narrative-step ns-exp" onClick={() => { setSelectedRecordId("v133l"); setSelectedMode("ecg_gaussian_noise_30s"); setPolicyMode("experimental_bilateral_v1_3"); }}>
-          <span className="ns-num">6</span> Measured Reliability &amp; Exp Gate
+        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v221l"); setSelectedMode("clean"); setPolicyMode("frozen_v1_2_0"); }}>
+          <span className="ns-num">FN</span> Borderline Clean Holdout FN (v221l)
         </button>
         <button type="button" className="narrative-step" onClick={onJumpToEvidenceLab}>
-          <span className="ns-num">7</span> External VTaC (n=482)
-        </button>
-        <button type="button" className="narrative-step" onClick={onJumpToEvidenceLab}>
-          <span className="ns-num">8</span> Exact Reproducibility
+          <span className="ns-num">VTaC</span> External US Cohort (n=482) &amp; Clean Repro
         </button>
       </div>
 

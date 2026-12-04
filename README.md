@@ -113,12 +113,14 @@ corcue/policy.py — Uncalibrated RF score vs threshold (tau = 0.3736) + quality
 
 ### Prerequisites
 - Python `3.11+` (`3.11.9` verified) and Node.js `18+` with `npm`
-- Optional: local PhysioNet dataset under `data/raw/training/` for full 75,000-sample live backend inference (`POST /api/v1/verify-recorded-case`).
+- Optional: local PhysioNet dataset under `data/raw/training/` (`scripts/parallel_download.py`); if absent locally, `corcue/api.py` fetches only manifest-validated Challenge 2015 `.hea`/`.mat` files on demand from PhysioNet CDN into `/tmp/corcue_wfdb` (`CORCUE_ENABLE_PHYSIONET_FETCH=1`) with clean `503` static fallback if offline.
 
 ### Setup (Windows PowerShell)
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Optional for Playwright UI verification scripts:
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 cd frontend; npm install; cd ..
 .\start_corcue.ps1
 ```
@@ -134,10 +136,10 @@ python3 -m venv .venv
 
 Open `http://127.0.0.1:5173`.
 
-### Offline / Static Replay vs. Live FastAPI Inference & Vercel Deployment
-- **Live Public Static Demo (`https://corcue-icu.vercel.app`, via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json)):** Built with `VITE_STATIC_DEMO=true npm run build` inside `frontend/`. Serves all `43` precomputed recorded cases (`frontend/public/data/cases/*.json`), interactive **Challenge CorCue** comparisons (`frontend/public/data/resilience_cases.json`), printable Evidence Passport export, de-identified local JSON schema validation, and frozen `Evidence Lab` artifacts (`frontend/public/data/evidence_lab.json`) with zero Python backend; live API verification buttons are cleanly disabled with explicit static-demo labeling. See [`docs/PUBLIC_INFERENCE_FEASIBILITY.md`](file:///c:/Users/Lenovo/Projects/CorCue/docs/PUBLIC_INFERENCE_FEASIBILITY.md) for container options (`deploy/Dockerfile.api`) and zero-budget serverless constraints.
-- **With FastAPI backend + local PhysioNet files running:** Clicking **Verify Full 300s (API)** sends `record_id` to `POST /api/v1/verify-recorded-case`, loading the full `75,000`-sample pre-alarm recording (`[0, 300s)`) verified against the manifest for exact parity with frozen evaluation.
-- **Without backend or raw PhysioNet files (Offline / Static Mode):** The UI runs cleanly from precomputed 300s frozen case artifacts (`frontend/public/data/cases/*.json`) while displaying the synchronized final `60s` waveform strip (`[240, 300s)`). Offline unavailability is surfaced explicitly in the inspector.
+### Live Cloud Full-Stack Deployment vs. Offline / Static Replay
+- **Live Public Full-Stack Production (`https://corcue-icu.vercel.app`, via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json) & [`api/index.py`](file:///c:/Users/Lenovo/Projects/CorCue/api/index.py)):** Opens directly on the **Flagship Challenge CorCue 60-Second Guided Experience** and deploys **both** the React/Canvas frontend (`frontend/dist`) **and** the FastAPI Python serverless engine (`corcue/api.py`, `corcue-hybrid-rf-v1.2.0` + `SciPy` + `scikit-learn` + `wfdb`). On live click (`Run Live Runtime CPU Inference (300s)` or `Verify Full 300s (API)`), the serverless backend validates `record_id` strictly against frozen manifests, fetches the official open-access PhysioNet Challenge 2015 `.hea`/`.mat` recording into `/tmp` (with zero raw waveforms committed to Git), and runs real `75,000`-sample CPU inference.
+- **With FastAPI backend + local PhysioNet files running:** Uses local `data/raw/training/` immediately (`281.09 ms` median single-episode latency across `375` episodes) for Challenge CorCue (`POST /api/v1/challenge-corcue`), full-record Workspace parity (`POST /api/v1/verify-recorded-case`), and custom 300s JSON uploads (`POST /api/v1/verify-alarm`).
+- **Automatic Static Fallback (`VITE_STATIC_DEMO=true` or Backend/PhysioNet Offline):** If the runtime API or remote PhysioNet CDN is unavailable (`503`/timeout/offline), CorCue transparently falls back to its clearly labelled precomputed `43`-case static demonstration bundle (`frontend/public/data/cases/*.json` + `resilience_cases.json` + `evidence_lab.json`) without ever blocking review or faking live inference.
 
 ---
 

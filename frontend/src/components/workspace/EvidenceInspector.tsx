@@ -52,7 +52,7 @@ export function EvidenceInspector({
   const hasComparators = Boolean(caseData.responses.baseline_1_rule || caseData.responses.baseline_4_rf_cv);
   const scorePct = resp.corroboration_score !== null ? Math.round(resp.corroboration_score * 100) : null;
   const thresholdPct = prov.calibrated_threshold !== null ? Math.round(prov.calibrated_threshold * 100) : null;
-  const liveAvailable = backendHealth.online && backendHealth.rawAvailable;
+  const liveAvailable = backendHealth.online && backendHealth.recordedCaseAvailable;
 
   return (
     <aside className="pane-right" aria-label="Evidence inspector">

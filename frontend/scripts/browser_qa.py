@@ -31,7 +31,46 @@ def run_qa(out_dir: Path, stage: str) -> int:
             lambda res: failed_requests.append(f"{res.status} {res.url}") if res.status >= 400 else None,
         )
 
-        # 1. Capture Workspace at 1440x900, 1366x768, 1920x1080, 390x844
+        # 1. Default flagship Challenge CorCue view + 60-second 4-step Guided Tour
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.goto(BASE_URL, wait_until="networkidle")
+        page.wait_for_selector(".challenge-title", timeout=10000)
+        page.wait_for_selector(".guided-60s-band", timeout=8000)
+        page.wait_for_selector(".ch-wave-grid canvas", timeout=8000)
+        page.wait_for_timeout(450)
+        checks["functional_tests"]["dark_logo_loaded"] = page.evaluate(
+            "() => { const img = document.querySelector('.brand-mark img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
+        )
+        # Walk steps 1 -> 2 -> 3 -> 4 via "Next Step" button in <60s tour
+        for _ in range(3):
+            page.locator(".guided-60s-head button").click()
+            page.wait_for_timeout(150)
+        checks["functional_tests"]["guided_tour_step4_verdict"] = page.locator(".ch-delta-val").nth(1).inner_text()
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_exp_1440x900.png"))
+
+        # Reset to Step 3 (ECG-Noise failure on v133l) and verify Live Runtime CPU Inference button
+        page.locator(".guided-step-card", has_text="3. Model Failure").click()
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_1440x900.png"))
+        live_ch_btn = page.locator("button", has_text="Run Live Runtime CPU Inference")
+        if live_ch_btn.count() > 0 and not live_ch_btn.first.is_disabled():
+            live_ch_btn.first.click()
+            page.wait_for_selector(".prov-live", timeout=15000)
+            checks["functional_tests"]["challenge_corcue_live_runtime"] = page.locator(".prov-live").inner_text()
+
+        # Check Challenge CorCue 390x844 mobile viewport before jumping to Investigation Workspace
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(250)
+        checks["viewports"]["challenge_corcue_mobile_390x844"] = page.evaluate(
+            "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_mobile.png"))
+
+        # 2. Switch to Investigation Workspace & capture 1440x900, 1366x768, 1920x1080, 390x844
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.locator(".mode-tab", has_text="Investigation Workspace").click()
+        page.wait_for_selector(".queue-item", timeout=10000)
+        page.wait_for_timeout(400)
         for name, w, h in [
             ("workspace_1440x900", 1440, 900),
             ("workspace_1366x768", 1366, 768),
@@ -39,15 +78,7 @@ def run_qa(out_dir: Path, stage: str) -> int:
             ("workspace_mobile_390x844", 390, 844),
         ]:
             page.set_viewport_size({"width": w, "height": h})
-            if name == "workspace_1440x900":
-                page.goto(BASE_URL, wait_until="networkidle")
-                page.wait_for_selector(".queue-item", timeout=10000)
-                page.wait_for_timeout(500)
-                checks["functional_tests"]["dark_logo_loaded"] = page.evaluate(
-                    "() => { const img = document.querySelector('.brand-mark img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
-                )
-            else:
-                page.wait_for_timeout(350)
+            page.wait_for_timeout(350)
 
             overflow = page.evaluate(
                 "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
@@ -145,35 +176,7 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.wait_for_timeout(250)
         checks["functional_tests"]["keyboard_next_record"] = page.locator(".case-id-large").inner_text()
 
-        # 6. Challenge CorCue interactive research laboratory (Live API + Experimental Gate + Mobile)
-        page.locator(".mode-tab", has_text="Challenge CorCue").click()
-        page.wait_for_selector(".challenge-title", timeout=10000)
-        page.wait_for_selector(".ch-wave-grid canvas", timeout=8000)
-        page.wait_for_timeout(350)
-        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_1440x900.png"))
-
-        live_ch_btn = page.locator("button", has_text="Run Live Runtime CPU Inference")
-        if live_ch_btn.count() > 0 and not live_ch_btn.first.is_disabled():
-            live_ch_btn.first.click()
-            page.wait_for_selector(".prov-live", timeout=15000)
-            checks["functional_tests"]["challenge_corcue_live_runtime"] = page.locator(".prov-live").inner_text()
-
-        exp_btn = page.locator(".ch-pol-btn", has_text="Experimental Bilateral")
-        if exp_btn.count() > 0:
-            exp_btn.first.click()
-            page.wait_for_timeout(250)
-            checks["functional_tests"]["challenge_corcue_exp_verdict"] = page.locator(".ch-delta-val").nth(1).inner_text()
-            page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_exp_1440x900.png"))
-
-        page.set_viewport_size({"width": 390, "height": 844})
-        page.wait_for_timeout(250)
-        checks["viewports"]["challenge_corcue_mobile_390x844"] = page.evaluate(
-            "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
-        )
-        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_mobile.png"))
-        page.set_viewport_size({"width": 1440, "height": 900})
-
-        # 7. Evidence Lab checks & navigation from Failure Atlas back to Workspace
+        # 6. Evidence Lab checks & navigation from Failure Atlas back to Workspace
         page.locator(".mode-tab", has_text="Evidence Lab").click()
         page.wait_for_selector(".lab-title", timeout=10000)
         page.wait_for_timeout(400)
@@ -223,11 +226,13 @@ def run_qa(out_dir: Path, stage: str) -> int:
             page.wait_for_timeout(350)
             checks["functional_tests"]["failure_link_navigated_to"] = page.locator(".case-id-large").inner_text()
 
-        # Offline API notice check in isolated context
+        # Offline API notice check in isolated context (jump into Investigation Workspace)
         offline_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
         offline_page = offline_ctx.new_page()
         offline_page.route("**/api/v1/**", lambda route: route.abort())
         offline_page.goto(BASE_URL, wait_until="domcontentloaded")
+        offline_page.wait_for_selector(".prov-static", timeout=8000)
+        offline_page.locator(".mode-tab", has_text="Investigation Workspace").click()
         offline_page.wait_for_selector(".offline-notice", timeout=8000)
         checks["functional_tests"]["offline_notice_visible"] = offline_page.locator(".offline-notice").inner_text()
         offline_ctx.close()

@@ -17,11 +17,12 @@ export interface BackendHealth {
   checked: boolean;
   online: boolean;
   rawAvailable: boolean;
+  recordedCaseAvailable: boolean;
   modelId: string | null;
 }
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>("workspace");
+  const [activeTab, setActiveTab] = useState<ActiveTab>("challenge");
   const [cases, setCases] = useState<CaseIndexItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [caseData, setCaseData] = useState<CaseDetail | null>(null);
@@ -35,6 +36,7 @@ export function App() {
     checked: false,
     online: false,
     rawAvailable: false,
+    recordedCaseAvailable: false,
     modelId: null,
   });
 
@@ -57,6 +59,7 @@ export function App() {
         checked: true,
         online: false,
         rawAvailable: false,
+        recordedCaseAvailable: false,
         modelId: null,
       });
       return;
@@ -74,6 +77,7 @@ export function App() {
           checked: true,
           online: true,
           rawAvailable: Boolean(h.raw_physionet_dir_available),
+          recordedCaseAvailable: Boolean(h.recorded_case_inference_available ?? h.raw_physionet_dir_available),
           modelId: h.model_id ?? null,
         })
       )
@@ -82,6 +86,7 @@ export function App() {
           checked: true,
           online: false,
           rawAvailable: false,
+          recordedCaseAvailable: false,
           modelId: null,
         })
       );
@@ -251,17 +256,17 @@ export function App() {
         <nav className="mode-tabs" aria-label="Primary sections">
           <button
             type="button"
-            className={`mode-tab ${activeTab === "workspace" ? "active" : ""}`}
-            onClick={() => setActiveTab("workspace")}
-          >
-            Investigation Workspace
-          </button>
-          <button
-            type="button"
             className={`mode-tab ${activeTab === "challenge" ? "active" : ""}`}
             onClick={() => setActiveTab("challenge")}
           >
             Challenge CorCue
+          </button>
+          <button
+            type="button"
+            className={`mode-tab ${activeTab === "workspace" ? "active" : ""}`}
+            onClick={() => setActiveTab("workspace")}
+          >
+            Investigation Workspace
           </button>
           <button
             type="button"
@@ -328,7 +333,7 @@ export function App() {
       ) : activeTab === "challenge" ? (
         <ChallengeCorcueView
           labData={labData}
-          apiOnline={backendHealth.online && backendHealth.rawAvailable}
+          apiOnline={backendHealth.online && backendHealth.recordedCaseAvailable}
           apiBaseUrl={API_BASE_URL}
           onJumpToWorkspace={handleInspectCaseFromLab}
           onJumpToEvidenceLab={() => setActiveTab("evidence")}
@@ -362,7 +367,7 @@ export function App() {
 
       {showUpload && (
         <CustomUploadModal
-          liveAvailable={backendHealth.online && backendHealth.rawAvailable}
+          liveAvailable={backendHealth.online}
           onResult={(resp, fname) => {
             setLiveResponse(resp);
             setUploadBanner(`Verified custom de-identified file '${fname}' via live 300s FastAPI -> ${resp.status}`);

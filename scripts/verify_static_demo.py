@@ -55,6 +55,21 @@ def main() -> int:
             )
 
             page.goto(base_url, wait_until="networkidle")
+            page.wait_for_selector(".challenge-title", timeout=10000)
+
+            # 0. Flagship Challenge CorCue static fallback verification (no faked live inference)
+            assert page.locator(".guided-60s-band").count() == 1
+            assert page.locator(".prov-static").count() == 1
+            ch_btn = page.locator("button", has_text="Static Fallback Active")
+            assert ch_btn.count() == 1 and ch_btn.is_disabled(), "Challenge CorCue live button must be disabled in static mode!"
+
+            # Walk 4-step 60s guided tour cleanly
+            for _ in range(3):
+                page.locator(".guided-60s-head button").click()
+                page.wait_for_timeout(120)
+
+            # Switch to Investigation Workspace
+            page.locator(".mode-tab", has_text="Investigation Workspace").click()
             page.wait_for_selector(".queue-item", timeout=10000)
 
             # 1. Static replay / disabled Live API verification
@@ -96,14 +111,7 @@ def main() -> int:
             page.locator("button", has_text="Evidence Comparison").click()
             page.wait_for_selector(".comparison-shell", timeout=5000)
 
-            # 4. Challenge CorCue static artifact verification (no faked live inference)
-            page.locator(".mode-tab", has_text="Challenge CorCue").click()
-            page.wait_for_selector(".challenge-title", timeout=5000)
-            assert page.locator(".prov-static").count() == 1
-            ch_btn = page.locator("button", has_text="Live Runtime Disabled")
-            assert ch_btn.count() == 1 and ch_btn.is_disabled(), "Challenge CorCue live button must be disabled in static mode!"
-
-            # 5. Evidence Lab static artifacts & failure-case inspection jump
+            # 4. Evidence Lab static artifacts & failure-case inspection jump
             page.locator(".mode-tab", has_text="Evidence Lab").click()
             page.wait_for_selector("text=50.43%", timeout=5000)
             page.wait_for_selector("text=97.16%", timeout=5000)
