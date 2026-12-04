@@ -1,0 +1,39 @@
+C:\Users\Lenovo\Projects\CorCue\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_metric_calculations_exact (test_integrity.TestProtocolAndIntegrity.test_metric_calculations_exact) ... ok
+test_no_forbidden_columns_in_model_features (test_integrity.TestProtocolAndIntegrity.test_no_forbidden_columns_in_model_features) ... ok
+test_rate_disagreement_alone_never_flags_discordant_vt (test_integrity.TestProtocolAndIntegrity.test_rate_disagreement_alone_never_flags_discordant_vt) ... ok
+test_split_manifests_and_protocol_integrity (test_integrity.TestProtocolAndIntegrity.test_split_manifests_and_protocol_integrity) ... ok
+test_asystole_pause_guard_retains_alarm (test_phase2.TestPhase2ModelAndAPI.test_asystole_pause_guard_retains_alarm) ... ok
+test_fastapi_health_and_verify_contract (test_phase2.TestPhase2ModelAndAPI.test_fastapi_health_and_verify_contract) ... ok
+test_frozen_model_config_hash_matches_protocol (test_phase2.TestPhase2ModelAndAPI.test_frozen_model_config_hash_matches_protocol) ... ok
+test_policy_abstains_on_poor_quality (test_phase2.TestPhase2ModelAndAPI.test_policy_abstains_on_poor_quality) ... ok
+test_c0_v11_vs_v12_shared_feature_parity (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_c0_v11_vs_v12_shared_feature_parity) ... ok
+test_requirements_utf8_no_bom (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_requirements_utf8_no_bom) ... ok
+test_true_per_channel_ecg_assessments_not_collapsed (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_true_per_channel_ecg_assessments_not_collapsed) ... ok
+test_uncalibrated_language_and_explicit_model_id_in_exports (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_uncalibrated_language_and_explicit_model_id_in_exports) ... ok
+test_verify_alarm_strict_input_validation (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_verify_alarm_strict_input_validation) ... ok
+test_verify_recorded_case_75k_parity_with_holdout_predictions (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_verify_recorded_case_75k_parity_with_holdout_predictions) ... C:\Users\Lenovo\Projects\CorCue\corcue\api.py:238: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+C:\Users\Lenovo\Projects\CorCue\corcue\api.py:238: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+C:\Users\Lenovo\Projects\CorCue\corcue\api.py:238: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+C:\Users\Lenovo\Projects\CorCue\corcue\api.py:238: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+ok
+test_verify_recorded_case_validation_and_traversal_blocked (test_phase4_fixes.TestPhase4IndependentReviewFixes.test_verify_recorded_case_validation_and_traversal_blocked) ... ok
+test_clipping_detection (test_signals.TestSignalPrimitives.test_clipping_detection) ... ok
+test_deterministic_feature_extraction (test_signals.TestSignalPrimitives.test_deterministic_feature_extraction) ... ok
+test_ecg_qrs_rate_and_sqi (test_signals.TestSignalPrimitives.test_ecg_qrs_rate_and_sqi) ... ok
+test_flatline_detection (test_signals.TestSignalPrimitives.test_flatline_detection) ... ok
+test_invalid_signals_handled_gracefully (test_signals.TestSignalPrimitives.test_invalid_signals_handled_gracefully) ... ok
+test_missing_channels_represented_explicitly (test_signals.TestSignalPrimitives.test_missing_channels_represented_explicitly) ... ok
+test_post_alarm_leakage_impossible (test_signals.TestSignalPrimitives.test_post_alarm_leakage_impossible) ... ok
+test_pulsatile_rate_accuracy (test_signals.TestSignalPrimitives.test_pulsatile_rate_accuracy) ... ok
+test_vf_spectral_ratio_distinguishes_oscillation (test_signals.TestSignalPrimitives.test_vf_spectral_ratio_distinguishes_oscillation) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.015s
+
+OK

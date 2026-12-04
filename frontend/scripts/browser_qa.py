@@ -62,17 +62,44 @@ def run_qa(out_dir: Path, stage: str) -> int:
             page.wait_for_timeout(150)
             checks["functional_tests"]["crosshair_text"] = page.locator(".crosshair-readout").inner_text()
 
-        # 3. Functional test: Live FastAPI verification button on default case (v579l)
-        verify_btn = page.locator("button", has_text="Verify Live API")
+        # 3. Functional test: Live FastAPI verification button (full 75,000-sample parity) on default case (v579l)
+        verify_btn = page.locator("button", has_text="Verify Full 300s (API)")
         if verify_btn.count() > 0:
             verify_btn.click()
-            page.wait_for_selector("text=LIVE FASTAPI", timeout=8000)
+            page.wait_for_selector("text=Live API (300s)", timeout=10000)
             checks["functional_tests"]["live_api_verified"] = True
+            checks["functional_tests"]["live_api_75k_provenance"] = (
+                page.locator("text=75,000 samples").count() > 0
+            )
+            use_cached = page.locator("button", has_text="Use Cached")
+            if use_cached.count() > 0:
+                use_cached.click()
+                page.wait_for_selector("text=Cached Replay", timeout=5000)
 
-        # 4. Functional test: Evidence Comparison signature experience
+        # 3b. Rapid async switching across 4-Case Holdout Demo Journey (no stale state mismatch)
+        for rid in ("v179l", "a185l", "v221l"):
+            page.locator(".demo-journey-pill", has_text=rid).click()
+        page.wait_for_selector(".case-id-large:has-text('v221l')", timeout=8000)
+        page.wait_for_timeout(300)
+        checks["functional_tests"]["rapid_switch_final_record"] = page.locator(".case-id-large").inner_text()
+        checks["functional_tests"]["rapid_switch_v221l_score_ok"] = page.locator("text=0.322").count() > 0
+
+        # Return to v579l for Evidence Comparison capture
+        page.locator(".demo-journey-pill", has_text="v579l").click()
+        page.wait_for_selector(".case-id-large:has-text('v579l')", timeout=5000)
+        page.wait_for_timeout(250)
+
+        # 4. Functional test: Evidence Comparison + independent ECG lead selector
         page.locator("button", has_text="Evidence Comparison").click()
         page.wait_for_selector(".comparison-shell", timeout=5000)
-        page.wait_for_timeout(350)
+        lead_selects = page.locator(".comp-select")
+        if lead_selects.count() >= 1:
+            opts = lead_selects.first.locator("option").all_text_contents()
+            if len(opts) > 1:
+                lead_selects.first.select_option(index=1)
+                page.wait_for_timeout(200)
+            checks["functional_tests"]["comparison_ecg_leads"] = opts
+        page.wait_for_timeout(300)
         page.screenshot(path=str(out_dir / f"{stage}_evidence_comparison.png"))
         checks["functional_tests"]["evidence_comparison_rendered"] = True
 
@@ -133,12 +160,21 @@ def run_qa(out_dir: Path, stage: str) -> int:
 
         # Navigate from failure button back to Workspace
         page.set_viewport_size({"width": 1440, "height": 900})
-        inspect_v221 = page.locator("button.lab-action-btn", has_text="Inspect v221l waveform")
+        inspect_v221 = page.locator("button.lab-action-btn", has_text="Inspect v221l")
         if inspect_v221.count() > 0:
             inspect_v221.first.click()
             page.wait_for_selector(".case-id-large", timeout=5000)
             page.wait_for_timeout(350)
             checks["functional_tests"]["failure_link_navigated_to"] = page.locator(".case-id-large").inner_text()
+
+        # Offline API notice check in isolated context
+        offline_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+        offline_page = offline_ctx.new_page()
+        offline_page.route("**/api/v1/**", lambda route: route.abort())
+        offline_page.goto(BASE_URL, wait_until="domcontentloaded")
+        offline_page.wait_for_selector(".offline-notice", timeout=8000)
+        checks["functional_tests"]["offline_notice_visible"] = offline_page.locator(".offline-notice").inner_text()
+        offline_ctx.close()
 
         browser.close()
 

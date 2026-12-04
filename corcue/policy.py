@@ -171,8 +171,8 @@ def generate_measured_rationale(row: dict[str, Any], model_prob: float | None, t
 
     if model_prob is not None and threshold is not None:
         lines.append(
-            f"Calibrated model corroboration probability: {model_prob:.3f} "
-            f"(operating threshold {threshold:.3f}; score alone is not physiological proof)."
+            f"Uncalibrated RF model score: {model_prob:.3f} "
+            f"(dev-CV operating threshold {threshold:.3f}; not calibrated clinical probability or physiological proof)."
         )
 
     return lines

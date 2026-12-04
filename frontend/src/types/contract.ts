@@ -10,7 +10,7 @@ export type AlarmCategory =
   | "Ventricular_Tachycardia"
   | "Ventricular_Flutter_Fib";
 
-export type ModelId = "baseline_1_rule" | "baseline_4_rf_cv";
+export type ModelId = "corcue_hybrid_rf_v1_2_0" | "baseline_1_rule" | "baseline_4_rf_cv";
 
 export interface ChannelAssessment {
   channel_name: string;
@@ -67,6 +67,10 @@ export interface VerificationResponse {
 export interface CaseIndexItem {
   record_id: string;
   alarm_type: AlarmCategory;
+  split: string;
+  demo_category: string | null;
+  status_final: PermittedStatus;
+  final_score: number | null;
   status_b1: PermittedStatus;
   status_rf: PermittedStatus;
   rf_score: number | null;
@@ -92,6 +96,8 @@ export interface CaseDetail {
   record_id: string;
   is_recorded_case: boolean;
   split: string;
+  replay_scope: string;
+  demo_category: string | null;
   alarm_type: AlarmCategory;
   alarm_trigger_sec: number;
   ec13_onset_window_sec: [number, number];
@@ -99,7 +105,7 @@ export interface CaseDetail {
   window_end_sec: number;
   fs: number;
   channels: WaveformChannel[];
-  responses: Record<ModelId, VerificationResponse>;
+  responses: Partial<Record<ModelId, VerificationResponse>>;
   historical_adjudication: {
     label: number;
     label_text: string;

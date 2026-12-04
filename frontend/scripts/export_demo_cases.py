@@ -2,6 +2,8 @@
 
 Strictly read-only; reads reports/selected_demonstration_cases.json and
 reports/holdout_predictions.csv AFTER locked evaluation is complete.
+Computes true per-channel display measurements via corcue.display_metrics
+and stores the single authoritative frozen model response under 'corcue_hybrid_rf_v1_2_0'.
 """
 
 from __future__ import annotations
@@ -17,12 +19,12 @@ import wfdb
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from corcue.contract import (
-    ChannelAssessment,
     ModelProvenance,
     PhysiologicalEvidenceSummary,
     SAFETY_MANDATE_NOTICE,
     VerificationResponse,
 )
+from corcue.display_metrics import compute_per_channel_assessments
 from corcue.signals import _detect_ecg_peaks, _detect_pulsatile_peaks
 
 RAW_DIR = ROOT / "data" / "raw" / "training"
@@ -58,6 +60,23 @@ def _detect_markers_sec(sig_win: np.ndarray, ch_name: str, fs: float) -> list[fl
     return [round(WINDOW_START_SEC + float(p) / fs, 3) for p in peaks]
 
 
+def _normalize_rationale(raw_rationale: str) -> list[str]:
+    """Update legacy calibration wording in exported UI rationale without altering predictions."""
+    parts = [p.strip() for p in raw_rationale.split(" | ") if p.strip()]
+    out = []
+    for p in parts:
+        p = p.replace(
+            "Calibrated model corroboration probability:",
+            "Uncalibrated RF model score:",
+        )
+        p = p.replace(
+            "(operating threshold 0.374; score alone is not physiological proof).",
+            "(dev-CV operating threshold 0.374; not calibrated probability or physiological proof).",
+        )
+        out.append(p)
+    return out
+
+
 def main() -> int:
     demos = json.loads((REPORTS_DIR / "selected_demonstration_cases.json").read_text(encoding="utf-8"))["examples"]
     hold_df = pd.read_csv(REPORTS_DIR / "holdout_predictions.csv")
@@ -70,12 +89,15 @@ def main() -> int:
         row = hold_df.loc[hold_df["record_id"] == rec_id].iloc[0]
         rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
         fs = float(rec.fs)
+        full_samples = min(int(round(300.0 * fs)), int(rec.sig_len))
+        sig_full = np.asarray(rec.p_signal[:full_samples, :], dtype=float)
+        assessments = compute_per_channel_assessments(sig_full, list(rec.sig_name), list(rec.units), fs)
+
         i0 = int(round(WINDOW_START_SEC * fs))
-        i1 = min(int(round(WINDOW_END_SEC * fs)), int(round(300.0 * fs)), int(rec.sig_len))
-        sig_win = rec.p_signal[i0:i1, :]
+        i1 = min(int(round(WINDOW_END_SEC * fs)), full_samples)
+        sig_win = sig_full[i0:i1, :]
 
         channels_payload = []
-        assessments: list[ChannelAssessment] = []
         for idx, ch_name in enumerate(rec.sig_name):
             arr = sig_win[:, idx]
             unit = rec.units[idx] if idx < len(rec.units) else "unknown"
@@ -91,42 +113,6 @@ def main() -> int:
                     "samples": [None if (np.isnan(v) or np.isinf(v)) else round(float(v), 4) for v in arr],
                 }
             )
-            if upper == "PLETH":
-                assessments.append(
-                    ChannelAssessment(
-                        ch_name, bool(row["pleth_present"]), unit,
-                        _clean_float(row["pleth_sqi_10s"]), _clean_float(row["pleth_sqi_30s"]),
-                        _clean_float(row["pleth_rate_10s_bpm"], 1), _clean_float(row["pleth_rate_30s_bpm"], 1),
-                        _clean_float(row["pleth_rate_60s_bpm"], 1), _clean_float(row["pleth_max_pause_10s_sec"], 2),
-                        _clean_float(row["pleth_flatline_10s"]), _clean_float(row["pleth_clipping_10s"]),
-                    )
-                )
-            elif upper == "ABP":
-                assessments.append(
-                    ChannelAssessment(
-                        ch_name, bool(row["abp_present"]), unit,
-                        _clean_float(row["abp_sqi_10s"]), _clean_float(row["abp_sqi_30s"]),
-                        _clean_float(row["abp_rate_10s_bpm"], 1), _clean_float(row["abp_rate_30s_bpm"], 1),
-                        _clean_float(row["abp_rate_60s_bpm"], 1), _clean_float(row["abp_max_pause_10s_sec"], 2),
-                        _clean_float(row["abp_flatline_10s"]), _clean_float(row["abp_clipping_10s"]),
-                        _clean_float(row["abp_systolic_10s_mmhg"], 1), _clean_float(row["abp_pulse_pressure_10s_mmhg"], 1),
-                    )
-                )
-            elif upper != "RESP":
-                assessments.append(
-                    ChannelAssessment(
-                        ch_name, True, unit,
-                        _clean_float(row["best_ecg_sqi_10s"]), _clean_float(row["best_ecg_sqi_30s"]),
-                        _clean_float(row["best_ecg_rate_10s_bpm"], 1), _clean_float(row["best_ecg_rate_30s_bpm"], 1),
-                        _clean_float(row["best_ecg_rate_60s_bpm"], 1), _clean_float(row["best_ecg_max_pause_10s_sec"], 2),
-                        _clean_float(row["best_ecg_flatline_10s"]), _clean_float(row["best_ecg_clipping_10s"]),
-                    )
-                )
-
-        if not bool(row["pleth_present"]):
-            assessments.append(ChannelAssessment("PLETH", False, None, None, None, None, None, None, None, None, None))
-        if not bool(row["abp_present"]):
-            assessments.append(ChannelAssessment("ABP", False, None, None, None, None, None, None, None, None, None, None, None))
 
         ev = PhysiologicalEvidenceSummary(
             ecg_lead_count=int(row["ecg_lead_count"]),
@@ -148,7 +134,7 @@ def main() -> int:
             corroboration_score=round(float(row["final_prob"]), 4),
             channel_assessments=assessments,
             physiological_evidence=ev,
-            rationale=str(row["final_rationale"]).split(" | "),
+            rationale=_normalize_rationale(str(row["final_rationale"])),
             provenance=ModelProvenance(
                 model_id="corcue-hybrid-rf-v1.2.0",
                 protocol_version="1.0.0",
@@ -159,13 +145,17 @@ def main() -> int:
                 calibrated_threshold=0.3736,
             ),
             safety_notice=SAFETY_MANDATE_NOTICE,
-            processing_warnings=["Selected post-evaluation demonstration example; not a representative estimate."],
+            processing_warnings=[
+                "Selected post-evaluation demonstration example (locked holdout, 75,000 samples @ 250 Hz); not a representative performance estimate."
+            ],
         ).to_dict()
 
         case_doc = {
             "record_id": rec_id,
             "is_recorded_case": True,
-            "split": f"demo_selected ({ex['demo_category']})",
+            "split": "locked_holdout_demo",
+            "replay_scope": "Locked holdout prediction (selected demonstration example)",
+            "demo_category": ex["demo_category"],
             "alarm_type": str(row["alarm_type"]),
             "alarm_trigger_sec": 300.0,
             "ec13_onset_window_sec": [290.0, 300.0],
@@ -174,8 +164,7 @@ def main() -> int:
             "fs": fs,
             "channels": channels_payload,
             "responses": {
-                "baseline_1_rule": resp_final,
-                "baseline_4_rf_cv": resp_final,
+                "corcue_hybrid_rf_v1_2_0": resp_final,
             },
             "historical_adjudication": {
                 "label": int(row["label"]),
@@ -187,6 +176,10 @@ def main() -> int:
         item = {
             "record_id": rec_id,
             "alarm_type": str(row["alarm_type"]),
+            "split": "locked_holdout_demo",
+            "demo_category": ex["demo_category"],
+            "status_final": str(row["final_status"]),
+            "final_score": round(float(row["final_prob"]), 4),
             "status_b1": str(row["final_status"]),
             "status_rf": str(row["final_status"]),
             "rf_score": round(float(row["final_prob"]), 4),
@@ -200,7 +193,7 @@ def main() -> int:
         if rec_id not in by_id:
             demo_items.append(item)
 
-    merged = demo_items + existing_index
+    merged = demo_items + [i for i in existing_index if i["record_id"] not in {d["record_id"] for d in demo_items}]
     (OUT_DATA_DIR / "cases_index.json").write_text(json.dumps(merged, indent=2), encoding="utf-8")
     print(f"Exported {len(demo_items)} post-evaluation demonstration cases (total queue: {len(merged)})")
     return 0

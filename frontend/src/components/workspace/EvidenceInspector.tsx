@@ -1,3 +1,4 @@
+import type { BackendHealth } from "../../App";
 import type { CaseDetail, ModelId, VerificationResponse } from "../../types/contract";
 import { StatusBadge } from "../ui/StatusBadge";
 
@@ -9,6 +10,7 @@ interface EvidenceInspectorProps {
   liveMode: boolean;
   liveLoading: boolean;
   liveError: string | null;
+  backendHealth: BackendHealth;
   onVerifyLive: () => void;
   onUseCached: () => void;
 }
@@ -26,6 +28,7 @@ export function EvidenceInspector({
   liveMode,
   liveLoading,
   liveError,
+  backendHealth,
   onVerifyLive,
   onUseCached,
 }: EvidenceInspectorProps) {
@@ -35,7 +38,7 @@ export function EvidenceInspector({
         <div className="pane-header">
           <span className="pane-title">Evidence Inspector</span>
         </div>
-        <div style={{ padding: 14, color: "var(--ws-text-muted)" }}>No case selected.</div>
+        <div style={{ padding: 14, color: "var(--ws-text-muted)" }}>Loading case details...</div>
       </aside>
     );
   }
@@ -43,71 +46,100 @@ export function EvidenceInspector({
   const resp = activeResponse;
   const ev = resp.physiological_evidence;
   const prov = resp.provenance;
-  const isDemoFrozen = caseData.split.startsWith("demo_selected");
+  const isHoldoutDemo = caseData.split === "locked_holdout_demo";
+  const hasComparators = Boolean(caseData.responses.baseline_1_rule || caseData.responses.baseline_4_rf_cv);
   const scorePct = resp.corroboration_score !== null ? Math.round(resp.corroboration_score * 100) : null;
   const thresholdPct = prov.calibrated_threshold !== null ? Math.round(prov.calibrated_threshold * 100) : null;
+  const liveAvailable = backendHealth.online && backendHealth.rawAvailable;
 
   return (
     <aside className="pane-right" aria-label="Evidence inspector">
       <div className="pane-header">
         <span className="pane-title">Evidence Inspector</span>
-        {isDemoFrozen || liveMode ? (
-          <span className="mono" style={{ fontSize: 10.5, color: "var(--ws-text-secondary)" }}>
+        {!hasComparators || liveMode ? (
+          <span className="mono" style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
             {prov.model_id}
           </span>
         ) : (
           <select
             className="model-select"
-            aria-label="Verification model"
+            aria-label="Verification model or research comparator"
             value={modelId}
             onChange={(e) => onModelChange(e.target.value as ModelId)}
           >
-            <option value="baseline_1_rule">Baseline 1 · Physiological Rule</option>
-            <option value="baseline_4_rf_cv">Baseline 4 · Random Forest (Dev CV)</option>
+            <option value="corcue_hybrid_rf_v1_2_0">Final · corcue-hybrid-rf-v1.2.0 (Dev Replay)</option>
+            {caseData.responses.baseline_1_rule && (
+              <option value="baseline_1_rule">Comparator · Baseline 1 Rule (Dev Only)</option>
+            )}
+            {caseData.responses.baseline_4_rf_cv && (
+              <option value="baseline_4_rf_cv">Comparator · Milestone 1 RF CV (Dev Only)</option>
+            )}
           </select>
         )}
       </div>
 
       <div className="inspector-scroll">
-        {/* Replay vs Live API Control */}
-        <section className="inspector-section">
+        {/* Original Alarm & Unchanged Urgency */}
+        <section className="inspector-section alarm-origin-box">
           <div className="section-heading">
-            <span>Verification Classification</span>
-            <span className="mono" style={{ fontSize: 10 }}>
-              {liveMode ? "LIVE FASTAPI" : "CACHED REPLAY"}
+            <span>Original Monitor Alarm</span>
+            <span className="mono">{isHoldoutDemo ? "Holdout Example" : "Dev Replay"}</span>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
+            <strong style={{ color: "var(--state-discordant-fg)", fontSize: 13.5 }}>
+              {caseData.alarm_type.replace(/_/g, " ")}
+            </strong>
+            <span className="mono" style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
+              Urgency unchanged
             </span>
+          </div>
+        </section>
+
+        {/* 1. Model Classification & Uncalibrated Score */}
+        <section className="inspector-section model-card-accent">
+          <div className="section-heading">
+            <span>Model Classification</span>
+            <span className="mono">{liveMode ? "Live API (300s)" : "Cached Replay"}</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
             <StatusBadge status={resp.status} />
-            <div style={{ display: "flex", gap: 5 }}>
+            <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
               <button
                 type="button"
                 className="tool-btn"
                 onClick={onVerifyLive}
-                disabled={liveLoading}
-                title="Send current 60s pre-alarm segment to FastAPI /api/v1/verify-alarm"
+                disabled={liveLoading || (backendHealth.checked && !liveAvailable)}
+                title={
+                  liveAvailable
+                    ? "Run live FastAPI inference on full 75,000-sample (300s) local recording"
+                    : "Live FastAPI endpoint or local raw PhysioNet recordings unavailable"
+                }
               >
-                {liveLoading ? "Verifying..." : "Verify Live API"}
+                {liveLoading ? "Running 300s API..." : "Verify Full 300s (API)"}
               </button>
               {liveMode && (
                 <button type="button" className="tool-btn" onClick={onUseCached}>
-                  Cached
+                  Use Cached
                 </button>
               )}
             </div>
           </div>
 
-          {liveError && (
-            <div style={{ fontSize: 11, color: "var(--danger-muted)", background: "rgba(239,68,68,0.08)", padding: "5px 7px", borderRadius: 2 }}>
-              {liveError}
+          {backendHealth.checked && !liveAvailable && (
+            <div className="offline-notice">
+              {!backendHealth.online
+                ? "Live FastAPI backend is offline. Static cached replay active."
+                : "Raw PhysioNet files absent locally; full-record API inference unavailable. Showing cached replay."}
             </div>
           )}
 
+          {liveError && <div className="error-notice">{liveError}</div>}
+
           {scorePct !== null && (
             <div className="score-meter-wrap">
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
-                <span className="kv-label">Model-estimated probability</span>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
+                <span className="kv-label">Uncalibrated RF model score</span>
                 <span className="mono">
                   {resp.corroboration_score?.toFixed(3)}
                   {prov.calibrated_threshold !== null ? ` (thresh ${prov.calibrated_threshold.toFixed(4)})` : ""}
@@ -119,28 +151,28 @@ export function EvidenceInspector({
                   <div
                     className="score-threshold-tick"
                     style={{ left: `${thresholdPct}%` }}
-                    title={`Threshold: ${prov.calibrated_threshold}`}
+                    title={`Dev-CV operating threshold: ${prov.calibrated_threshold}`}
                   />
                 )}
               </div>
-              <div style={{ fontSize: 10.5, color: "var(--ws-text-muted)" }}>
-                Estimate only (not direct physiological proof). A low score never establishes an alarm is false.
+              <div className="helper-note">
+                Uncalibrated Random Forest probability; not clinical probability or physiological proof.
               </div>
             </div>
           )}
 
           <div className="guard-callout">
-            Original alarm urgency remains unchanged. Signal discordance flags manual review only.
+            {resp.status === "Corroborating evidence"
+              ? "Corroborating classification does NOT indicate patient safety — critical alarm remains active."
+              : "Manual review required. Neither discordance nor low score permits ignoring or dismissing the alarm."}
           </div>
         </section>
 
-        {/* Channel Quality & Missingness */}
+        {/* 2. Evidence Quality & Per-Channel Measurements */}
         <section className="inspector-section">
           <div className="section-heading">
-            <span>Channel Quality &amp; Missingness</span>
-            <span className="mono" style={{ fontSize: 10 }}>
-              10s / 30s / 60s
-            </span>
+            <span>Per-Channel Quality &amp; Rates</span>
+            <span className="mono">Measured 10s/30s/60s</span>
           </div>
 
           <div style={{ overflowX: "auto" }}>
@@ -160,7 +192,7 @@ export function EvidenceInspector({
                   <tr key={ca.channel_name}>
                     <td>{ca.channel_name}</td>
                     {!ca.present ? (
-                      <td colSpan={5} style={{ color: "var(--ws-text-muted)", fontFamily: "var(--font-sans)", fontStyle: "italic" }}>
+                      <td colSpan={5} className="missing-cell">
                         Not recorded in file (null)
                       </td>
                     ) : (
@@ -177,8 +209,8 @@ export function EvidenceInspector({
               </tbody>
             </table>
           </div>
-          <div style={{ fontSize: 10, color: "var(--ws-text-muted)" }}>
-            Measured rates (bpm) across trailing pre-alarm windows; max pause in 10s onset window.
+          <div className="helper-note">
+            Independent per-channel measurements (bpm); max pause measured in 10s onset window.
           </div>
 
           {resp.channel_assessments.some((c) => c.present && c.channel_name === "ABP") && (
@@ -199,13 +231,11 @@ export function EvidenceInspector({
           )}
         </section>
 
-        {/* Measured Physiological Observations */}
+        {/* 3. Measured Physiological Observations */}
         <section className="inspector-section">
           <div className="section-heading">
-            <span>Measured Physiological Evidence</span>
-            <span className="mono" style={{ fontSize: 10 }}>
-              Deterministic
-            </span>
+            <span>Measured Observations</span>
+            <span className="mono">Deterministic</span>
           </div>
           <div className="kv-grid">
             <span className="kv-label">Best pulsatile source</span>
@@ -249,7 +279,7 @@ export function EvidenceInspector({
           </div>
         </section>
 
-        {/* Rationale & Provenance */}
+        {/* Rationale & Inference Input Provenance */}
         <section className="inspector-section">
           <div className="section-heading">
             <span>Evidence Rationale</span>
@@ -260,7 +290,7 @@ export function EvidenceInspector({
             ))}
           </ul>
           {resp.processing_warnings.length > 0 && (
-            <div style={{ fontSize: 11, color: "var(--ws-text-muted)", borderTop: "1px solid var(--ws-border)", paddingTop: 5 }}>
+            <div className="helper-note" style={{ borderTop: "1px solid var(--ws-border)", paddingTop: 6 }}>
               {resp.processing_warnings.join(" ")}
             </div>
           )}
@@ -268,22 +298,27 @@ export function EvidenceInspector({
 
         <section className="inspector-section">
           <div className="section-heading">
-            <span>Contract Provenance</span>
+            <span>Input &amp; Replay Provenance</span>
           </div>
           <div className="kv-grid">
+            <span className="kv-label">Displayed waveform window</span>
+            <span className="kv-val">
+              [{caseData.window_start_sec.toFixed(0)}–{caseData.window_end_sec.toFixed(0)}s] (60s)
+            </span>
+            <span className="kv-label">Inference input evaluated</span>
+            <span className="kv-val">
+              {prov.samples_used.toLocaleString()} samples ({prov.duration_used_sec.toFixed(0)}s @ {caseData.fs} Hz)
+            </span>
+            <span className="kv-label">Prediction source</span>
+            <span className="kv-val">{liveMode ? "Live FastAPI" : "Precomputed Artifact"}</span>
             <span className="kv-label">Protocol / Schema</span>
             <span className="kv-val">
               v{prov.protocol_version} / v{prov.feature_schema_version}
             </span>
-            <span className="kv-label">Samples analyzed</span>
-            <span className="kv-val">{prov.samples_used.toLocaleString()}</span>
-            <span className="kv-label">Pre-alarm boundary</span>
-            <span className="kv-val">
-              {prov.pre_alarm_boundary_enforced ? `Enforced (${prov.duration_used_sec.toFixed(0)}s)` : "No"}
-            </span>
           </div>
+
           <details className="historical-disclosure">
-            <summary>Historical Benchmark Reference (Retrospective)</summary>
+            <summary>4. Historical Ground Truth (Retrospective Audit Label)</summary>
             <div style={{ paddingTop: 5 }} className="mono">
               {caseData.historical_adjudication.label_text}
             </div>

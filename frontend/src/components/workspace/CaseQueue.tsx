@@ -22,6 +22,13 @@ const ALARM_LABELS: Record<AlarmCategory, string> = {
   Ventricular_Flutter_Fib: "Ventricular Flutter / Fib",
 };
 
+const DEMO_JOURNEY = [
+  { id: "v579l", role: "1. Corroborated VT", title: "v579l · Corroborated genuine VT" },
+  { id: "v179l", role: "2. Flagged False VT", title: "v179l · Correctly flagged false VT" },
+  { id: "a185l", role: "3. Insufficient", title: "a185l · Insufficient pulsatile evidence" },
+  { id: "v221l", role: "4. Missed True VT (FN)", title: "v221l · Missed genuine VT (FN)" },
+];
+
 export function CaseQueue({
   cases,
   selectedId,
@@ -34,8 +41,11 @@ export function CaseQueue({
   onStatusFilterChange,
   modelId,
 }: CaseQueueProps) {
-  const getStatus = (c: CaseIndexItem): PermittedStatus =>
-    modelId === "baseline_4_rf_cv" ? c.status_rf : c.status_b1;
+  const getStatus = (c: CaseIndexItem): PermittedStatus => {
+    if (modelId === "baseline_1_rule" && c.split !== "locked_holdout_demo") return c.status_b1;
+    if (modelId === "baseline_4_rf_cv" && c.split !== "locked_holdout_demo") return c.status_rf;
+    return c.status_final;
+  };
 
   const filtered = cases.filter((c) => {
     const q = searchQuery.trim().toLowerCase();
@@ -52,6 +62,9 @@ export function CaseQueue({
     return true;
   });
 
+  const availableIds = new Set(cases.map((c) => c.record_id));
+  const journeyCases = DEMO_JOURNEY.filter((d) => availableIds.has(d.id));
+
   return (
     <aside className="pane-left" aria-label="Recorded alarm investigation queue">
       <div className="pane-header">
@@ -61,11 +74,36 @@ export function CaseQueue({
         </span>
       </div>
 
+      {journeyCases.length > 0 && (
+        <div className="demo-journey-box" aria-label="Selected 4-case demonstration sequence">
+          <div className="demo-journey-title">Holdout Demo Journey (Post-Eval Examples)</div>
+          <div className="demo-journey-grid">
+            {journeyCases.map((step) => (
+              <button
+                key={step.id}
+                type="button"
+                title={step.title}
+                className={`demo-journey-pill ${selectedId === step.id ? "active" : ""}`}
+                onClick={() => {
+                  onSearchChange("");
+                  onAlarmFilterChange("ALL");
+                  onStatusFilterChange("ALL");
+                  onSelect(step.id);
+                }}
+              >
+                <span className="mono">{step.id}</span>
+                <span className="demo-journey-role">{step.role}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="queue-filters">
         <input
           type="search"
           className="queue-input"
-          placeholder="Filter record ID (e.g. v254s)..."
+          placeholder="Filter record ID (e.g. v579l)..."
           aria-label="Filter recorded cases by ID"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
@@ -135,7 +173,10 @@ export function CaseQueue({
                 onClick={() => onSelect(item.record_id)}
               >
                 <div className="queue-item-top">
-                  <span className="queue-record-id">{item.record_id}</span>
+                  <span className="queue-record-id">
+                    {item.record_id}
+                    {item.demo_category ? <span className="queue-demo-tag">Demo</span> : null}
+                  </span>
                   <StatusBadge status={st} compact />
                 </div>
                 <div className="queue-alarm-label">{ALARM_LABELS[item.alarm_type]}</div>

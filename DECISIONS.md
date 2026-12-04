@@ -39,3 +39,8 @@
 - **Date**: 2026-12-04
 - **Context**: Refined `v1.2.0` features (boundary-spanning 15s Asystole pauses, dual-lead agreement, QRS width/morphology shift, HF spike ratio, 4s transient pulsatile collapse) outperformed `C0` across all dev CV candidates, and controlled ECG-only vs multisignal ablation confirmed substantial gains from independent pulsatile signals.
 - **Decision**: Selected and froze `C3b` (`corcue-hybrid-rf-v1.2.0`, nested-CV median threshold `0.3736`) with quality gating (`corcue/policy.py`) at Git commit `a678f73eced3e3576814737e65574881daf271d5` prior to executing a single untouched evaluation on `holdout_long_manifest.csv` (`375` `*l` records truncated to `300.0 s`). No retraining or threshold adjustment occurred post-evaluation.
+
+## D009 — Phase 4 Independent Review Corrections (Post-Freeze Non-Scientific Engineering & UX Fixes)
+- **Date**: 2026-12-04
+- **Context**: External review verified frozen metrics and hashes while identifying live API 60s vs 300s input parity mismatch, single-lead overwrite in `ChannelAssessment`, `"calibrated probability"` phrasing on an uncalibrated RF score, missing async abort/validation guards, and UTF-16LE BOM in `requirements.txt`.
+- **Decision**: Implemented `POST /api/v1/verify-recorded-case` (manifest-validated 75,000-sample parity), strict `POST /api/v1/verify-alarm` validation, true per-channel `compute_per_channel_assessments` in `corcue/display_metrics.py`, `AbortController` + explicit `corcue_hybrid_rf_v1_2_0` keys in React, editorial Evidence Lab hierarchy, UTF-8 `requirements.txt` + `requirements-pinned.txt`, and root `README.md`, strictly without modifying any frozen model weight, training feature (`corcue/signals.py`), threshold (`0.3736`), or locked evaluation results.

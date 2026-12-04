@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CaseDetail, CaseIndexItem, EvidenceLabData, ModelId, VerificationResponse } from "./types/contract";
+import { CorcueLogo } from "./components/ui/CorcueLogo";
 import { SafetyBanner } from "./components/ui/SafetyBanner";
 import { CaseQueue } from "./components/workspace/CaseQueue";
 import { WaveformViewer } from "./components/workspace/WaveformViewer";
@@ -8,17 +9,30 @@ import { EvidenceLab } from "./components/evidence/EvidenceLab";
 
 type ActiveTab = "workspace" | "evidence";
 
+export interface BackendHealth {
+  checked: boolean;
+  online: boolean;
+  rawAvailable: boolean;
+  modelId: string | null;
+}
+
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("workspace");
   const [cases, setCases] = useState<CaseIndexItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [caseData, setCaseData] = useState<CaseDetail | null>(null);
   const [loadingCase, setLoadingCase] = useState<boolean>(false);
-  const [modelId, setModelId] = useState<ModelId>("baseline_1_rule");
+  const [modelId, setModelId] = useState<ModelId>("corcue_hybrid_rf_v1_2_0");
 
   const [liveResponse, setLiveResponse] = useState<VerificationResponse | null>(null);
   const [liveLoading, setLiveLoading] = useState<boolean>(false);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const [backendHealth, setBackendHealth] = useState<BackendHealth>({
+    checked: false,
+    online: false,
+    rawAvailable: false,
+    modelId: null,
+  });
 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [alarmFilter, setAlarmFilter] = useState<string>("ALL");
@@ -26,6 +40,30 @@ export function App() {
 
   const [labData, setLabData] = useState<EvidenceLabData | null>(null);
   const [loadingLab, setLoadingLab] = useState<boolean>(true);
+
+  const selectedIdRef = useRef<string | null>(null);
+  const liveAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    fetch("/api/v1/health")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Offline"))))
+      .then((h) =>
+        setBackendHealth({
+          checked: true,
+          online: true,
+          rawAvailable: Boolean(h.raw_physionet_dir_available),
+          modelId: h.model_id ?? null,
+        })
+      )
+      .catch(() =>
+        setBackendHealth({
+          checked: true,
+          online: false,
+          rawAvailable: false,
+          modelId: null,
+        })
+      );
+  }, []);
 
   useEffect(() => {
     fetch("/data/cases_index.json")
@@ -40,35 +78,57 @@ export function App() {
       .catch(() => setCases([]));
   }, []);
 
+  // Async-safe case loading with AbortController + stale record clearance
   useEffect(() => {
-    if (!selectedId) return;
-    let cancelled = false;
-    setLoadingCase(true);
+    selectedIdRef.current = selectedId;
+
+    // Abort any in-flight live FastAPI verification from previous record
+    if (liveAbortRef.current) {
+      liveAbortRef.current.abort();
+      liveAbortRef.current = null;
+    }
+
+    setCaseData(null);
     setLiveResponse(null);
+    setLiveLoading(false);
     setLiveError(null);
-    fetch(`/data/cases/${selectedId}.json`)
-      .then((r) => r.json())
+
+    if (!selectedId) return;
+
+    const controller = new AbortController();
+    const requestedId = selectedId;
+    setLoadingCase(true);
+
+    fetch(`/data/cases/${requestedId}.json`, { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((detail: CaseDetail) => {
-        if (!cancelled) {
-          setCaseData(detail);
+        if (controller.signal.aborted || selectedIdRef.current !== requestedId) return;
+        if (detail.record_id !== requestedId) return;
+        setCaseData(detail);
+        if (!detail.responses[modelId]) {
+          setModelId("corcue_hybrid_rf_v1_2_0");
+        }
+        setLoadingCase(false);
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (selectedIdRef.current === requestedId) {
           setLoadingCase(false);
         }
-      })
-      .catch(() => {
-        if (!cancelled) setLoadingCase(false);
       });
+
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [selectedId]);
 
   useEffect(() => {
     setLoadingLab(true);
     fetch("/api/evidence-lab")
-      .then((r) => {
-        if (!r.ok) throw new Error("Fallback to static");
-        return r.json();
-      })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Fallback to static"))))
       .then((d: EvidenceLabData) => {
         setLabData(d);
         setLoadingLab(false);
@@ -84,42 +144,62 @@ export function App() {
       });
   }, [activeTab]);
 
-  const activeResponse: VerificationResponse | null = liveResponse ?? (caseData ? caseData.responses[modelId] : null);
+  const effectiveModelId: ModelId =
+    caseData && caseData.responses[modelId] ? modelId : "corcue_hybrid_rf_v1_2_0";
+  const cachedResponse: VerificationResponse | null =
+    caseData?.responses[effectiveModelId] ?? caseData?.responses.corcue_hybrid_rf_v1_2_0 ?? null;
+  const activeResponse: VerificationResponse | null =
+    liveResponse && caseData && liveResponse.record_id === caseData.record_id ? liveResponse : cachedResponse;
 
+  // Full 300s (75,000-sample) recorded-case verification with AbortController & record_id validation
   const handleVerifyLive = async () => {
     if (!caseData) return;
+    const requestedId = caseData.record_id;
+    if (liveAbortRef.current) {
+      liveAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    liveAbortRef.current = controller;
+
     setLiveLoading(true);
     setLiveError(null);
     try {
-      const resp = await fetch("/api/v1/verify-alarm", {
+      const resp = await fetch("/api/v1/verify-recorded-case", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          record_id: caseData.record_id,
-          alarm_type: caseData.alarm_type,
-          sampling_rate_hz: caseData.fs,
-          alarm_trigger_offset_sec: 300.0,
-          channels: caseData.channels.map((ch) => ({
-            name: ch.name,
-            unit: ch.unit,
-            samples: ch.samples,
-          })),
-        }),
+        signal: controller.signal,
+        body: JSON.stringify({ record_id: requestedId }),
       });
       if (!resp.ok) {
-        const text = await resp.text();
-        throw new Error(`API ${resp.status}: ${text}`);
+        let detail = `HTTP ${resp.status}`;
+        try {
+          const errJson = await resp.json();
+          if (errJson?.detail) detail = String(errJson.detail);
+        } catch {
+          // ignore parse error
+        }
+        throw new Error(detail);
       }
       const data: VerificationResponse = await resp.json();
+      if (controller.signal.aborted || selectedIdRef.current !== requestedId) {
+        return;
+      }
+      if (data.record_id !== requestedId) {
+        throw new Error(`Response record_id mismatch (${data.record_id} != ${requestedId}).`);
+      }
       setLiveResponse(data);
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (selectedIdRef.current !== requestedId) return;
       setLiveError(
         err instanceof Error
-          ? `Live FastAPI unavailable (${err.message}). Showing cached artifact replay.`
-          : "Live FastAPI unavailable. Showing cached artifact replay."
+          ? `Live full-record API unavailable (${err.message}). Showing cached 75,000-sample replay.`
+          : "Live full-record API unavailable. Showing cached replay."
       );
     } finally {
-      setLiveLoading(false);
+      if (selectedIdRef.current === requestedId) {
+        setLiveLoading(false);
+      }
     }
   };
 
@@ -127,6 +207,7 @@ export function App() {
     setSearchQuery("");
     setAlarmFilter("ALL");
     setStatusFilter("ALL");
+    setModelId("corcue_hybrid_rf_v1_2_0");
     setSelectedId(recordId);
     setActiveTab("workspace");
   };
@@ -135,19 +216,8 @@ export function App() {
     <div className="app-shell">
       <header className="top-bar">
         <div className="brand-group">
-          <div className="brand-mark">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M1 8.5H4L5.6 4L7.6 12.5L9.6 6.5L11 8.5H15"
-                stroke="#2EE59D"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>CORCUE</span>
-          </div>
-          <span className="brand-subtitle">Secondary ICU Alarm Evidence Verification</span>
+          <CorcueLogo />
+          <span className="brand-subtitle">Secondary ICU Alarm Evidence Workstation</span>
         </div>
 
         <nav className="mode-tabs" aria-label="Primary sections">
@@ -168,7 +238,7 @@ export function App() {
         </nav>
 
         <div className="top-meta-group">
-          <span className="prototype-pill">RESEARCH PROTOTYPE &middot; NOT FOR CLINICAL USE</span>
+          <span className="prototype-pill">Research Prototype &middot; Not Validated for Clinical Use</span>
         </div>
       </header>
 
@@ -186,20 +256,22 @@ export function App() {
             onAlarmFilterChange={setAlarmFilter}
             statusFilter={statusFilter}
             onStatusFilterChange={setStatusFilter}
-            modelId={modelId}
+            modelId={effectiveModelId}
           />
           <WaveformViewer caseData={caseData} activeResponse={activeResponse} loading={loadingCase} />
           <EvidenceInspector
             caseData={caseData}
             activeResponse={activeResponse}
-            modelId={modelId}
+            modelId={effectiveModelId}
             onModelChange={(m) => {
               setLiveResponse(null);
+              setLiveError(null);
               setModelId(m);
             }}
-            liveMode={liveResponse !== null}
+            liveMode={liveResponse !== null && caseData !== null && liveResponse.record_id === caseData.record_id}
             liveLoading={liveLoading}
             liveError={liveError}
+            backendHealth={backendHealth}
             onVerifyLive={handleVerifyLive}
             onUseCached={() => {
               setLiveResponse(null);

@@ -16,7 +16,7 @@
   - Fitted exclusively on `dev_short_manifest.csv` (`375` `*s` records).
 - **Classifier**: `RandomForestClassifier(n_estimators=250, max_depth=8, min_samples_leaf=4, class_weight={0: 1.0, 1: 3.0}, random_state=42)`
 - **Decision Policy (`corcue/policy.py`)**:
-  - Frozen probability threshold: `0.3736` (median of 5 nested-CV outer thresholds targeting >= 99% genuine-alarm retention on dev ONLY).
+  - Frozen operating threshold: `0.3736` (median of 5 nested-CV outer thresholds targeting >= 99% genuine-alarm retention on dev ONLY). Random Forest outputs (`Brier = 0.1434`) are **uncalibrated operating scores**, not calibrated clinical probabilities.
   - Explicit quality/sufficiency gating (`Insufficient evidence — manual review` when both modalities are low quality or pulsatile evidence is unusable).
   - Physiological safety guard for `Asystole`: >= 3.5 s pause across both ECG leads or independent pulsatile signal in `[285, 300]s` forces `Corroborating evidence`.
   - Deterministic measured-feature rationale generated directly from extracted physiological quantities.

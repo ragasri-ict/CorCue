@@ -52,6 +52,8 @@ Adding independent pulsatile channels (`PLETH`/`ABP`) eliminated all dev false n
 | **`C0`**: Frozen HistGB (`v1.1.0`) | 139 | 163 | 71 | 2 | 0.9858 (0.9498–0.9961) | 0.3034 (0.2481–0.3651) | 0.4603 | 0.9726 | 0.5483 (0.4935–0.6042) | 0.9146 (0.8840–0.9426) | **0.1230** |
 | **Final (`C3b`)**: `corcue-hybrid-rf-v1.2.0` | **137** | **116** | **118** | **4** | **0.9716** (0.9293–0.9889) | **0.5043** (0.4407–0.5677) | **0.5415** | **0.9672** | **0.6522** (0.5955–0.7054) | **0.9260** (0.9014–0.9503) | 0.1434 |
 
+- **Original `C0` (`v1.1.0`) vs `v1.2.0` Comparator Validity**: Differential comparison across all `375` development records (`models/candidates/c0_baseline/dev_short_features_1.1.0.csv` vs `data/cache/dev_short_features_1.2.0.csv`) verified `69` shared columns with `0` numerical differences (`atol=1e-12`). Feature schema `v1.2.0` extended `v1.1.0` strictly additively (adding multi-window ECG/pulsatile rates, pauses, and quality ratios); therefore comparing frozen `C0` (`v1.1.0`) against `C3b` (`v1.2.0`) evaluates identical shared features and identical split boundaries without retraining distortion.
+- **Score Calibration Note**: `corcue-hybrid-rf-v1.2.0` (`C3b`) outputs are **uncalibrated Random Forest operating scores** (`Brier = 0.1434` vs `0.1230` for HistGB `C0`), and must not be interpreted as calibrated clinical probabilities.
 - **Operational Rates (`corcue-hybrid-rf-v1.2.0`)**:
   - False alarms flagged per 100 false alarms: **`50.43`** (`118/234`)
   - Genuine alarms missed per 100 true alarms: **`2.84`** (`4/141`)

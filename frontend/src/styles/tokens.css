@@ -11,12 +11,12 @@
   --ws-canvas: #080c10;
   --ws-grid-minor: rgba(148, 163, 184, 0.06);
   --ws-grid-major: rgba(148, 163, 184, 0.14);
-  --ws-border: #1e2836;
-  --ws-border-strong: #2c3a4e;
+  --ws-border: #1a2330;
+  --ws-border-strong: #2c3b4f;
 
-  --ws-text: #e6edf5;
-  --ws-text-secondary: #98a6b8;
-  --ws-text-muted: #657487;
+  --ws-text: #eef3f8;
+  --ws-text-secondary: #b2bfce;
+  --ws-text-muted: #7f91a6;
 
   /* Clinical Telemetry Trace Colors */
   --trace-ecg-1: #2ee59d;

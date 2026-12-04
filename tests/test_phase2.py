@@ -61,7 +61,7 @@ class TestPhase2ModelAndAPI(unittest.TestCase):
         self.assertEqual(h_json["model_id"], "corcue-hybrid-rf-v1.2.0")
 
         fs = 250.0
-        ecg, pleth = _make_ecg_and_pulse(fs=fs, duration_sec=60.0, bpm=72.0)
+        ecg, pleth = _make_ecg_and_pulse(fs=fs, duration_sec=300.0, bpm=72.0)
         payload = {
             "record_id": "synthetic_contract_check",
             "alarm_type": "Bradycardia",
@@ -84,7 +84,7 @@ class TestPhase2ModelAndAPI(unittest.TestCase):
             },
         )
         self.assertTrue(data["provenance"]["pre_alarm_boundary_enforced"])
-        self.assertEqual(data["provenance"]["samples_used"], int(60 * fs))
+        self.assertEqual(data["provenance"]["samples_used"], int(300 * fs))
         abp_items = [c for c in data["channel_assessments"] if c["channel_name"] == "ABP"]
         self.assertEqual(len(abp_items), 1)
         self.assertFalse(abp_items[0]["present"])

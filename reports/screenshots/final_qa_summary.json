@@ -25,10 +25,18 @@
   "functional_tests": {
     "crosshair_text": "Cursor: 291.60s\n| Alarm 300.0s",
     "live_api_verified": true,
+    "live_api_75k_provenance": true,
+    "rapid_switch_final_record": "v221l",
+    "rapid_switch_v221l_score_ok": true,
+    "comparison_ecg_leads": [
+      "II",
+      "V"
+    ],
     "evidence_comparison_rendered": true,
     "empty_state_visible": true,
     "keyboard_next_record": "v221l",
-    "failure_link_navigated_to": "v221l"
+    "failure_link_navigated_to": "v221l",
+    "offline_notice_visible": "Live FastAPI backend is offline. Static cached replay active."
   },
   "console_errors": [],
   "page_errors": [],

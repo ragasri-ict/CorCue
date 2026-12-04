@@ -112,8 +112,10 @@ export function WaveformViewer({ caseData, activeResponse, loading }: WaveformVi
           <span className="case-id-large">{caseData.record_id}</span>
           <span className="case-alarm-tag">{caseData.alarm_type.replace(/_/g, " ")}</span>
           <span className="case-recorded-tag">
-            {caseData.split.startsWith("demo_selected") ? "Selected Demo Case" : "Recorded Dev Case"} &middot;{" "}
-            {caseData.fs} Hz &middot; Alarm @ {caseData.alarm_trigger_sec.toFixed(1)}s
+            {caseData.split === "locked_holdout_demo" || caseData.split.startsWith("demo_selected")
+              ? "Locked Holdout Demo"
+              : "Recorded Dev Replay"}{" "}
+            &middot; {caseData.fs} Hz &middot; Alarm @ {caseData.alarm_trigger_sec.toFixed(1)}s
           </span>
         </div>
 

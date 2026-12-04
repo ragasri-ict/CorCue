@@ -61,6 +61,25 @@ export function EvidenceComparisonCanvas({
   const [dragStartSec, setDragStartSec] = useState<number | null>(null);
   const [dragCurrentSec, setDragCurrentSec] = useState<number | null>(null);
 
+  const ecgChannels = caseData.channels.filter((c) => c.role === "ECG");
+  const pulsChannels = caseData.channels.filter((c) => c.role === "ABP" || c.role === "PLETH");
+
+  const [selectedEcgName, setSelectedEcgName] = useState<string>("");
+  const [selectedPulsName, setSelectedPulsName] = useState<string>("");
+
+  useEffect(() => {
+    // Select highest-SQI ECG lead & best pulsatile channel by default for this case
+    const ecgBest = response.channel_assessments
+      .filter((a) => ecgChannels.some((c) => c.name === a.channel_name))
+      .sort((a, b) => (b.sqi_10s ?? -1) - (a.sqi_10s ?? -1))[0];
+    setSelectedEcgName(ecgBest?.channel_name ?? ecgChannels[0]?.name ?? "");
+
+    const bestSrc = response.physiological_evidence.best_pulsatile_source;
+    setSelectedPulsName(
+      (bestSrc && pulsChannels.some((c) => c.name === bestSrc) ? bestSrc : pulsChannels[0]?.name) ?? ""
+    );
+  }, [caseData.record_id, response]);
+
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -76,15 +95,9 @@ export function EvidenceComparisonCanvas({
     return () => ro.disconnect();
   }, []);
 
-  const ecgChannels = caseData.channels.filter((c) => c.role === "ECG");
-  const bestPulsSrc = response.physiological_evidence.best_pulsatile_source;
-  const abpCh = caseData.channels.find((c) => c.role === "ABP");
-  const plethCh = caseData.channels.find((c) => c.role === "PLETH");
-  const pulsCh =
-    (bestPulsSrc === "ABP" ? abpCh : bestPulsSrc === "PLETH" ? plethCh : undefined) ?? abpCh ?? plethCh;
+  const ecgCh = ecgChannels.find((c) => c.name === selectedEcgName) ?? ecgChannels[0];
+  const pulsCh = pulsChannels.find((c) => c.name === selectedPulsName) ?? pulsChannels[0];
 
-  // Pick ECG lead matching highest 10s assessment or first valid ECG lead
-  const ecgCh = ecgChannels[0];
   const fs = caseData.fs;
   const dataStartSec = caseData.window_start_sec;
   const iStart = Math.max(0, Math.floor((viewStartSec - dataStartSec) * fs));
@@ -93,23 +106,30 @@ export function EvidenceComparisonCanvas({
   const ecgOk = channelUsable(ecgCh, iStart, iEnd);
   const pulsOk = channelUsable(pulsCh, iStart, iEnd);
 
-  const ev = response.physiological_evidence;
+  // Use the ACTUAL selected ECG lead & ACTUAL selected pulsatile channel measurements
   const ecgAssess = response.channel_assessments.find((a) => a.channel_name === ecgCh?.name);
   const pulsAssess = response.channel_assessments.find((a) => a.channel_name === pulsCh?.name);
 
+  const ecgRate10 = ecgAssess?.rate_10s_bpm ?? null;
+  const ecgSqi10 = ecgAssess?.sqi_10s ?? null;
+  const pulsRate10 = pulsAssess?.rate_10s_bpm ?? null;
+  const pulsSqi10 = pulsAssess?.sqi_10s ?? null;
+  const pulsUsable = Boolean(pulsAssess?.present && (pulsSqi10 ?? 0) >= 0.4 && (pulsAssess?.flatline_frac_10s ?? 1) < 0.5);
+
   let couplingStatus = "Unavailable — missing or unusable pulsatile signal";
   let couplingClass = "insufficient";
-  if (ev.usable_pulsatile_10s_count > 0 && pulsAssess?.present) {
-    if (ev.ecg_pulsatile_rate_diff_10s_bpm !== null && ev.ecg_pulsatile_rate_diff_10s_bpm <= 12) {
-      couplingStatus = `Rate Agreement (${ev.ecg_pulsatile_rate_diff_10s_bpm.toFixed(1)} bpm diff)`;
+  if (pulsUsable && ecgRate10 !== null && pulsRate10 !== null && (ecgSqi10 ?? 0) >= 0.35) {
+    const diff = Math.abs(ecgRate10 - pulsRate10);
+    if (diff <= 12) {
+      couplingStatus = `Rate Agreement (${diff.toFixed(1)} bpm diff)`;
       couplingClass = "corroborating";
-    } else if (ev.ecg_pulsatile_rate_diff_10s_bpm !== null) {
-      couplingStatus = `Rate Disagreement (${ev.ecg_pulsatile_rate_diff_10s_bpm.toFixed(1)} bpm diff) — does not prove artifact`;
-      couplingClass = "discordant";
     } else {
-      couplingStatus = "Partial pulsatile signal — manual comparison required";
-      couplingClass = "insufficient";
+      couplingStatus = `Rate Disagreement (${diff.toFixed(1)} bpm diff) — does not prove artifact`;
+      couplingClass = "discordant";
     }
+  } else if (pulsUsable && pulsRate10 !== null) {
+    couplingStatus = "Pulsatile rate present; selected ECG rate indeterminate";
+    couplingClass = "insufficient";
   }
 
   useEffect(() => {
@@ -130,10 +150,9 @@ export function EvidenceComparisonCanvas({
     ctx.fillStyle = "#080c10";
     ctx.fillRect(0, 0, W, H);
 
-    // Split vertical canvas into Top Electrical Zone (0..48%) & Bottom Mechanical Zone (52..94%)
-    const ecgTop = 22;
+    const ecgTop = 24;
     const ecgBot = Math.floor(H * 0.48);
-    const pulsTop = Math.floor(H * 0.53);
+    const pulsTop = Math.floor(H * 0.54);
     const pulsBot = H - 20;
 
     if (showEc13Band) {
@@ -142,7 +161,7 @@ export function EvidenceComparisonCanvas({
       if (x1 > x0) {
         ctx.fillStyle = "rgba(245, 158, 11, 0.08)";
         ctx.fillRect(x0, 0, x1 - x0, H);
-        ctx.fillStyle = "rgba(245, 158, 11, 0.72)";
+        ctx.fillStyle = "rgba(245, 158, 11, 0.78)";
         ctx.font = "500 10px 'IBM Plex Mono', monospace";
         if (x1 - x0 > 95) {
           ctx.fillText("EC13 ONSET [290–300s]", x0 + 6, 13);
@@ -163,7 +182,6 @@ export function EvidenceComparisonCanvas({
       ctx.stroke();
     }
 
-    // Center divider between electrical & mechanical tracks
     ctx.strokeStyle = "#1e2836";
     ctx.beginPath();
     ctx.moveTo(0, Math.floor(H * 0.505));
@@ -179,7 +197,7 @@ export function EvidenceComparisonCanvas({
     ) => {
       ctx.fillStyle = strokeColor;
       ctx.font = "600 11px 'IBM Plex Mono', monospace";
-      ctx.fillText(label, 10, y0 - 6);
+      ctx.fillText(label, 10, y0 - 7);
 
       if (!ch || !channelUsable(ch, iStart, iEnd)) {
         ctx.fillStyle = "rgba(239, 68, 68, 0.10)";
@@ -221,11 +239,10 @@ export function EvidenceComparisonCanvas({
       }
       if (inPath) ctx.stroke();
 
-      // Vertical alignment tick lines at detected beat/pulse timestamps
       if (showMarkers && ch.markers_sec.length > 0) {
         ctx.strokeStyle = strokeColor;
-        ctx.globalAlpha = 0.45;
-        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.6;
+        ctx.lineWidth = 1.1;
         for (const mSec of ch.markers_sec) {
           if (mSec < viewStartSec || mSec > viewEndSec) continue;
           const mx = secToX(mSec);
@@ -238,16 +255,15 @@ export function EvidenceComparisonCanvas({
       }
     };
 
-    drawNormalized(ecgCh, ecgTop, ecgBot, "#2ee59d", `ELECTRICAL · ECG ${ecgCh.name} (${ecgCh.unit}) · Normalized`);
+    drawNormalized(ecgCh, ecgTop, ecgBot, "#2ee59d", `Electrical · ECG ${ecgCh.name} (${ecgCh.unit}) · p02–p98 normalized`);
     drawNormalized(
       pulsCh,
       pulsTop,
       pulsBot,
       pulsCh?.role === "ABP" ? "#f87171" : "#38bdf8",
-      pulsCh ? `MECHANICAL · ${pulsCh.name} (${pulsCh.unit}) · Normalized` : "MECHANICAL · UNAVAILABLE"
+      pulsCh ? `Mechanical · ${pulsCh.name} (${pulsCh.unit}) · p02–p98 normalized` : "Mechanical · Unavailable"
     );
 
-    // Alarm Trigger at 300.0s
     if (caseData.alarm_trigger_sec >= viewStartSec - 0.2 && caseData.alarm_trigger_sec <= viewEndSec + 0.2) {
       const ax = Math.min(W - 1, Math.max(1, secToX(caseData.alarm_trigger_sec)));
       ctx.strokeStyle = "#ef4444";
@@ -258,9 +274,7 @@ export function EvidenceComparisonCanvas({
       ctx.stroke();
       ctx.fillStyle = "#ef4444";
       ctx.font = "600 10px 'IBM Plex Mono', monospace";
-      const labelTxt = "ALARM 300.0s";
-      const labelX = Math.max(4, ax - 76);
-      ctx.fillText(labelTxt, labelX, H - 5);
+      ctx.fillText("ALARM 300.0s", Math.max(4, ax - 78), H - 5);
     }
 
     if (dragStartSec !== null && dragCurrentSec !== null) {
@@ -282,7 +296,7 @@ export function EvidenceComparisonCanvas({
       ctx.setLineDash([]);
     }
 
-    ctx.fillStyle = "rgba(152, 166, 184, 0.78)";
+    ctx.fillStyle = "rgba(178, 191, 206, 0.85)";
     ctx.font = "10px 'IBM Plex Mono', monospace";
     for (let t = Math.ceil(viewStartSec / majorStep) * majorStep; t <= viewEndSec; t += majorStep) {
       const x = secToX(t);
@@ -326,26 +340,60 @@ export function EvidenceComparisonCanvas({
     <div className="comparison-shell">
       <div className="comparison-summary-bar">
         <div className="comparison-metric">
-          <span className="comp-k">Electrical ({ecgCh?.name ?? "ECG"})</span>
+          <div className="comp-header-row">
+            <span className="comp-k">Electrical Lead</span>
+            {ecgChannels.length > 1 && (
+              <select
+                className="comp-select"
+                aria-label="Select ECG lead for comparison"
+                value={ecgCh?.name ?? ""}
+                onChange={(e) => setSelectedEcgName(e.target.value)}
+              >
+                {ecgChannels.map((c) => (
+                  <option key={c.name} value={c.name}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
           <span className="comp-v mono" style={{ color: "var(--trace-ecg-1)" }}>
-            {ecgOk && ecgAssess?.rate_10s_bpm !== null && ecgAssess?.rate_10s_bpm !== undefined
-              ? `${ecgAssess.rate_10s_bpm.toFixed(1)} bpm (SQI ${ecgAssess.sqi_10s?.toFixed(2) ?? "—"})`
-              : "Rate unavailable"}
+            {ecgOk && ecgRate10 !== null
+              ? `${ecgCh?.name}: ${ecgRate10.toFixed(1)} bpm (SQI ${ecgSqi10?.toFixed(2) ?? "—"})`
+              : `${ecgCh?.name ?? "ECG"}: Rate unavailable`}
           </span>
         </div>
+
         <div className="comparison-metric">
-          <span className="comp-k">Mechanical ({pulsCh?.name ?? "None"})</span>
+          <div className="comp-header-row">
+            <span className="comp-k">Mechanical Channel</span>
+            {pulsChannels.length > 1 && (
+              <select
+                className="comp-select"
+                aria-label="Select pulsatile channel for comparison"
+                value={pulsCh?.name ?? ""}
+                onChange={(e) => setSelectedPulsName(e.target.value)}
+              >
+                {pulsChannels.map((c) => (
+                  <option key={c.name} value={c.name}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
           <span
             className="comp-v mono"
             style={{ color: pulsCh?.role === "ABP" ? "var(--trace-abp)" : "var(--trace-pleth)" }}
           >
-            {pulsOk && pulsAssess?.rate_10s_bpm !== null && pulsAssess?.rate_10s_bpm !== undefined
-              ? `${pulsAssess.rate_10s_bpm.toFixed(1)} bpm (SQI ${pulsAssess.sqi_10s?.toFixed(2) ?? "—"})`
-              : "Unavailable / Unusable"}
+            {pulsOk && pulsRate10 !== null
+              ? `${pulsCh?.name}: ${pulsRate10.toFixed(1)} bpm (SQI ${pulsSqi10?.toFixed(2) ?? "—"})`
+              : `${pulsCh?.name ?? "Puls"}: Unavailable`}
           </span>
         </div>
+
         <div className="comparison-metric">
-          <span className="comp-k">Cross-Signal Alignment</span>
+          <span className="comp-k">Selected Lead Alignment (10s)</span>
           <span className={`status-badge ${couplingClass}`}>{couplingStatus}</span>
         </div>
       </div>
@@ -383,7 +431,7 @@ export function EvidenceComparisonCanvas({
 
       <div className="comparison-footer mono">
         <span>
-          Timestamp: {crosshairSec !== null ? `${crosshairSec.toFixed(3)}s` : "Move cursor over waveform to align beats"}
+          Timestamp: {crosshairSec !== null ? `${crosshairSec.toFixed(3)}s` : "Move cursor over trace to align beats"}
         </span>
         <span>
           {ecgCh?.name}: {ecgLive !== null ? `${ecgLive.toFixed(3)} ${ecgCh.unit}` : "—"} &middot;{" "}
