@@ -86,6 +86,45 @@ class WorkstreamsAtoETests(unittest.TestCase):
         self.assertTrue((pred_df["samples_used"] == 75000).all())
         self.assertTrue((pred_df["processing_ok"] == True).all())  # noqa: E712
 
+    def test_external_failure_atlas_and_safety_investigation(self) -> None:
+        ext_atlas_path = REPORTS / "external_failure_atlas.json"
+        saf_path = REPORTS / "safety_failure_investigation.json"
+        self.assertTrue(ext_atlas_path.exists(), "reports/external_failure_atlas.json missing")
+        self.assertTrue(saf_path.exists(), "reports/safety_failure_investigation.json missing")
+
+        ext_atlas = json.loads(ext_atlas_path.read_text(encoding="utf-8"))
+        self.assertEqual(ext_atlas["total_missed_genuine_vtac"], 7)
+        self.assertEqual(len(ext_atlas["missed_genuine_vtac_alarms"]), 7)
+        for item in ext_atlas["missed_genuine_vtac_alarms"]:
+            self.assertTrue((CASES_DIR / f"{item['event_id']}.json").exists(), f"Missing VTaC FN case {item['event_id']}")
+
+        saf = json.loads(saf_path.read_text(encoding="utf-8"))
+        self.assertEqual(saf["holdout_noisy_ecg_failure_mechanism"]["total_noisy_holdout_fns"], 26)
+        self.assertEqual(saf["holdout_noisy_ecg_failure_mechanism"]["fns_with_clean_pulsatile_masking_ecg"], 26)
+        self.assertEqual(
+            saf["development_only_mitigation_results"]["dev_ecg_gaussian_noise_30s"]["experimental_v1_3_0"]["fn"],
+            1,
+        )
+
+    def test_challenge_corcue_live_api_endpoint(self) -> None:
+        from fastapi.testclient import TestClient
+        from corcue.api import app
+
+        client = TestClient(app)
+        resp = client.post(
+            "/api/v1/challenge-corcue",
+            json={
+                "record_id": "v133l",
+                "perturbation_mode": "ecg_gaussian_noise_30s",
+                "policy_mode": "experimental_bilateral_v1_3",
+            },
+        )
+        self.assertEqual(resp.status_code, 200)
+        body = resp.json()
+        self.assertEqual(body["execution_mode"], "LIVE_RUNTIME_CPU_INFERENCE")
+        self.assertEqual(body["original"]["response"]["status"], "Corroborating evidence")
+        self.assertEqual(body["perturbed"]["response"]["status"], "Insufficient evidence — manual review")
+
 
 if __name__ == "__main__":
     unittest.main()

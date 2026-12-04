@@ -87,49 +87,6 @@
     "historical_label": 1
   },
   {
-    "record_id": "a142s",
-    "alarm_type": "Asystole",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.7937,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.5755,
-    "channels": [
-      "II",
-      "V",
-      "PLETH",
-      "ABP"
-    ],
-    "pleth_present": true,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 1.0,
-    "best_pulsatile_sqi_10s": 0.37,
-    "historical_label": 1
-  },
-  {
-    "record_id": "a372s",
-    "alarm_type": "Asystole",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Insufficient evidence \u2014 manual review",
-    "final_score": 0.8708,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.7702,
-    "channels": [
-      "II",
-      "V",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.56,
-    "best_pulsatile_sqi_10s": 0.0,
-    "historical_label": 1
-  },
-  {
     "record_id": "a104s",
     "alarm_type": "Asystole",
     "split": "development_short",
@@ -173,6 +130,28 @@
     "historical_label": 0
   },
   {
+    "record_id": "a142s",
+    "alarm_type": "Asystole",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.7937,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.5755,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 1.0,
+    "best_pulsatile_sqi_10s": 0.37,
+    "historical_label": 1
+  },
+  {
     "record_id": "a152s",
     "alarm_type": "Asystole",
     "split": "development_short",
@@ -193,6 +172,49 @@
     "best_ecg_sqi_10s": 0.0,
     "best_pulsatile_sqi_10s": 0.95,
     "historical_label": 0
+  },
+  {
+    "record_id": "a170s",
+    "alarm_type": "Asystole",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.2002,
+    "status_b1": "Discordant evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.2325,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.34,
+    "best_pulsatile_sqi_10s": 0.93,
+    "historical_label": 0
+  },
+  {
+    "record_id": "a372s",
+    "alarm_type": "Asystole",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Insufficient evidence \u2014 manual review",
+    "final_score": 0.8708,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.7702,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.56,
+    "best_pulsatile_sqi_10s": 0.0,
+    "historical_label": 1
   },
   {
     "record_id": "b124s",
@@ -235,6 +257,27 @@
     "best_ecg_sqi_10s": 0.99,
     "best_pulsatile_sqi_10s": 0.97,
     "historical_label": 1
+  },
+  {
+    "record_id": "b184s",
+    "alarm_type": "Bradycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.4915,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.7469,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 1.0,
+    "best_pulsatile_sqi_10s": 0.99,
+    "historical_label": 0
   },
   {
     "record_id": "b286s",
@@ -302,176 +345,6 @@
     "historical_label": 0
   },
   {
-    "record_id": "b184s",
-    "alarm_type": "Bradycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.4915,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.7469,
-    "channels": [
-      "II",
-      "V",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 1.0,
-    "best_pulsatile_sqi_10s": 0.99,
-    "historical_label": 0
-  },
-  {
-    "record_id": "t106s",
-    "alarm_type": "Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.9571,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.9441,
-    "channels": [
-      "II",
-      "III",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.98,
-    "best_pulsatile_sqi_10s": 0.82,
-    "historical_label": 1
-  },
-  {
-    "record_id": "t108s",
-    "alarm_type": "Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.9563,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.884,
-    "channels": [
-      "II",
-      "III",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.96,
-    "best_pulsatile_sqi_10s": 0.81,
-    "historical_label": 1
-  },
-  {
-    "record_id": "t116s",
-    "alarm_type": "Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Discordant evidence \u2014 manual review",
-    "final_score": 0.3313,
-    "status_b1": "Discordant evidence \u2014 manual review",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.4703,
-    "channels": [
-      "I",
-      "MCL",
-      "ABP",
-      "RESP"
-    ],
-    "pleth_present": false,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 0.39,
-    "best_pulsatile_sqi_10s": 1.0,
-    "historical_label": 0
-  },
-  {
-    "record_id": "t496s",
-    "alarm_type": "Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.3777,
-    "status_b1": "Discordant evidence \u2014 manual review",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.4479,
-    "channels": [
-      "II",
-      "V",
-      "ABP"
-    ],
-    "pleth_present": false,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 0.99,
-    "best_pulsatile_sqi_10s": 1.0,
-    "historical_label": 0
-  },
-  {
-    "record_id": "t112s",
-    "alarm_type": "Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.8826,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.7007,
-    "channels": [
-      "II",
-      "V",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.8,
-    "best_pulsatile_sqi_10s": 0.57,
-    "historical_label": 1
-  },
-  {
-    "record_id": "f450s",
-    "alarm_type": "Ventricular_Flutter_Fib",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Insufficient evidence \u2014 manual review",
-    "final_score": 0.7424,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.5764,
-    "channels": [
-      "II",
-      "V",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.73,
-    "best_pulsatile_sqi_10s": 0.0,
-    "historical_label": 1
-  },
-  {
-    "record_id": "f544s",
-    "alarm_type": "Ventricular_Flutter_Fib",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.8092,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.6456,
-    "channels": [
-      "II",
-      "V",
-      "PLETH",
-      "ABP"
-    ],
-    "pleth_present": true,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 0.66,
-    "best_pulsatile_sqi_10s": 0.97,
-    "historical_label": 1
-  },
-  {
     "record_id": "f120s",
     "alarm_type": "Ventricular_Flutter_Fib",
     "split": "development_short",
@@ -534,6 +407,264 @@
     "abp_present": false,
     "best_ecg_sqi_10s": 1.0,
     "best_pulsatile_sqi_10s": 0.99,
+    "historical_label": 0
+  },
+  {
+    "record_id": "f450s",
+    "alarm_type": "Ventricular_Flutter_Fib",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Insufficient evidence \u2014 manual review",
+    "final_score": 0.7424,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.5764,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.73,
+    "best_pulsatile_sqi_10s": 0.0,
+    "historical_label": 1
+  },
+  {
+    "record_id": "f543l",
+    "alarm_type": "Ventricular_Flutter_Fib",
+    "split": "locked_holdout_demo",
+    "demo_category": "failure_atlas_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3032,
+    "status_b1": "Discordant evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3032,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.17,
+    "best_pulsatile_sqi_10s": 1.0,
+    "historical_label": 1
+  },
+  {
+    "record_id": "f544s",
+    "alarm_type": "Ventricular_Flutter_Fib",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.8092,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.6456,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.66,
+    "best_pulsatile_sqi_10s": 0.97,
+    "historical_label": 1
+  },
+  {
+    "record_id": "f545l",
+    "alarm_type": "Ventricular_Flutter_Fib",
+    "split": "locked_holdout_demo",
+    "demo_category": "failure_atlas_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3488,
+    "status_b1": "Discordant evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3488,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.35,
+    "best_pulsatile_sqi_10s": 0.99,
+    "historical_label": 1
+  },
+  {
+    "record_id": "t106s",
+    "alarm_type": "Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.9571,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.9441,
+    "channels": [
+      "II",
+      "III",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.98,
+    "best_pulsatile_sqi_10s": 0.82,
+    "historical_label": 1
+  },
+  {
+    "record_id": "t108s",
+    "alarm_type": "Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.9563,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.884,
+    "channels": [
+      "II",
+      "III",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.96,
+    "best_pulsatile_sqi_10s": 0.81,
+    "historical_label": 1
+  },
+  {
+    "record_id": "t112s",
+    "alarm_type": "Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.8826,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.7007,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.8,
+    "best_pulsatile_sqi_10s": 0.57,
+    "historical_label": 1
+  },
+  {
+    "record_id": "t116s",
+    "alarm_type": "Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3313,
+    "status_b1": "Discordant evidence \u2014 manual review",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.4703,
+    "channels": [
+      "I",
+      "MCL",
+      "ABP",
+      "RESP"
+    ],
+    "pleth_present": false,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.39,
+    "best_pulsatile_sqi_10s": 1.0,
+    "historical_label": 0
+  },
+  {
+    "record_id": "t383l",
+    "alarm_type": "Tachycardia",
+    "split": "locked_holdout_demo",
+    "demo_category": "failure_atlas_tachycardia_fp",
+    "status_final": "Corroborating evidence",
+    "final_score": 0.7413,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.7413,
+    "channels": [
+      "II",
+      "V",
+      "ABP",
+      "RESP"
+    ],
+    "pleth_present": false,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.92,
+    "best_pulsatile_sqi_10s": 1.0,
+    "historical_label": 0
+  },
+  {
+    "record_id": "t496s",
+    "alarm_type": "Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.3777,
+    "status_b1": "Discordant evidence \u2014 manual review",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.4479,
+    "channels": [
+      "II",
+      "V",
+      "ABP"
+    ],
+    "pleth_present": false,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.99,
+    "best_pulsatile_sqi_10s": 1.0,
+    "historical_label": 0
+  },
+  {
+    "record_id": "v100s",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Corroborating evidence",
+    "final_score": 0.4277,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.5307,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "RESP"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.99,
+    "best_pulsatile_sqi_10s": 0.9,
+    "historical_label": 0
+  },
+  {
+    "record_id": "v128s",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "development_short",
+    "demo_category": null,
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.2765,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3246,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.76,
+    "best_pulsatile_sqi_10s": 0.81,
     "historical_label": 0
   },
   {
@@ -624,115 +755,6 @@
     "historical_label": 0
   },
   {
-    "record_id": "v128s",
-    "alarm_type": "Ventricular_Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Discordant evidence \u2014 manual review",
-    "final_score": 0.2765,
-    "status_b1": "Insufficient evidence \u2014 manual review",
-    "status_rf": "Discordant evidence \u2014 manual review",
-    "rf_score": 0.3246,
-    "channels": [
-      "II",
-      "V",
-      "PLETH"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.76,
-    "best_pulsatile_sqi_10s": 0.81,
-    "historical_label": 0
-  },
-  {
-    "record_id": "v100s",
-    "alarm_type": "Ventricular_Tachycardia",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Corroborating evidence",
-    "final_score": 0.4277,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.5307,
-    "channels": [
-      "II",
-      "V",
-      "PLETH",
-      "RESP"
-    ],
-    "pleth_present": true,
-    "abp_present": false,
-    "best_ecg_sqi_10s": 0.99,
-    "best_pulsatile_sqi_10s": 0.9,
-    "historical_label": 0
-  },
-  {
-    "record_id": "a170s",
-    "alarm_type": "Asystole",
-    "split": "development_short",
-    "demo_category": null,
-    "status_final": "Discordant evidence \u2014 manual review",
-    "final_score": 0.2002,
-    "status_b1": "Discordant evidence \u2014 manual review",
-    "status_rf": "Discordant evidence \u2014 manual review",
-    "rf_score": 0.2325,
-    "channels": [
-      "II",
-      "V",
-      "PLETH",
-      "ABP"
-    ],
-    "pleth_present": true,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 0.34,
-    "best_pulsatile_sqi_10s": 0.93,
-    "historical_label": 0
-  },
-  {
-    "record_id": "f543l",
-    "alarm_type": "Ventricular_Flutter_Fib",
-    "split": "locked_holdout_demo",
-    "demo_category": "failure_atlas_fn",
-    "status_final": "Discordant evidence \u2014 manual review",
-    "final_score": 0.3032,
-    "status_b1": "Discordant evidence \u2014 manual review",
-    "status_rf": "Discordant evidence \u2014 manual review",
-    "rf_score": 0.3032,
-    "channels": [
-      "II",
-      "V",
-      "PLETH",
-      "ABP"
-    ],
-    "pleth_present": true,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 0.17,
-    "best_pulsatile_sqi_10s": 1.0,
-    "historical_label": 1
-  },
-  {
-    "record_id": "f545l",
-    "alarm_type": "Ventricular_Flutter_Fib",
-    "split": "locked_holdout_demo",
-    "demo_category": "failure_atlas_fn",
-    "status_final": "Discordant evidence \u2014 manual review",
-    "final_score": 0.3488,
-    "status_b1": "Discordant evidence \u2014 manual review",
-    "status_rf": "Discordant evidence \u2014 manual review",
-    "rf_score": 0.3488,
-    "channels": [
-      "II",
-      "V",
-      "PLETH",
-      "ABP"
-    ],
-    "pleth_present": true,
-    "abp_present": true,
-    "best_ecg_sqi_10s": 0.35,
-    "best_pulsatile_sqi_10s": 0.99,
-    "historical_label": 1
-  },
-  {
     "record_id": "v815l",
     "alarm_type": "Ventricular_Tachycardia",
     "split": "locked_holdout_demo",
@@ -755,25 +777,155 @@
     "historical_label": 1
   },
   {
-    "record_id": "t383l",
-    "alarm_type": "Tachycardia",
-    "split": "locked_holdout_demo",
-    "demo_category": "failure_atlas_tachycardia_fp",
-    "status_final": "Corroborating evidence",
-    "final_score": 0.7413,
-    "status_b1": "Corroborating evidence",
-    "status_rf": "Corroborating evidence",
-    "rf_score": 0.7413,
+    "record_id": "0fec9e_0108",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3602,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3602,
     "channels": [
       "II",
       "V",
-      "ABP",
-      "RESP"
+      "PLETH",
+      "ABP"
     ],
-    "pleth_present": false,
+    "pleth_present": true,
     "abp_present": true,
-    "best_ecg_sqi_10s": 0.92,
-    "best_pulsatile_sqi_10s": 1.0,
-    "historical_label": 0
+    "best_ecg_sqi_10s": 0.588,
+    "best_pulsatile_sqi_10s": 0.771,
+    "historical_label": 1
+  },
+  {
+    "record_id": "10edeb_0036",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3277,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3277,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.995,
+    "best_pulsatile_sqi_10s": 0.995,
+    "historical_label": 1
+  },
+  {
+    "record_id": "2b2388_0079",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3467,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3467,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.678,
+    "best_pulsatile_sqi_10s": 0.889,
+    "historical_label": 1
+  },
+  {
+    "record_id": "3a2e14_0670",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3553,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3553,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.659,
+    "best_pulsatile_sqi_10s": 0.99,
+    "historical_label": 1
+  },
+  {
+    "record_id": "5934e6_0528",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3596,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3596,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.991,
+    "best_pulsatile_sqi_10s": 0.986,
+    "historical_label": 1
+  },
+  {
+    "record_id": "80742f_2076",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3659,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3659,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.65,
+    "best_pulsatile_sqi_10s": 0.988,
+    "historical_label": 1
+  },
+  {
+    "record_id": "888e8a_0127",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "external_vtac_test",
+    "demo_category": "external_vtac_fn",
+    "status_final": "Discordant evidence \u2014 manual review",
+    "final_score": 0.3678,
+    "status_b1": "Insufficient evidence \u2014 manual review",
+    "status_rf": "Discordant evidence \u2014 manual review",
+    "rf_score": 0.3678,
+    "channels": [
+      "II",
+      "V",
+      "PLETH"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.799,
+    "best_pulsatile_sqi_10s": 0.973,
+    "historical_label": 1
   }
 ]

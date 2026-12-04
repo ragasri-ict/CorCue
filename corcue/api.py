@@ -11,17 +11,21 @@ Provides:
 
 from __future__ import annotations
 
+from collections import defaultdict, deque
 import csv
 import json
+import os
 from pathlib import Path
 import re
-from typing import Any
+import time
+from typing import Any, Literal
 
 import joblib
 import numpy as np
 import pandas as pd
 import wfdb
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -33,6 +37,8 @@ from corcue.contract import (
     VerificationResponse,
 )
 from corcue.display_metrics import compute_per_channel_assessments
+from corcue.experimental_policy import apply_experimental_policy
+from corcue.perturbations import PERTURBATION_META, apply_synthetic_perturbation
 from corcue.policy import apply_hybrid_policy
 from corcue.signals import PRE_ALARM_SECONDS, extract_features_from_array
 
@@ -62,9 +68,35 @@ app = FastAPI(
     description="Research prototype for secondary ICU arrhythmia alarm evidence review. Never suppresses alarms.",
 )
 
+_cors_origins_raw = os.environ.get("CORCUE_CORS_ORIGINS", "").strip()
+if _cors_origins_raw:
+    _origins = [o.strip() for o in _cors_origins_raw.split(",") if o.strip()]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_origins,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type"],
+    )
+
+_RATE_LIMIT_PER_MIN = int(os.environ.get("CORCUE_RATE_LIMIT_PER_MIN", "60"))
+_RATE_WINDOW: dict[str, deque[float]] = defaultdict(deque)
+
 
 @app.middleware("http")
-async def limit_request_size(request: Request, call_next):
+async def enforce_bounds_and_rate_limit(request: Request, call_next):
+    if request.method == "POST" and _RATE_LIMIT_PER_MIN > 0:
+        client_host = request.client.host if request.client else "local"
+        now = time.monotonic()
+        q = _RATE_WINDOW[client_host]
+        while q and (now - q[0]) > 60.0:
+            q.popleft()
+        if len(q) >= _RATE_LIMIT_PER_MIN:
+            return JSONResponse(
+                status_code=429,
+                content={"detail": f"Inference rate limit exceeded ({_RATE_LIMIT_PER_MIN} requests / 60s)."},
+            )
+        q.append(now)
+
     content_length = request.headers.get("content-length")
     if content_length is not None:
         try:
@@ -94,6 +126,22 @@ class VerifyAlarmRequest(BaseModel):
 
 class VerifyRecordedCaseRequest(BaseModel):
     record_id: str
+
+
+class ChallengeCorcueRequest(BaseModel):
+    record_id: str
+    perturbation_mode: Literal[
+        "clean",
+        "ppg_removed",
+        "abp_removed",
+        "all_pulsatile_removed",
+        "primary_ecg_lead_removed",
+        "ecg_gaussian_noise_30s",
+        "ecg_adc_clipping_15s",
+        "pulsatile_flatline_onset_10s",
+        "nan_burst_dropout_20pct_15s",
+    ]
+    policy_mode: Literal["frozen_v1_2_0", "experimental_bilateral_v1_3"] = "frozen_v1_2_0"
 
 
 _MODEL_BUNDLE: dict[str, Any] = {}
@@ -131,6 +179,7 @@ def _run_frozen_inference(
     units: list[str],
     fs: float,
     extra_warnings: list[str] | None = None,
+    use_experimental_policy: bool = False,
 ) -> dict[str, Any]:
     bundle = _get_bundle()
     cfg = bundle["config"]
@@ -155,7 +204,10 @@ def _run_frozen_inference(
 
     prob = float(pipe.predict_proba(X_row)[:, 1][0])
     threshold = float(cfg["decision_policy"]["frozen_probability_threshold"])
-    decision = apply_hybrid_policy(row_dict, prob, threshold, enable_quality_gate=True)
+    if use_experimental_policy:
+        decision = apply_experimental_policy(row_dict, prob, threshold)
+    else:
+        decision = apply_hybrid_policy(row_dict, prob, threshold, enable_quality_gate=True)
 
     assessments = compute_per_channel_assessments(sig_matrix, sig_names, units, fs)
     evidence = PhysiologicalEvidenceSummary(
@@ -356,3 +408,97 @@ def verify_alarm(req: VerifyAlarmRequest) -> dict[str, Any]:
         units=[ch.unit.strip() for ch in req.channels],
         fs=EXPECTED_FS_HZ,
     )
+
+
+@app.post("/api/v1/challenge-corcue")
+def challenge_corcue(req: ChallengeCorcueRequest) -> dict[str, Any]:
+    """Run live 300s (75,000-sample) baseline + in-memory corrupted Challenge CorCue inference."""
+    rec_id = req.record_id.strip()
+    if not RECORD_ID_PATTERN.match(rec_id):
+        raise HTTPException(status_code=422, detail="Invalid record_id format.")
+
+    manifests = _get_manifest_index()
+    meta = manifests.get(rec_id)
+    if meta is None:
+        raise HTTPException(status_code=404, detail=f"record_id {rec_id!r} not found in frozen manifests.")
+
+    hea_path = RAW_DIR / f"{rec_id}.hea"
+    if not hea_path.exists():
+        raise HTTPException(
+            status_code=503,
+            detail="Full local PhysioNet recordings (data/raw/training) are not present on this host.",
+        )
+
+    t0 = time.perf_counter()
+    rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
+    fs = float(rec.fs)
+    max_samples = min(EXPECTED_PRE_ALARM_SAMPLES, int(rec.sig_len))
+    if abs(fs - EXPECTED_FS_HZ) > 1e-6 or max_samples < EXPECTED_PRE_ALARM_SAMPLES:
+        raise HTTPException(status_code=422, detail="Record does not meet 250 Hz / 300.0s protocol.")
+
+    sig_pre = np.asarray(rec.p_signal[:max_samples, :], dtype=float)
+    orig_names = list(rec.sig_name)
+    orig_units = list(rec.units)
+    use_exp = req.policy_mode == "experimental_bilateral_v1_3"
+
+    orig_resp = _run_frozen_inference(
+        record_id=rec_id,
+        alarm_type=meta["alarm_type"],  # type: ignore[arg-type]
+        sig_matrix=sig_pre,
+        sig_names=orig_names,
+        units=orig_units,
+        fs=fs,
+        extra_warnings=["Live runtime clean 75,000-sample baseline."],
+        use_experimental_policy=use_exp,
+    )
+
+    sig_mod, mod_names, mod_units = apply_synthetic_perturbation(
+        sig_pre, orig_names, orig_units, fs, req.perturbation_mode, seed=1337
+    )
+    mod_resp = _run_frozen_inference(
+        record_id=rec_id,
+        alarm_type=meta["alarm_type"],  # type: ignore[arg-type]
+        sig_matrix=sig_mod,
+        sig_names=mod_names,
+        units=mod_units,
+        fs=fs,
+        extra_warnings=[
+            f"Live runtime synthetic perturbation ({req.perturbation_mode}) executed on full 75,000 samples.",
+            f"Policy mode: {req.policy_mode}.",
+        ],
+        use_experimental_policy=use_exp,
+    )
+
+    n30 = int(round(30.0 * fs))
+    def _channels_30s(mat: np.ndarray, chs: list[str]) -> list[dict[str, Any]]:
+        out = []
+        for ci, cn in enumerate(chs):
+            if cn.upper() == "RESP":
+                continue
+            arr = mat[-n30:, ci]
+            out.append({"name": cn, "samples": [None if not np.isfinite(v) else round(float(v), 4) for v in arr]})
+        return out
+
+    title, desc = PERTURBATION_META[req.perturbation_mode]
+    return {
+        "execution_mode": "LIVE_RUNTIME_CPU_INFERENCE",
+        "runtime_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        "record_id": rec_id,
+        "alarm_type": meta["alarm_type"],
+        "historical_label": int(meta["label"]),
+        "policy_mode": req.policy_mode,
+        "perturbation_mode": req.perturbation_mode,
+        "perturbation_title": title,
+        "perturbation_description": desc,
+        "fs": fs,
+        "window_start_sec": 270.0,
+        "window_end_sec": 300.0,
+        "original": {
+            "response": orig_resp,
+            "channels_30s": _channels_30s(sig_pre, orig_names),
+        },
+        "perturbed": {
+            "response": mod_resp,
+            "channels_30s": _channels_30s(sig_mod, mod_names),
+        },
+    }

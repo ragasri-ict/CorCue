@@ -10,6 +10,7 @@ interactive Original vs Corrupted comparison artifacts for the UI.
 
 from __future__ import annotations
 
+import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
 from math import sqrt
@@ -26,6 +27,9 @@ import wfdb
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from corcue.display_metrics import compute_per_channel_assessments
+from corcue.experimental_policy import apply_experimental_policy
+from corcue.perturbations import ECG_NAMES, PERTURBATIONS, apply_synthetic_perturbation
 from corcue.policy import apply_hybrid_policy
 from corcue.signals import PRE_ALARM_SECONDS, extract_features_from_array
 
@@ -36,22 +40,8 @@ FINAL_DIR = ROOT / "models" / "final_corcue_v1"
 REPORTS_DIR = ROOT / "reports"
 FRONTEND_DATA_DIR = ROOT / "frontend" / "public" / "data"
 
-ECG_NAMES = {"I", "II", "III", "AVR", "AVL", "AVF", "V", "V1", "V2", "V3", "V4", "V5", "V6", "MCL"}
-
-PERTURBATIONS = [
-    ("clean", "Clean Pre-Alarm Recording (Reference)", "Unperturbed [0, 300)s holdout waveforms"),
-    ("ppg_removed", "PPG (PLETH) Channel Removed", "Explicitly removes photoplethysmography channel"),
-    ("abp_removed", "ABP Channel Removed", "Explicitly removes arterial blood pressure channel"),
-    ("all_pulsatile_removed", "All Pulsatile Channels Removed (ECG-Only)", "Drops both PLETH and ABP across all 375 episodes"),
-    ("primary_ecg_lead_removed", "Primary ECG Lead Lost", "Drops first ECG lead (flatlines onset if single-lead)"),
-    ("ecg_gaussian_noise_30s", "ECG Sensor Noise (sigma=0.35 mV, [270–300]s)", "Additive Gaussian motion/EMG noise on all ECG leads"),
-    ("ecg_adc_clipping_15s", "ECG Rail Clipping (+/-0.30 mV, [285–300]s)", "Simulates amplifier saturation prior to alarm onset"),
-    ("pulsatile_flatline_onset_10s", "Pulsatile Sensor Detachment ([290–300]s Flatline)", "Flatlines PLETH and ABP during EC13 onset window"),
-    ("nan_burst_dropout_20pct_15s", "20% Telemetry Burst NaN Dropout ([285–300]s)", "Deterministic random missing sample bursts across active channels"),
-]
-
-SHOWCASE_IDS = {"v579l", "v179l", "a161l", "v221l"}
-SHOWCASE_MODES = {"clean", "all_pulsatile_removed", "ecg_gaussian_noise_30s", "pulsatile_flatline_onset_10s", "ecg_adc_clipping_15s"}
+SHOWCASE_IDS = {"v579l", "v179l", "a161l", "v221l", "v133l", "b659l"}
+SHOWCASE_MODES = {m for m, _, _ in PERTURBATIONS}
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
@@ -64,66 +54,8 @@ def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
     return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
 
 
-def _apply_perturbation(
-    sig: np.ndarray, names: list[str], fs: float, mode: str, seed: int
-) -> tuple[np.ndarray, list[str]]:
-    x = sig.copy()
-    nm = list(names)
-    rng = np.random.default_rng(seed)
-
-    if mode == "clean":
-        return x, nm
-    if mode == "ppg_removed":
-        keep = [i for i, c in enumerate(nm) if c.upper() != "PLETH"]
-        return x[:, keep], [nm[i] for i in keep]
-    if mode == "abp_removed":
-        keep = [i for i, c in enumerate(nm) if c.upper() != "ABP"]
-        return x[:, keep], [nm[i] for i in keep]
-    if mode == "all_pulsatile_removed":
-        keep = [i for i, c in enumerate(nm) if c.upper() not in ("PLETH", "ABP")]
-        return x[:, keep], [nm[i] for i in keep]
-    if mode == "primary_ecg_lead_removed":
-        ecg_idxs = [i for i, c in enumerate(nm) if c.upper() in ECG_NAMES]
-        if len(ecg_idxs) > 1:
-            drop_i = ecg_idxs[0]
-            keep = [i for i in range(len(nm)) if i != drop_i]
-            return x[:, keep], [nm[i] for i in keep]
-        if ecg_idxs:
-            x[-int(round(10.0 * fs)):, ecg_idxs[0]] = 0.0
-        return x, nm
-    if mode == "ecg_gaussian_noise_30s":
-        n30 = int(round(30.0 * fs))
-        for i, c in enumerate(nm):
-            if c.upper() in ECG_NAMES:
-                x[-n30:, i] = x[-n30:, i] + rng.normal(0.0, 0.35, size=n30)
-        return x, nm
-    if mode == "ecg_adc_clipping_15s":
-        n15 = int(round(15.0 * fs))
-        for i, c in enumerate(nm):
-            if c.upper() in ECG_NAMES:
-                seg = x[-n15:, i]
-                med = float(np.nanmedian(seg)) if np.isfinite(seg).any() else 0.0
-                x[-n15:, i] = np.clip(seg, med - 0.30, med + 0.30)
-        return x, nm
-    if mode == "pulsatile_flatline_onset_10s":
-        n10 = int(round(10.0 * fs))
-        for i, c in enumerate(nm):
-            if c.upper() in ("PLETH", "ABP"):
-                val = float(np.nanmedian(x[-n10:, i])) if np.isfinite(x[-n10:, i]).any() else 0.0
-                x[-n10:, i] = val
-        return x, nm
-    if mode == "nan_burst_dropout_20pct_15s":
-        n15 = int(round(15.0 * fs))
-        for i, c in enumerate(nm):
-            if c.upper() != "RESP":
-                mask = rng.random(n15) < 0.20
-                x[-n15:, i][mask] = np.nan
-        return x, nm
-    raise ValueError(f"Unknown perturbation mode: {mode}")
-
-
-def _run_scenario(args: tuple[str, str, str]) -> tuple[dict, dict]:
-    mode, title, desc = args
+def _run_scenario(task: tuple[str, str, str], showcase_only: bool = False) -> tuple[dict, dict]:
+    mode, title, desc = task
     cfg = json.loads((FINAL_DIR / "model_config.json").read_text(encoding="utf-8"))
     pipe = joblib.load(FINAL_DIR / "model_pipeline.joblib")
     threshold = float(cfg["decision_policy"]["frozen_probability_threshold"])
@@ -144,13 +76,17 @@ def _run_scenario(args: tuple[str, str, str]) -> tuple[dict, dict]:
 
     for idx, row in manifest.iterrows():
         rec_id = str(row["record_id"])
+        if showcase_only and rec_id not in SHOWCASE_IDS:
+            continue
         alarm_type = str(row["alarm_type"])
         yt = int(row["label"])
         rec = wfdb.rdrecord(str(RAW_DIR / rec_id))
         fs = float(rec.fs)
         max_samples = min(int(round(PRE_ALARM_SECONDS * fs)), int(rec.sig_len))
         sig_pre = np.asarray(rec.p_signal[:max_samples, :], dtype=float)
-        sig_p, names_p = _apply_perturbation(sig_pre, list(rec.sig_name), fs, mode, seed=1000 + int(idx))
+        sig_p, names_p, units_p = apply_synthetic_perturbation(
+            sig_pre, list(rec.sig_name), list(rec.units), fs, mode, seed=1000 + int(idx)
+        )
 
         rf = extract_features_from_array(sig_p, names_p, fs, rec_id, alarm_type)
         d = rf.to_dict()
@@ -161,29 +97,43 @@ def _run_scenario(args: tuple[str, str, str]) -> tuple[dict, dict]:
         clean_statuses.append(str(ref_df.loc[rec_id, "final_status"]))
 
         if rec_id in SHOWCASE_IDS and mode in SHOWCASE_MODES:
-            n60 = int(round(60.0 * fs))
+            n30 = int(round(30.0 * fs))
             ch_snippets = []
             for ci, cname in enumerate(names_p):
                 if cname.upper() == "RESP":
                     continue
-                arr = sig_p[-n60:, ci]
+                arr = sig_p[-n30:, ci]
                 ch_snippets.append(
                     {"name": cname, "samples": [None if not np.isfinite(v) else round(float(v), 4) for v in arr]}
                 )
+            assessments = compute_per_channel_assessments(sig_p, names_p, units_p, fs)
             showcase_local[rec_id] = {
                 "record_id": rec_id,
                 "alarm_type": alarm_type,
                 "historical_label": yt,
                 "fs": fs,
-                "window_start_sec": 240.0,
+                "window_start_sec": 270.0,
                 "window_end_sec": 300.0,
                 "condition_data": {
                     "title": title,
                     "description": desc,
                     "channels": ch_snippets,
+                    "channel_assessments": [
+                        {
+                            "channel_name": a.channel_name,
+                            "sqi_10s": a.sqi_10s,
+                            "rate_10s_bpm": a.rate_10s_bpm,
+                            "max_pause_10s_sec": a.max_pause_10s_sec,
+                        }
+                        for a in assessments
+                    ],
                     "sig_len": int(sig_p.shape[0]),
                     "best_ecg_sqi_10s": d.get("best_ecg_sqi_10s"),
+                    "best_ecg_sqi_30s": d.get("best_ecg_sqi_30s"),
+                    "best_pulsatile_source": d.get("best_pulsatile_source"),
                     "best_pulsatile_sqi_10s": d.get("best_pulsatile_sqi_10s"),
+                    "best_ecg_rate_10s_bpm": d.get("best_ecg_rate_10s_bpm"),
+                    "best_pulsatile_rate_10s_bpm": d.get("best_pulsatile_rate_10s_bpm"),
                 },
                 "rf_idx": len(rfs) - 1,
             }
@@ -199,7 +149,8 @@ def _run_scenario(args: tuple[str, str, str]) -> tuple[dict, dict]:
     for i in range(len(labels)):
         prob = float(probs[i])
         dec = apply_hybrid_policy(rfs[i], prob, threshold, enable_quality_gate=True)
-        decisions.append((dec, prob))
+        dec_exp = apply_experimental_policy(rfs[i], prob, threshold)
+        decisions.append((dec, dec_exp, prob))
         yt = labels[i]
         yp = dec.binary_for_eval
         if yt == 1 and yp == 1:
@@ -220,11 +171,17 @@ def _run_scenario(args: tuple[str, str, str]) -> tuple[dict, dict]:
             high_conf_err += 1
 
     for rec_id, obj in showcase_local.items():
-        dec, prob = decisions[obj["rf_idx"]]
+        dec, dec_exp, prob = decisions[obj["rf_idx"]]
         obj["condition_data"]["status"] = dec.status
         obj["condition_data"]["corroboration_score"] = round(prob, 4)
         obj["condition_data"]["abstained"] = not bool(dec.evidence_sufficient)
         obj["condition_data"]["rationale"] = dec.rationale
+        obj["condition_data"]["experimental_policy"] = {
+            "policy_id": "experimental_bilateral_v1_3",
+            "status": dec_exp.status,
+            "abstained": not bool(dec_exp.evidence_sufficient),
+            "rationale": dec_exp.rationale,
+        }
         del obj["rf_idx"]
 
     n_true = tp + fn
@@ -252,16 +209,26 @@ def _run_scenario(args: tuple[str, str, str]) -> tuple[dict, dict]:
     return metrics, showcase_local
 
 
+def _run_showcase_task(task: tuple[str, str, str]) -> tuple[dict, dict]:
+    return _run_scenario(task, showcase_only=True)
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--showcase-only", action="store_true", help="Rebuild only frontend showcase cases cleanly in <15s")
+    args = parser.parse_args()
+
     t0 = time.perf_counter()
     cfg = json.loads((FINAL_DIR / "model_config.json").read_text(encoding="utf-8"))
     workers = min(4, max(2, os.cpu_count() or 4))
-    print(f"Running {len(PERTURBATIONS)} resilience stress scenarios with {workers} workers...")
+    mode_label = "showcase-only" if args.showcase_only else "full 375-holdout"
+    print(f"Running {len(PERTURBATIONS)} resilience stress scenarios ({mode_label}) with {workers} workers...")
 
     scenarios = []
     showcase_out: dict[str, dict] = {}
+    worker_fn = _run_showcase_task if args.showcase_only else _run_scenario
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        for (mode, _, _), (metrics, showcase_local) in zip(PERTURBATIONS, ex.map(_run_scenario, PERTURBATIONS)):
+        for (mode, _, _), (metrics, showcase_local) in zip(PERTURBATIONS, ex.map(worker_fn, PERTURBATIONS)):
             scenarios.append(metrics)
             for rec_id, sdata in showcase_local.items():
                 base = showcase_out.setdefault(
@@ -278,23 +245,26 @@ def main() -> int:
                     },
                 )
                 base["conditions"][mode] = sdata["condition_data"]
-            print(
-                f"  {mode:30s} Sens={metrics['sensitivity']:.4f} Spec={metrics['specificity']:.4f} "
-                f"FN={metrics['fn']} Abst={metrics['abstentions']} Flip={metrics['decisions_changed_vs_clean']} HighConf={metrics['high_confidence_errors']}"
-            )
+            if not args.showcase_only:
+                print(
+                    f"  {mode:30s} Sens={metrics['sensitivity']:.4f} Spec={metrics['specificity']:.4f} "
+                    f"FN={metrics['fn']} Abst={metrics['abstentions']} Flip={metrics['decisions_changed_vs_clean']} HighConf={metrics['high_confidence_errors']}"
+                )
 
-    out_report = {
-        "study_type": "Synthetic Signal Resilience Stress Benchmark (In-Memory on Locked Holdout *l, n=375)",
-        "model_id": cfg["model_id"],
-        "threshold": float(cfg["decision_policy"]["frozen_probability_threshold"]),
-        "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "elapsed_sec": round(time.perf_counter() - t0, 2),
-        "disclosure": "Synthetic perturbations applied strictly in memory; original PhysioNet WFDB recordings untouched.",
-        "scenarios": scenarios,
-    }
-    (REPORTS_DIR / "signal_resilience.json").write_text(json.dumps(out_report, indent=2), encoding="utf-8")
+    if not args.showcase_only:
+        out_report = {
+            "study_type": "Synthetic Signal Resilience Stress Benchmark (In-Memory on Locked Holdout *l, n=375)",
+            "model_id": cfg["model_id"],
+            "threshold": float(cfg["decision_policy"]["frozen_probability_threshold"]),
+            "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "elapsed_sec": round(time.perf_counter() - t0, 2),
+            "disclosure": "Synthetic perturbations applied strictly in memory; original PhysioNet WFDB recordings untouched.",
+            "scenarios": scenarios,
+        }
+        (REPORTS_DIR / "signal_resilience.json").write_text(json.dumps(out_report, indent=2), encoding="utf-8")
+
     (FRONTEND_DATA_DIR / "resilience_cases.json").write_text(json.dumps(showcase_out), encoding="utf-8")
-    print(f"Completed resilience suite in {out_report['elapsed_sec']}s")
+    print(f"Completed resilience suite ({mode_label}) in {round(time.perf_counter() - t0, 2)}s")
     return 0
 
 

@@ -141,7 +141,35 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.wait_for_timeout(250)
         checks["functional_tests"]["keyboard_next_record"] = page.locator(".case-id-large").inner_text()
 
-        # 6. Evidence Lab checks & navigation from Failure Atlas back to Workspace
+        # 6. Challenge CorCue interactive research laboratory (Live API + Experimental Gate + Mobile)
+        page.locator(".mode-tab", has_text="Challenge CorCue").click()
+        page.wait_for_selector(".challenge-title", timeout=10000)
+        page.wait_for_selector(".ch-wave-grid canvas", timeout=8000)
+        page.wait_for_timeout(350)
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_1440x900.png"))
+
+        live_ch_btn = page.locator("button", has_text="Run Live Runtime CPU Inference")
+        if live_ch_btn.count() > 0 and not live_ch_btn.first.is_disabled():
+            live_ch_btn.first.click()
+            page.wait_for_selector(".prov-live", timeout=15000)
+            checks["functional_tests"]["challenge_corcue_live_runtime"] = page.locator(".prov-live").inner_text()
+
+        exp_btn = page.locator(".ch-pol-btn", has_text="Experimental Bilateral")
+        if exp_btn.count() > 0:
+            exp_btn.first.click()
+            page.wait_for_timeout(250)
+            checks["functional_tests"]["challenge_corcue_exp_verdict"] = page.locator(".ch-delta-val").nth(1).inner_text()
+            page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_exp_1440x900.png"))
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(250)
+        checks["viewports"]["challenge_corcue_mobile_390x844"] = page.evaluate(
+            "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_mobile.png"))
+        page.set_viewport_size({"width": 1440, "height": 900})
+
+        # 7. Evidence Lab checks & navigation from Failure Atlas back to Workspace
         page.locator(".mode-tab", has_text="Evidence Lab").click()
         page.wait_for_selector(".lab-title", timeout=10000)
         page.wait_for_timeout(400)

@@ -85,7 +85,13 @@ export function EvidenceInspector({
         <section className="inspector-section alarm-origin-box">
           <div className="section-heading">
             <span>Original Monitor Alarm</span>
-            <span className="mono">{isHoldoutDemo ? "Holdout Example" : "Dev Replay"}</span>
+            <span className="mono">
+              {caseData.split === "external_vtac_test"
+                ? "External VTaC Test"
+                : isHoldoutDemo
+                  ? "Holdout Example"
+                  : "Dev Replay"}
+            </span>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
             <strong style={{ color: "var(--state-discordant-fg)", fontSize: 13.5 }}>
@@ -323,7 +329,11 @@ export function EvidenceInspector({
               v{prov.protocol_version} / v{prov.feature_schema_version}
             </span>
             <span className="kv-label">Data source &amp; license</span>
-            <span className="kv-val">PhysioNet 2015 · ODC-By v1.0</span>
+            <span className="kv-val">
+              {caseData.split === "external_vtac_test"
+                ? "PhysioNet VTaC v1.1 · CC BY-SA 4.0"
+                : "PhysioNet 2015 · ODC-By v1.0"}
+            </span>
           </div>
           {caseData.dataset_attribution && (
             <div className="helper-note">{caseData.dataset_attribution}</div>
@@ -332,7 +342,7 @@ export function EvidenceInspector({
           <details className="historical-disclosure">
             <summary>4. Historical Ground Truth (Retrospective Audit Label)</summary>
             <div style={{ paddingTop: 5 }} className="mono">
-              {caseData.historical_adjudication.label_text}
+              {caseData.historical_adjudication?.label_text ?? "Adjudication metadata unavailable"}
             </div>
           </details>
         </section>

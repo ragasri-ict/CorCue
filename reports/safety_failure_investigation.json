@@ -1,0 +1,297 @@
+{
+  "generated_at_utc": "2026-12-04T18:47:15Z",
+  "elapsed_sec": 194.58,
+  "frozen_model_id": "corcue-hybrid-rf-v1.2.0",
+  "frozen_threshold": 0.3736,
+  "experimental_policy_id": "corcue-experimental-bilateral-gate-v1.3.0-exp",
+  "governance_notice": "Experimental mitigation v1.3.0-exp is strictly separated from frozen v1.2.0 (`corcue/policy.py`). Thresholds were selected solely on Development (*s, n=375). Holdout (*l) and VTaC runs below are POST-HOC EXPLORATORY ANALYSES ONLY \u2014 NOT independent prospective validation.",
+  "root_cause_code_location": "corcue/policy.py::assess_evidence_sufficiency (lines 72-99)",
+  "root_cause_summary": "Every insufficient-evidence abstention branch in frozen assess_evidence_sufficiency() checks `usable_puls_10 == 0`. Whenever a clean pulsatile channel exists (`usable_puls_10 >= 1`), ECG SQI collapse goes un-gated, letting unusable ECG be misread as discordance.",
+  "holdout_noisy_ecg_failure_mechanism": {
+    "total_noisy_holdout_fns": 26,
+    "fns_with_clean_pulsatile_masking_ecg": 26,
+    "by_alarm_type": {
+      "Ventricular_Tachycardia": 21,
+      "Ventricular_Flutter_Fib": 3,
+      "Asystole": 1,
+      "Bradycardia": 1
+    },
+    "noisy_holdout_fn_median_ecg_sqi_10s": 0.337,
+    "noisy_holdout_fn_median_puls_sqi_10s": 0.99,
+    "rescued_by_experimental_gate_post_hoc": 14,
+    "sample_fn_cases": [
+      {
+        "record_id": "a203l",
+        "alarm_type": "Asystole",
+        "label": 1,
+        "rf_prob": 0.3272,
+        "best_ecg_sqi_10s": 0.05425486112724782,
+        "best_ecg_sqi_30s": 0.1576323704143005,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.996822171056122,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "b659l",
+        "alarm_type": "Bradycardia",
+        "label": 1,
+        "rf_prob": 0.3619,
+        "best_ecg_sqi_10s": 0.21866100911530037,
+        "best_ecg_sqi_30s": 0.22118542931650642,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 2,
+        "best_pulsatile_sqi_10s": 0.7525138916500793,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "f543l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "label": 1,
+        "rf_prob": 0.348,
+        "best_ecg_sqi_10s": 0.3494346653598585,
+        "best_ecg_sqi_30s": 0.3588491418546389,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9984480751349851,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "f545l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "label": 1,
+        "rf_prob": 0.2907,
+        "best_ecg_sqi_10s": 0.12450839856949301,
+        "best_ecg_sqi_30s": 0.09061013181838544,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9938069176702425,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "f697l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "label": 1,
+        "rf_prob": 0.3697,
+        "best_ecg_sqi_10s": 0.11329660560541703,
+        "best_ecg_sqi_30s": 0.1835936838212546,
+        "best_ecg_flatline_10s": 0.024800000000000044,
+        "usable_pulsatile_10s_count": 2,
+        "best_pulsatile_sqi_10s": 0.9795875542803149,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "v131l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "label": 1,
+        "rf_prob": 0.3373,
+        "best_ecg_sqi_10s": 0.41022353576869086,
+        "best_ecg_sqi_30s": 0.6480661999942219,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9907984873009469,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 0,
+        "exp_status": "Discordant evidence \u2014 manual review"
+      },
+      {
+        "record_id": "v133l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "label": 1,
+        "rf_prob": 0.3314,
+        "best_ecg_sqi_10s": 0.28587801692610726,
+        "best_ecg_sqi_30s": 0.21510230197922448,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9421083218364047,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "v159l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "label": 1,
+        "rf_prob": 0.3413,
+        "best_ecg_sqi_10s": 0.6690613248504196,
+        "best_ecg_sqi_30s": 0.36643622574991275,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9981428787553137,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 0,
+        "exp_status": "Discordant evidence \u2014 manual review"
+      },
+      {
+        "record_id": "v197l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "label": 1,
+        "rf_prob": 0.3223,
+        "best_ecg_sqi_10s": 0.1489832637613233,
+        "best_ecg_sqi_30s": 0.11727927037950536,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9977454398457117,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 1,
+        "exp_status": "Insufficient evidence \u2014 manual review"
+      },
+      {
+        "record_id": "v199l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "label": 1,
+        "rf_prob": 0.2764,
+        "best_ecg_sqi_10s": 0.6373423808115917,
+        "best_ecg_sqi_30s": 0.6854897442869206,
+        "best_ecg_flatline_10s": 0.0,
+        "usable_pulsatile_10s_count": 1,
+        "best_pulsatile_sqi_10s": 0.9960367941149203,
+        "frozen_pred": 0,
+        "frozen_status": "Discordant evidence \u2014 manual review",
+        "exp_pred": 0,
+        "exp_status": "Discordant evidence \u2014 manual review"
+      }
+    ]
+  },
+  "development_only_mitigation_results": {
+    "dev_clean": {
+      "frozen_v1_2_0": {
+        "episodes": 375,
+        "tp": 153,
+        "fp": 81,
+        "tn": 141,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.6351,
+        "challenge_2015_score": 0.784,
+        "abstentions": 17,
+        "abstention_rate": 0.0453
+      },
+      "experimental_v1_3_0": {
+        "episodes": 375,
+        "tp": 153,
+        "fp": 97,
+        "tn": 125,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.5631,
+        "challenge_2015_score": 0.7413,
+        "abstentions": 38,
+        "abstention_rate": 0.1013
+      }
+    },
+    "dev_ecg_gaussian_noise_30s": {
+      "frozen_v1_2_0": {
+        "episodes": 375,
+        "tp": 140,
+        "fp": 43,
+        "tn": 179,
+        "fn": 13,
+        "sensitivity": 0.915,
+        "specificity": 0.8063,
+        "challenge_2015_score": 0.7471,
+        "abstentions": 17,
+        "abstention_rate": 0.0453
+      },
+      "experimental_v1_3_0": {
+        "episodes": 375,
+        "tp": 152,
+        "fp": 155,
+        "tn": 67,
+        "fn": 1,
+        "sensitivity": 0.9935,
+        "specificity": 0.3018,
+        "challenge_2015_score": 0.5778,
+        "abstentions": 233,
+        "abstention_rate": 0.6213
+      }
+    }
+  },
+  "post_hoc_exploratory_only_NOT_independent_validation": {
+    "holdout_clean": {
+      "frozen_v1_2_0": {
+        "episodes": 375,
+        "tp": 137,
+        "fp": 116,
+        "tn": 118,
+        "fn": 4,
+        "sensitivity": 0.9716,
+        "specificity": 0.5043,
+        "challenge_2015_score": 0.6522,
+        "abstentions": 12,
+        "abstention_rate": 0.032
+      },
+      "experimental_v1_3_0": {
+        "episodes": 375,
+        "tp": 139,
+        "fp": 138,
+        "tn": 96,
+        "fn": 2,
+        "sensitivity": 0.9858,
+        "specificity": 0.4103,
+        "challenge_2015_score": 0.6136,
+        "abstentions": 41,
+        "abstention_rate": 0.1093
+      }
+    },
+    "holdout_ecg_gaussian_noise_30s": {
+      "frozen_v1_2_0": {
+        "episodes": 375,
+        "tp": 115,
+        "fp": 61,
+        "tn": 173,
+        "fn": 26,
+        "sensitivity": 0.8156,
+        "specificity": 0.7393,
+        "challenge_2015_score": 0.6013,
+        "abstentions": 12,
+        "abstention_rate": 0.032
+      },
+      "experimental_v1_3_0": {
+        "episodes": 375,
+        "tp": 129,
+        "fp": 165,
+        "tn": 69,
+        "fn": 12,
+        "sensitivity": 0.9149,
+        "specificity": 0.2949,
+        "challenge_2015_score": 0.4681,
+        "abstentions": 220,
+        "abstention_rate": 0.5867
+      }
+    },
+    "external_vtac_test_482": {
+      "experimental_v1_3_0": {
+        "episodes": 482,
+        "tp": 130,
+        "fp": 235,
+        "tn": 110,
+        "fn": 7,
+        "sensitivity": 0.9489,
+        "specificity": 0.3188,
+        "challenge_2015_score": 0.4706,
+        "abstentions": 66,
+        "abstention_rate": 0.1369
+      }
+    }
+  }
+}

@@ -2272,6 +2272,540 @@
       }
     ]
   },
+  "external_failure_atlas": {
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "threshold": 0.3736,
+    "generated_at_utc": "2026-12-04T18:54:58Z",
+    "dataset": {
+      "name": "PhysioNet VTaC: A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors",
+      "version": "1.1",
+      "doi": "10.13026/jg2e-tf67",
+      "license": "CC BY-SA 4.0",
+      "hospitals": "Three US hospitals; three bedside monitor manufacturers (Lehman et al., NeurIPS 2023)",
+      "source_path": "https://physionet.org/content/vtac/1.1/",
+      "non_overlap_evidence": "Lehman et al. (NeurIPS 2023) establish independent US multi-hospital cohort non-overlapping with PhysioNet Challenge 2015"
+    },
+    "overall_vtac_metrics": {
+      "episodes": 482,
+      "patient_records": 226,
+      "true_alarms": 137,
+      "false_alarms": 345,
+      "true_prevalence": 0.2842,
+      "tp": 130,
+      "fp": 223,
+      "tn": 122,
+      "fn": 7,
+      "sensitivity": 0.9489,
+      "specificity": 0.3536,
+      "ppv": 0.3683,
+      "npv": 0.9457,
+      "auroc": 0.767,
+      "brier_score_uncalibrated": 0.2128,
+      "challenge_2015_score": 0.4941,
+      "abstention_count": 48,
+      "abstention_rate": 0.0996,
+      "coverage_rate": 0.9004,
+      "patient_clustered_95ci_2000boot": {
+        "sensitivity_95ci": [
+          0.9097,
+          0.9828
+        ],
+        "specificity_95ci": [
+          0.2929,
+          0.4164
+        ],
+        "ppv_95ci": [
+          0.2927,
+          0.4467
+        ],
+        "npv_95ci": [
+          0.9037,
+          0.9829
+        ],
+        "challenge_2015_score_95ci": [
+          0.4345,
+          0.5528
+        ],
+        "auroc_95ci": [
+          0.7105,
+          0.8235
+        ],
+        "abstention_rate_95ci": [
+          0.0589,
+          0.146
+        ]
+      },
+      "selective_covered_only": {
+        "covered_episodes": 434,
+        "tp": 113,
+        "fp": 192,
+        "tn": 122,
+        "fn": 7,
+        "sensitivity": 0.9417,
+        "specificity": 0.3885
+      },
+      "state_distribution": {
+        "Corroborating evidence": 305,
+        "Discordant evidence \u2014 manual review": 129,
+        "Insufficient evidence \u2014 manual review": 48
+      }
+    },
+    "total_missed_genuine_vtac": 7,
+    "missed_genuine_vtac_alarms": [
+      {
+        "event_id": "0fec9e_0108",
+        "patient_record_id": "0fec9e",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "II|aVR|V|PLETH|ABP",
+        "raw_units": "mV|mV|mV|NU|mmHg",
+        "adapted_channels": "II|V|PLETH|ABP",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": true,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3602,
+        "threshold": 0.3736,
+        "threshold_margin": 0.0134,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.588,
+          "best_ecg_sqi_30s": 0.898,
+          "best_ecg_rate_10s_bpm": 86.2,
+          "best_ecg_rate_60s_bpm": 68.3,
+          "best_ecg_qrs_width_15s_ms": 92.0,
+          "best_ecg_morph_corr": 0.94,
+          "best_ecg_vf_spectral_ratio_10s": 0.16,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.771,
+          "best_pulsatile_rate_10s_bpm": 133.5,
+          "abp_min4s_pp_ratio_15vbase": 0.907,
+          "ecg_pulsatile_rate_diff_10s_bpm": 47.3
+        },
+        "failure_group": "ECG Under-Detection / Late-Onset Burst Divergent From Rapid ABP",
+        "failure_explanation": "ECG 10s detected rate stayed low (86.2 bpm, QRS 92 ms, morph corr 0.94) while independent ABP pulsed faster at 133.5 bpm (diff 47.3 bpm; PP ratio 0.91). Undersensed ventricular complexes or late onset shift depressed electrical corroboration features.",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      },
+      {
+        "event_id": "10edeb_0036",
+        "patient_record_id": "10edeb",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "II|aVR|V|PLETH|ABP",
+        "raw_units": "mV|mV|mV|NU|mmHg",
+        "adapted_channels": "II|V|PLETH|ABP",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": true,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3277,
+        "threshold": 0.3736,
+        "threshold_margin": 0.0459,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.995,
+          "best_ecg_sqi_30s": 0.985,
+          "best_ecg_rate_10s_bpm": 121.0,
+          "best_ecg_rate_60s_bpm": 118.1,
+          "best_ecg_qrs_width_15s_ms": 232.0,
+          "best_ecg_morph_corr": -0.673,
+          "best_ecg_vf_spectral_ratio_10s": 0.245,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.995,
+          "best_pulsatile_rate_10s_bpm": 122.0,
+          "abp_min4s_pp_ratio_15vbase": 1.04,
+          "ecg_pulsatile_rate_diff_10s_bpm": 1.0
+        },
+        "failure_group": "Wide-QRS VT With Preserved ABP Pulse Pressure (Pulse Deficit / Tolerated Hemodynamics)",
+        "failure_explanation": "Clear wide-QRS ventricular morphology shift (QRS 232 ms, morph corr -0.67, ECG 121.0 vs 118.1 bpm) co-existed with preserved ABP pulse pressure (min 4s PP ratio 1.04; ABP 122.0 bpm). Near-threshold RF score (0.3277 < 0.3736) reflects tree weighting toward hemodynamic collapse.",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      },
+      {
+        "event_id": "2b2388_0079",
+        "patient_record_id": "2b2388",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "II|aVR|V|PLETH",
+        "raw_units": "mV|mV|mV|NU",
+        "adapted_channels": "II|V|PLETH",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": false,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3467,
+        "threshold": 0.3736,
+        "threshold_margin": 0.0269,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.678,
+          "best_ecg_sqi_30s": 0.819,
+          "best_ecg_rate_10s_bpm": 106.4,
+          "best_ecg_rate_60s_bpm": 104.9,
+          "best_ecg_qrs_width_15s_ms": 72.0,
+          "best_ecg_morph_corr": 0.902,
+          "best_ecg_vf_spectral_ratio_10s": 0.278,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.889,
+          "best_pulsatile_rate_10s_bpm": 106.4,
+          "abp_min4s_pp_ratio_15vbase": null,
+          "ecg_pulsatile_rate_diff_10s_bpm": 0.0
+        },
+        "failure_group": "Rate-Moderate VT Missing Arterial Pulse-Pressure Context",
+        "failure_explanation": "No ABP recorded; ECG measured 106.4 bpm (60s 104.9 bpm, QRS 72 ms, morph corr 0.90) with PLETH at 106.4 bpm. Without ABP pulse-pressure drop signal, RF weighted moderate regular beats below cutoff (0.3467 < 0.3736).",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      },
+      {
+        "event_id": "3a2e14_0670",
+        "patient_record_id": "3a2e14",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "II|aVR|V|PLETH|ABP",
+        "raw_units": "mV|mV|mV|NU|mmHg",
+        "adapted_channels": "II|V|PLETH|ABP",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": true,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3553,
+        "threshold": 0.3736,
+        "threshold_margin": 0.0183,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.659,
+          "best_ecg_sqi_30s": 0.997,
+          "best_ecg_rate_10s_bpm": 71.8,
+          "best_ecg_rate_60s_bpm": 71.4,
+          "best_ecg_qrs_width_15s_ms": 28.0,
+          "best_ecg_morph_corr": 0.857,
+          "best_ecg_vf_spectral_ratio_10s": 0.247,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.99,
+          "best_pulsatile_rate_10s_bpm": 102.0,
+          "abp_min4s_pp_ratio_15vbase": 0.852,
+          "ecg_pulsatile_rate_diff_10s_bpm": 30.3
+        },
+        "failure_group": "ECG Under-Detection / Late-Onset Burst Divergent From Rapid ABP",
+        "failure_explanation": "ECG 10s detected rate stayed low (71.8 bpm, QRS 28 ms, morph corr 0.86) while independent ABP pulsed faster at 102.0 bpm (diff 30.3 bpm; PP ratio 0.85). Undersensed ventricular complexes or late onset shift depressed electrical corroboration features.",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      },
+      {
+        "event_id": "5934e6_0528",
+        "patient_record_id": "5934e6",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "II|aVR|V|PLETH|ABP",
+        "raw_units": "mV|mV|mV|NU|mmHg",
+        "adapted_channels": "II|V|PLETH|ABP",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": true,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3596,
+        "threshold": 0.3736,
+        "threshold_margin": 0.014,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.991,
+          "best_ecg_sqi_30s": 0.662,
+          "best_ecg_rate_10s_bpm": 131.6,
+          "best_ecg_rate_60s_bpm": 93.8,
+          "best_ecg_qrs_width_15s_ms": 320.0,
+          "best_ecg_morph_corr": -0.244,
+          "best_ecg_vf_spectral_ratio_10s": 0.231,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.986,
+          "best_pulsatile_rate_10s_bpm": 133.9,
+          "abp_min4s_pp_ratio_15vbase": 0.542,
+          "ecg_pulsatile_rate_diff_10s_bpm": 2.3
+        },
+        "failure_group": "Near-Threshold Multi-Hospital Distribution Shift Miss",
+        "failure_explanation": "Wide-QRS acceleration (QRS 320 ms, morph corr -0.24, ECG 93.8->131.6 bpm) with ABP drop (PP ratio 0.54) scored 0.3596, missing frozen Challenge 2015 threshold 0.3736 by 0.0140 under cross-hospital lead/SQI distribution shift.",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      },
+      {
+        "event_id": "80742f_2076",
+        "patient_record_id": "80742f",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "II|aVR|V|PLETH|ABP",
+        "raw_units": "mV|mV|mV|NU|mmHg",
+        "adapted_channels": "II|V|PLETH|ABP",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": true,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3659,
+        "threshold": 0.3736,
+        "threshold_margin": 0.0077,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.65,
+          "best_ecg_sqi_30s": 0.483,
+          "best_ecg_rate_10s_bpm": 144.3,
+          "best_ecg_rate_60s_bpm": 102.4,
+          "best_ecg_qrs_width_15s_ms": 328.0,
+          "best_ecg_morph_corr": 0.756,
+          "best_ecg_vf_spectral_ratio_10s": 0.276,
+          "best_pulsatile_source": "ABP",
+          "best_pulsatile_sqi_10s": 0.988,
+          "best_pulsatile_rate_10s_bpm": 90.4,
+          "abp_min4s_pp_ratio_15vbase": 0.967,
+          "ecg_pulsatile_rate_diff_10s_bpm": 53.9
+        },
+        "failure_group": "Wide-QRS VT With Preserved ABP Pulse Pressure (Pulse Deficit / Tolerated Hemodynamics)",
+        "failure_explanation": "Clear wide-QRS ventricular morphology shift (QRS 328 ms, morph corr 0.76, ECG 144.3 vs 102.4 bpm) co-existed with preserved ABP pulse pressure (min 4s PP ratio 0.97; ABP 90.4 bpm). Near-threshold RF score (0.3659 < 0.3736) reflects tree weighting toward hemodynamic collapse.",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      },
+      {
+        "event_id": "888e8a_0127",
+        "patient_record_id": "888e8a",
+        "alarm_type": "Ventricular_Tachycardia",
+        "ground_truth": "True VT Alarm (Expert Adjudicated)",
+        "raw_channels": "I|II|III|V|PLETH",
+        "raw_units": "mV|mV|mV|mV|mV",
+        "adapted_channels": "II|V|PLETH",
+        "selected_ecg_leads": "II|V",
+        "pleth_present": true,
+        "abp_present": false,
+        "model_status": "Discordant evidence \u2014 manual review",
+        "rf_score": 0.3678,
+        "threshold": 0.3736,
+        "threshold_margin": 0.0058,
+        "abstained": false,
+        "measurements": {
+          "best_ecg_sqi_10s": 0.799,
+          "best_ecg_sqi_30s": 0.962,
+          "best_ecg_rate_10s_bpm": 99.3,
+          "best_ecg_rate_60s_bpm": 94.3,
+          "best_ecg_qrs_width_15s_ms": 76.0,
+          "best_ecg_morph_corr": 0.83,
+          "best_ecg_vf_spectral_ratio_10s": 0.51,
+          "best_pulsatile_source": "PLETH",
+          "best_pulsatile_sqi_10s": 0.973,
+          "best_pulsatile_rate_10s_bpm": 101.4,
+          "abp_min4s_pp_ratio_15vbase": null,
+          "ecg_pulsatile_rate_diff_10s_bpm": 2.0
+        },
+        "failure_group": "Borderline Uncalibrated Score Without ABP (High Fibrillatory Ratio)",
+        "failure_explanation": "Without arterial blood pressure (ABP=null, PLETH unit='mV' SQI 0.97), ECG 3\u20139 Hz spectral ratio was elevated (0.51) with 99.3 bpm coupled to PLETH 101.4 bpm, yet RF score stopped just below threshold (0.3678 < 0.3736; margin 0.0058).",
+        "safety_lesson": "Pulsatile coupling or near-threshold divergence never proves VT absence; original ICU alarms remain active.",
+        "waveform_exported": true
+      }
+    ],
+    "vt_comparison": {
+      "cinc2015_holdout_vt": {
+        "episodes": 172,
+        "true_alarms": 44,
+        "false_alarms": 128,
+        "abp_present_rate": 0.564,
+        "tp": 42,
+        "fp": 65,
+        "tn": 63,
+        "fn": 2,
+        "sensitivity": 0.9545,
+        "specificity": 0.4922,
+        "ppv": 0.3925,
+        "npv": 0.9692,
+        "challenge_2015_score": 0.5833,
+        "false_alarms_flagged_per_100": 49.22,
+        "genuine_alarms_missed_per_100": 4.55,
+        "auroc": 0.8594,
+        "brier_score": 0.1722,
+        "abstention_count": 4,
+        "abstention_rate": 0.0233,
+        "coverage_rate": 0.9767,
+        "selective_classification_covered_only": {
+          "covered_episodes": 168,
+          "excluded_abstentions": 4,
+          "tp": 42,
+          "fp": 61,
+          "tn": 63,
+          "fn": 2,
+          "sensitivity": 0.9545,
+          "specificity": 0.5081
+        },
+        "state_counts": {
+          "Corroborating evidence": 103,
+          "Discordant evidence \u2014 manual review": 65,
+          "Insufficient evidence \u2014 manual review": 4
+        }
+      },
+      "external_vtac_test": {
+        "abp_present_rate": 0.3797,
+        "pleth_mv_unit_rate": 1.0,
+        "episodes": 482,
+        "patient_records": 226,
+        "true_alarms": 137,
+        "false_alarms": 345,
+        "true_prevalence": 0.2842,
+        "tp": 130,
+        "fp": 223,
+        "tn": 122,
+        "fn": 7,
+        "sensitivity": 0.9489,
+        "specificity": 0.3536,
+        "ppv": 0.3683,
+        "npv": 0.9457,
+        "auroc": 0.767,
+        "brier_score_uncalibrated": 0.2128,
+        "challenge_2015_score": 0.4941,
+        "abstention_count": 48,
+        "abstention_rate": 0.0996,
+        "coverage_rate": 0.9004,
+        "patient_clustered_95ci_2000boot": {
+          "sensitivity_95ci": [
+            0.9097,
+            0.9828
+          ],
+          "specificity_95ci": [
+            0.2929,
+            0.4164
+          ],
+          "ppv_95ci": [
+            0.2927,
+            0.4467
+          ],
+          "npv_95ci": [
+            0.9037,
+            0.9829
+          ],
+          "challenge_2015_score_95ci": [
+            0.4345,
+            0.5528
+          ],
+          "auroc_95ci": [
+            0.7105,
+            0.8235
+          ],
+          "abstention_rate_95ci": [
+            0.0589,
+            0.146
+          ]
+        },
+        "selective_covered_only": {
+          "covered_episodes": 434,
+          "tp": 113,
+          "fp": 192,
+          "tn": 122,
+          "fn": 7,
+          "sensitivity": 0.9417,
+          "specificity": 0.3885
+        },
+        "state_distribution": {
+          "Corroborating evidence": 305,
+          "Discordant evidence \u2014 manual review": 129,
+          "Insufficient evidence \u2014 manual review": 48
+        }
+      }
+    },
+    "observational_abp_subgroups": {
+      "with_abp": {
+        "episodes": 183,
+        "patient_records": 94,
+        "true_alarms": 51,
+        "false_alarms": 132,
+        "true_prevalence": 0.2787,
+        "tp": 46,
+        "fp": 56,
+        "tn": 76,
+        "fn": 5,
+        "sensitivity": 0.902,
+        "specificity": 0.5758,
+        "challenge_2015_score": 0.601,
+        "abstention_count": 3,
+        "abstention_rate": 0.0164,
+        "patient_clustered_95ci": {
+          "sensitivity_95ci": [
+            0.8222,
+            0.975
+          ],
+          "specificity_95ci": [
+            0.4685,
+            0.6826
+          ],
+          "ppv_95ci": [
+            0.3119,
+            0.5859
+          ],
+          "npv_95ci": [
+            0.8791,
+            0.9868
+          ],
+          "challenge_2015_score_95ci": [
+            0.5091,
+            0.6983
+          ],
+          "auroc_95ci": [
+            0.7443,
+            0.8892
+          ],
+          "abstention_rate_95ci": [
+            0.0,
+            0.0514
+          ]
+        }
+      },
+      "without_abp": {
+        "episodes": 299,
+        "patient_records": 144,
+        "true_alarms": 86,
+        "false_alarms": 213,
+        "true_prevalence": 0.2876,
+        "tp": 84,
+        "fp": 167,
+        "tn": 46,
+        "fn": 2,
+        "sensitivity": 0.9767,
+        "specificity": 0.216,
+        "challenge_2015_score": 0.4235,
+        "abstention_count": 45,
+        "abstention_rate": 0.1505,
+        "patient_clustered_95ci": {
+          "sensitivity_95ci": [
+            0.9394,
+            1.0
+          ],
+          "specificity_95ci": [
+            0.1574,
+            0.278
+          ],
+          "ppv_95ci": [
+            0.2394,
+            0.4291
+          ],
+          "npv_95ci": [
+            0.8868,
+            1.0
+          ],
+          "challenge_2015_score_95ci": [
+            0.3485,
+            0.4985
+          ],
+          "auroc_95ci": [
+            0.6969,
+            0.8367
+          ],
+          "abstention_rate_95ci": [
+            0.0897,
+            0.2254
+          ]
+        }
+      },
+      "causal_caution": "Observational subgroup comparison only \u2014 NOT a causal estimate of ABP effect. Whether a patient has an arterial catheter (ABP) reflects underlying ICU illness severity, care unit protocols, and monitor configuration across the three hospitals."
+    },
+    "transfer_decline_factors": [
+      "Lower ABP availability on VTaC (38.0% = 183/482 with ABP vs higher invasive monitoring density in CinC 2015 VT; in non-ABP episodes n=299, abstention jumps to 15.05% [45/299] and specificity is 21.60%).",
+      "Multi-hospital ECG/PLETH distribution shift: VTaC records 3\u201312 ECG leads across 3 monitor vendors (truncated deterministically to <=2 leads by our predeclared adapter) and encodes PLETH in 'mV' rather than normalized 'NU'.",
+      "Uncalibrated frozen operating cutoff (0.3736) tuned on CinC 2015 *s without site recalibration; all 7 VTaC FNs scored tightly in 0.3277\u20130.3678 (within 0.0058\u20130.0459 of cutoff).",
+      "Hemodynamically compensated VT & 2:1 pulse deficit: preserved ABP pulse pressure or slow/regular onset beats depressed RF scores below 0.3736 even with clear wide-QRS tachycardia."
+    ]
+  },
   "failure_atlas": {
     "model_id": "corcue-hybrid-rf-v1.2.0",
     "threshold": 0.3736,
@@ -2735,6 +3269,303 @@
         "high_confidence_errors": 0
       }
     ]
+  },
+  "safety_failure_investigation": {
+    "generated_at_utc": "2026-12-04T18:47:15Z",
+    "elapsed_sec": 194.58,
+    "frozen_model_id": "corcue-hybrid-rf-v1.2.0",
+    "frozen_threshold": 0.3736,
+    "experimental_policy_id": "corcue-experimental-bilateral-gate-v1.3.0-exp",
+    "governance_notice": "Experimental mitigation v1.3.0-exp is strictly separated from frozen v1.2.0 (`corcue/policy.py`). Thresholds were selected solely on Development (*s, n=375). Holdout (*l) and VTaC runs below are POST-HOC EXPLORATORY ANALYSES ONLY \u2014 NOT independent prospective validation.",
+    "root_cause_code_location": "corcue/policy.py::assess_evidence_sufficiency (lines 72-99)",
+    "root_cause_summary": "Every insufficient-evidence abstention branch in frozen assess_evidence_sufficiency() checks `usable_puls_10 == 0`. Whenever a clean pulsatile channel exists (`usable_puls_10 >= 1`), ECG SQI collapse goes un-gated, letting unusable ECG be misread as discordance.",
+    "holdout_noisy_ecg_failure_mechanism": {
+      "total_noisy_holdout_fns": 26,
+      "fns_with_clean_pulsatile_masking_ecg": 26,
+      "by_alarm_type": {
+        "Ventricular_Tachycardia": 21,
+        "Ventricular_Flutter_Fib": 3,
+        "Asystole": 1,
+        "Bradycardia": 1
+      },
+      "noisy_holdout_fn_median_ecg_sqi_10s": 0.337,
+      "noisy_holdout_fn_median_puls_sqi_10s": 0.99,
+      "rescued_by_experimental_gate_post_hoc": 14,
+      "sample_fn_cases": [
+        {
+          "record_id": "a203l",
+          "alarm_type": "Asystole",
+          "label": 1,
+          "rf_prob": 0.3272,
+          "best_ecg_sqi_10s": 0.05425486112724782,
+          "best_ecg_sqi_30s": 0.1576323704143005,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.996822171056122,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "b659l",
+          "alarm_type": "Bradycardia",
+          "label": 1,
+          "rf_prob": 0.3619,
+          "best_ecg_sqi_10s": 0.21866100911530037,
+          "best_ecg_sqi_30s": 0.22118542931650642,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 2,
+          "best_pulsatile_sqi_10s": 0.7525138916500793,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "f543l",
+          "alarm_type": "Ventricular_Flutter_Fib",
+          "label": 1,
+          "rf_prob": 0.348,
+          "best_ecg_sqi_10s": 0.3494346653598585,
+          "best_ecg_sqi_30s": 0.3588491418546389,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9984480751349851,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "f545l",
+          "alarm_type": "Ventricular_Flutter_Fib",
+          "label": 1,
+          "rf_prob": 0.2907,
+          "best_ecg_sqi_10s": 0.12450839856949301,
+          "best_ecg_sqi_30s": 0.09061013181838544,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9938069176702425,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "f697l",
+          "alarm_type": "Ventricular_Flutter_Fib",
+          "label": 1,
+          "rf_prob": 0.3697,
+          "best_ecg_sqi_10s": 0.11329660560541703,
+          "best_ecg_sqi_30s": 0.1835936838212546,
+          "best_ecg_flatline_10s": 0.024800000000000044,
+          "usable_pulsatile_10s_count": 2,
+          "best_pulsatile_sqi_10s": 0.9795875542803149,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "v131l",
+          "alarm_type": "Ventricular_Tachycardia",
+          "label": 1,
+          "rf_prob": 0.3373,
+          "best_ecg_sqi_10s": 0.41022353576869086,
+          "best_ecg_sqi_30s": 0.6480661999942219,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9907984873009469,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 0,
+          "exp_status": "Discordant evidence \u2014 manual review"
+        },
+        {
+          "record_id": "v133l",
+          "alarm_type": "Ventricular_Tachycardia",
+          "label": 1,
+          "rf_prob": 0.3314,
+          "best_ecg_sqi_10s": 0.28587801692610726,
+          "best_ecg_sqi_30s": 0.21510230197922448,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9421083218364047,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "v159l",
+          "alarm_type": "Ventricular_Tachycardia",
+          "label": 1,
+          "rf_prob": 0.3413,
+          "best_ecg_sqi_10s": 0.6690613248504196,
+          "best_ecg_sqi_30s": 0.36643622574991275,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9981428787553137,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 0,
+          "exp_status": "Discordant evidence \u2014 manual review"
+        },
+        {
+          "record_id": "v197l",
+          "alarm_type": "Ventricular_Tachycardia",
+          "label": 1,
+          "rf_prob": 0.3223,
+          "best_ecg_sqi_10s": 0.1489832637613233,
+          "best_ecg_sqi_30s": 0.11727927037950536,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9977454398457117,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 1,
+          "exp_status": "Insufficient evidence \u2014 manual review"
+        },
+        {
+          "record_id": "v199l",
+          "alarm_type": "Ventricular_Tachycardia",
+          "label": 1,
+          "rf_prob": 0.2764,
+          "best_ecg_sqi_10s": 0.6373423808115917,
+          "best_ecg_sqi_30s": 0.6854897442869206,
+          "best_ecg_flatline_10s": 0.0,
+          "usable_pulsatile_10s_count": 1,
+          "best_pulsatile_sqi_10s": 0.9960367941149203,
+          "frozen_pred": 0,
+          "frozen_status": "Discordant evidence \u2014 manual review",
+          "exp_pred": 0,
+          "exp_status": "Discordant evidence \u2014 manual review"
+        }
+      ]
+    },
+    "development_only_mitigation_results": {
+      "dev_clean": {
+        "frozen_v1_2_0": {
+          "episodes": 375,
+          "tp": 153,
+          "fp": 81,
+          "tn": 141,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.6351,
+          "challenge_2015_score": 0.784,
+          "abstentions": 17,
+          "abstention_rate": 0.0453
+        },
+        "experimental_v1_3_0": {
+          "episodes": 375,
+          "tp": 153,
+          "fp": 97,
+          "tn": 125,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.5631,
+          "challenge_2015_score": 0.7413,
+          "abstentions": 38,
+          "abstention_rate": 0.1013
+        }
+      },
+      "dev_ecg_gaussian_noise_30s": {
+        "frozen_v1_2_0": {
+          "episodes": 375,
+          "tp": 140,
+          "fp": 43,
+          "tn": 179,
+          "fn": 13,
+          "sensitivity": 0.915,
+          "specificity": 0.8063,
+          "challenge_2015_score": 0.7471,
+          "abstentions": 17,
+          "abstention_rate": 0.0453
+        },
+        "experimental_v1_3_0": {
+          "episodes": 375,
+          "tp": 152,
+          "fp": 155,
+          "tn": 67,
+          "fn": 1,
+          "sensitivity": 0.9935,
+          "specificity": 0.3018,
+          "challenge_2015_score": 0.5778,
+          "abstentions": 233,
+          "abstention_rate": 0.6213
+        }
+      }
+    },
+    "post_hoc_exploratory_only_NOT_independent_validation": {
+      "holdout_clean": {
+        "frozen_v1_2_0": {
+          "episodes": 375,
+          "tp": 137,
+          "fp": 116,
+          "tn": 118,
+          "fn": 4,
+          "sensitivity": 0.9716,
+          "specificity": 0.5043,
+          "challenge_2015_score": 0.6522,
+          "abstentions": 12,
+          "abstention_rate": 0.032
+        },
+        "experimental_v1_3_0": {
+          "episodes": 375,
+          "tp": 139,
+          "fp": 138,
+          "tn": 96,
+          "fn": 2,
+          "sensitivity": 0.9858,
+          "specificity": 0.4103,
+          "challenge_2015_score": 0.6136,
+          "abstentions": 41,
+          "abstention_rate": 0.1093
+        }
+      },
+      "holdout_ecg_gaussian_noise_30s": {
+        "frozen_v1_2_0": {
+          "episodes": 375,
+          "tp": 115,
+          "fp": 61,
+          "tn": 173,
+          "fn": 26,
+          "sensitivity": 0.8156,
+          "specificity": 0.7393,
+          "challenge_2015_score": 0.6013,
+          "abstentions": 12,
+          "abstention_rate": 0.032
+        },
+        "experimental_v1_3_0": {
+          "episodes": 375,
+          "tp": 129,
+          "fp": 165,
+          "tn": 69,
+          "fn": 12,
+          "sensitivity": 0.9149,
+          "specificity": 0.2949,
+          "challenge_2015_score": 0.4681,
+          "abstentions": 220,
+          "abstention_rate": 0.5867
+        }
+      },
+      "external_vtac_test_482": {
+        "experimental_v1_3_0": {
+          "episodes": 482,
+          "tp": 130,
+          "fp": 235,
+          "tn": 110,
+          "fn": 7,
+          "sensitivity": 0.9489,
+          "specificity": 0.3188,
+          "challenge_2015_score": 0.4706,
+          "abstentions": 66,
+          "abstention_rate": 0.1369
+        }
+      }
+    }
   },
   "cpu_latency_profile": {
     "benchmark_scope": "Single-episode sequential CPU latency over n=375 locked holdout WFDB episodes (after 3 warmup records)",

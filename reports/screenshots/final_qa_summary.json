@@ -17,6 +17,10 @@
       "scrollW": 390,
       "innerW": 390
     },
+    "challenge_corcue_mobile_390x844": {
+      "scrollW": 390,
+      "innerW": 390
+    },
     "evidence_lab_mobile_390x844": {
       "scrollW": 390,
       "innerW": 390
@@ -36,7 +40,9 @@
     "evidence_comparison_rendered": true,
     "empty_state_visible": true,
     "keyboard_next_record": "v221l",
-    "failure_link_navigated_to": "f543l",
+    "challenge_corcue_live_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 620.2 ms \u00b7 75,000 samples/ch",
+    "challenge_corcue_exp_verdict": "Insufficient evidence \u2014 manual review",
+    "failure_link_navigated_to": "0fec9e_0108",
     "offline_notice_visible": "Live FastAPI backend is offline. Static cached replay active."
   },
   "console_errors": [],

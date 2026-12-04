@@ -1,0 +1,483 @@
+event_id,repro_pred,repro_prob,repro_status
+004f0c_2475,0,0.287842,Discordant evidence — manual review
+004f0c_2533,0,0.281294,Discordant evidence — manual review
+004f0c_3642,1,0.412972,Corroborating evidence
+004f0c_3644,0,0.226599,Discordant evidence — manual review
+009145_0042,1,0.506738,Corroborating evidence
+02898a_0042,1,0.689188,Corroborating evidence
+02898a_0066,1,0.708509,Corroborating evidence
+02898a_0076,1,0.727774,Corroborating evidence
+02898a_0093,1,0.729183,Corroborating evidence
+02898a_0102,1,0.675221,Corroborating evidence
+02cf88_0051,0,0.313072,Discordant evidence — manual review
+02cf88_0071,0,0.195104,Discordant evidence — manual review
+02cf88_0082,1,0.465931,Corroborating evidence
+03abd6_0294,0,0.358712,Discordant evidence — manual review
+0613e6_0041,1,0.540412,Corroborating evidence
+0613e6_0314,1,0.433376,Corroborating evidence
+062b3a_0140,1,0.592371,Corroborating evidence
+07acb4_1156,1,0.728911,Insufficient evidence — manual review
+07ed7b_0368,1,0.797769,Corroborating evidence
+097a2e_0246,1,0.589729,Corroborating evidence
+097d49_0008,1,0.46267,Insufficient evidence — manual review
+097d49_0010,1,0.663776,Insufficient evidence — manual review
+097d49_0023,1,0.719418,Corroborating evidence
+097d49_0027,0,0.255911,Discordant evidence — manual review
+0a4417_0125,0,0.30135,Discordant evidence — manual review
+0a4417_0142,1,0.600303,Corroborating evidence
+0d4402_0062,0,0.233007,Discordant evidence — manual review
+0d4402_1052,1,0.53048,Corroborating evidence
+0f0a05_0076,1,0.577822,Corroborating evidence
+0f0a05_0083,1,0.670236,Corroborating evidence
+0f0a05_0095,1,0.66337,Corroborating evidence
+0f0a05_0108,1,0.579878,Corroborating evidence
+0f0a05_0146,1,0.608552,Corroborating evidence
+0f638f_0013,0,0.264874,Discordant evidence — manual review
+0f638f_0016,0,0.313981,Discordant evidence — manual review
+0f638f_0017,0,0.278668,Discordant evidence — manual review
+0f638f_0018,0,0.138294,Discordant evidence — manual review
+0fec9e_0097,1,0.387882,Corroborating evidence
+0fec9e_0108,0,0.360162,Discordant evidence — manual review
+1028bb_0018,1,0.382285,Corroborating evidence
+1028bb_0019,1,0.376096,Corroborating evidence
+1028bb_0050,1,0.591988,Corroborating evidence
+105bad_0007,1,0.746793,Corroborating evidence
+105bad_0333,1,0.658754,Corroborating evidence
+108c4d_4582,1,0.464321,Corroborating evidence
+108c4d_6282,1,0.434235,Corroborating evidence
+108c4d_6499,0,0.203216,Discordant evidence — manual review
+108c4d_7034,1,0.441172,Corroborating evidence
+108c4d_7036,1,0.535759,Corroborating evidence
+10edeb_0015,0,0.364131,Discordant evidence — manual review
+10edeb_0017,1,0.416818,Corroborating evidence
+10edeb_0036,0,0.327723,Discordant evidence — manual review
+10edeb_0043,0,0.268554,Discordant evidence — manual review
+141469_0190,1,0.431632,Corroborating evidence
+1461ec_0655,0,0.303142,Discordant evidence — manual review
+167ae3_13331,0,0.306645,Discordant evidence — manual review
+167ae3_3945,1,0.431205,Corroborating evidence
+167dac_0024,1,0.433862,Corroborating evidence
+167dac_0045,0,0.184003,Discordant evidence — manual review
+180ecf_0122,1,0.500525,Corroborating evidence
+186e02_0022,1,0.540027,Corroborating evidence
+186e02_0023,1,0.653314,Corroborating evidence
+195fb9_0043,1,0.383501,Insufficient evidence — manual review
+195fb9_0053,1,0.355726,Insufficient evidence — manual review
+1b1a94_1024,0,0.350909,Discordant evidence — manual review
+1b1a94_1025,0,0.35128,Discordant evidence — manual review
+1b4c5c_0107,1,0.781359,Insufficient evidence — manual review
+1b536a_0199,1,0.674885,Corroborating evidence
+1bd335_0131,0,0.326499,Discordant evidence — manual review
+1bd335_0166,1,0.559041,Corroborating evidence
+1d5b47_0093,1,0.718083,Corroborating evidence
+20fcfe_0124,1,0.559018,Corroborating evidence
+2181c7_0036,1,0.438075,Corroborating evidence
+23eac2_0053,1,0.602998,Corroborating evidence
+255c51_0000,1,0.53513,Corroborating evidence
+255c51_0003,1,0.392772,Corroborating evidence
+255c51_0007,1,0.710993,Corroborating evidence
+255c51_0010,1,0.429362,Corroborating evidence
+255c51_0011,1,0.415603,Corroborating evidence
+25e32c_0103,1,0.785873,Corroborating evidence
+25e32c_0196,1,0.790102,Corroborating evidence
+25e32c_0206,1,0.808084,Corroborating evidence
+25e32c_0208,1,0.600561,Corroborating evidence
+26a73b_2872,1,0.726126,Corroborating evidence
+29f7ed_0082,0,0.235115,Discordant evidence — manual review
+2b2388_0030,1,0.381345,Corroborating evidence
+2b2388_0079,0,0.346689,Discordant evidence — manual review
+2b2388_0088,1,0.609442,Corroborating evidence
+2b2388_0091,1,0.58495,Corroborating evidence
+2e0240_0050,1,0.595625,Insufficient evidence — manual review
+2e0240_0110,1,0.626904,Corroborating evidence
+2e0240_0124,1,0.492179,Corroborating evidence
+2edae4_0164,1,0.809769,Corroborating evidence
+2edae4_1433,1,0.482481,Corroborating evidence
+2edae4_3333,1,0.605576,Corroborating evidence
+2edae4_3535,1,0.61731,Corroborating evidence
+2f65e3_0242,1,0.404334,Insufficient evidence — manual review
+2f6ea7_0039,1,0.487171,Insufficient evidence — manual review
+31593f_0034,1,0.397278,Corroborating evidence
+32406c_0082,1,0.689557,Corroborating evidence
+3294fd_0015,1,0.433301,Corroborating evidence
+333f31_0025,1,0.571644,Corroborating evidence
+342760_0647,1,0.624062,Corroborating evidence
+342760_1060,1,0.77062,Insufficient evidence — manual review
+3710f7_0078,1,0.727714,Corroborating evidence
+3a032d_0072,1,0.507433,Corroborating evidence
+3a2e14_0670,0,0.355348,Discordant evidence — manual review
+3b7c80_0210,1,0.781688,Corroborating evidence
+3ba184_0047,1,0.713935,Corroborating evidence
+3ba184_0049,1,0.533212,Corroborating evidence
+3ba184_0051,1,0.607802,Corroborating evidence
+3ba184_0053,0,0.367744,Discordant evidence — manual review
+3ba184_0057,1,0.589672,Corroborating evidence
+3d9a19_0013,1,0.402573,Corroborating evidence
+3f978d_0104,1,0.487438,Insufficient evidence — manual review
+3f978d_0105,1,0.444941,Insufficient evidence — manual review
+3f978d_0304,1,0.784297,Insufficient evidence — manual review
+3f978d_0467,1,0.784651,Insufficient evidence — manual review
+3f978d_0469,1,0.74325,Insufficient evidence — manual review
+41aad4_0003,0,0.169238,Discordant evidence — manual review
+4284e8_0099,1,0.585773,Corroborating evidence
+4284e8_0103,1,0.514737,Corroborating evidence
+4284e8_0384,0,0.352456,Discordant evidence — manual review
+44fc12_0635,1,0.517574,Insufficient evidence — manual review
+44fc12_0880,1,0.584305,Insufficient evidence — manual review
+44fc12_1283,1,0.653878,Corroborating evidence
+44fc12_1361,0,0.308147,Discordant evidence — manual review
+44fc12_1446,1,0.505358,Corroborating evidence
+453a56_10738,0,0.250696,Discordant evidence — manual review
+453a56_12979,0,0.181001,Discordant evidence — manual review
+45d155_0120,1,0.534593,Corroborating evidence
+45d155_0251,1,0.544303,Corroborating evidence
+45fd8e_0188,1,0.434042,Corroborating evidence
+45fd8e_0868,1,0.637591,Corroborating evidence
+45fd8e_2281,1,0.608875,Corroborating evidence
+45fd8e_2423,1,0.721037,Corroborating evidence
+45fd8e_2696,1,0.717035,Corroborating evidence
+467b4e_0261,1,0.847326,Insufficient evidence — manual review
+47839a_0510,1,0.735965,Corroborating evidence
+491f65_0105,1,0.701472,Corroborating evidence
+497dea_3950,0,0.129955,Discordant evidence — manual review
+497dea_3952,0,0.133685,Discordant evidence — manual review
+4d9e3c_0522,0,0.288477,Discordant evidence — manual review
+4dabe9_0014,0,0.316137,Discordant evidence — manual review
+4dabe9_0029,1,0.402194,Corroborating evidence
+4dabe9_0031,0,0.329695,Discordant evidence — manual review
+4dabe9_0032,1,0.523746,Corroborating evidence
+4ff72f_0279,1,0.786069,Corroborating evidence
+51289e_0080,1,0.611289,Corroborating evidence
+528079_0015,0,0.264904,Discordant evidence — manual review
+528467_0027,1,0.442042,Corroborating evidence
+528467_0034,1,0.585049,Corroborating evidence
+52af17_0031,1,0.573165,Corroborating evidence
+52af17_0052,1,0.69691,Corroborating evidence
+52af17_0090,1,0.79358,Insufficient evidence — manual review
+53c9e0_0057,1,0.641798,Corroborating evidence
+53c9e0_0246,1,0.583313,Corroborating evidence
+54a6d6_0169,1,0.506644,Corroborating evidence
+54a6d6_0327,1,0.606264,Corroborating evidence
+54ba5e_0002,1,0.442847,Corroborating evidence
+54ba5e_0003,0,0.196838,Discordant evidence — manual review
+5934e6_0307,1,0.680341,Corroborating evidence
+5934e6_0505,1,0.377016,Corroborating evidence
+5934e6_0528,0,0.359588,Discordant evidence — manual review
+5934e6_0560,1,0.442987,Corroborating evidence
+5934e6_0568,1,0.479233,Corroborating evidence
+5a5ade_0139,1,0.803679,Insufficient evidence — manual review
+5a5ade_0141,1,0.754435,Insufficient evidence — manual review
+5a5ade_0645,1,0.733413,Insufficient evidence — manual review
+5a5ade_0686,1,0.773143,Insufficient evidence — manual review
+5a6d27_0040,1,0.688561,Corroborating evidence
+5a6d27_0214,1,0.680037,Corroborating evidence
+5a6d27_0291,1,0.6832,Corroborating evidence
+5a6d27_0394,1,0.692267,Corroborating evidence
+5a6d27_1341,1,0.516335,Corroborating evidence
+5ab2f2_0043,0,0.337849,Discordant evidence — manual review
+5ae421_0989,1,0.397831,Corroborating evidence
+5ae421_1034,0,0.262465,Discordant evidence — manual review
+5ae421_1368,1,0.524015,Corroborating evidence
+5ae421_1370,1,0.549794,Corroborating evidence
+5ae421_1372,1,0.569974,Corroborating evidence
+5bbe4b_0348,0,0.323593,Discordant evidence — manual review
+5dd3df_0366,1,0.448057,Corroborating evidence
+5dd3df_0384,1,0.517175,Corroborating evidence
+5dd3df_0385,1,0.4395,Corroborating evidence
+5dd3df_0386,1,0.454333,Corroborating evidence
+5f9cbe_0009,1,0.674107,Corroborating evidence
+62fb4f_0239,1,0.545388,Corroborating evidence
+62fb4f_0293,1,0.560416,Corroborating evidence
+62fb4f_0305,0,0.324761,Discordant evidence — manual review
+62fb4f_0342,1,0.423546,Corroborating evidence
+638c25_2869,1,0.425593,Corroborating evidence
+6459cf_0088,0,0.311747,Discordant evidence — manual review
+654c76_0034,0,0.149151,Discordant evidence — manual review
+665f0a_0015,1,0.574181,Corroborating evidence
+665f0a_0016,1,0.44304,Corroborating evidence
+665f0a_0027,0,0.372701,Discordant evidence — manual review
+667804_0030,1,0.519328,Corroborating evidence
+66aae3_7111,1,0.431269,Corroborating evidence
+66aae3_7124,1,0.485277,Corroborating evidence
+66aae3_8121,1,0.528468,Corroborating evidence
+66aae3_8153,1,0.482678,Corroborating evidence
+66aae3_8441,1,0.524191,Corroborating evidence
+66ed61_0026,1,0.385347,Corroborating evidence
+67b8ac_0257,0,0.277658,Discordant evidence — manual review
+67b8ac_0311,0,0.352408,Discordant evidence — manual review
+67b8ac_0342,0,0.278994,Discordant evidence — manual review
+6b6a0d_0080,1,0.529414,Corroborating evidence
+6b6a0d_0132,1,0.422873,Corroborating evidence
+6dcd07_0023,1,0.446778,Corroborating evidence
+6dcd07_0032,1,0.587756,Corroborating evidence
+6dcd07_0164,1,0.58838,Corroborating evidence
+6e465b_0022,0,0.136919,Discordant evidence — manual review
+6ed561_0051,1,0.397813,Corroborating evidence
+6ed561_0052,0,0.365957,Discordant evidence — manual review
+6ed561_0058,1,0.52868,Corroborating evidence
+6ed561_0060,0,0.289387,Discordant evidence — manual review
+6f0e76_1647,1,0.430527,Corroborating evidence
+76182d_0029,0,0.237415,Discordant evidence — manual review
+76e7b3_0042,1,0.558556,Corroborating evidence
+76e7b3_0049,1,0.616432,Corroborating evidence
+76e7b3_0062,1,0.641177,Corroborating evidence
+76e7b3_0068,1,0.61093,Corroborating evidence
+76e7b3_0077,1,0.710771,Corroborating evidence
+76e7b3_0085,1,0.658515,Corroborating evidence
+76e7b3_0094,1,0.553723,Corroborating evidence
+76e7b3_0098,1,0.563265,Corroborating evidence
+76e7b3_0099,1,0.560599,Corroborating evidence
+76e7b3_0104,1,0.575355,Corroborating evidence
+76e7b3_0108,1,0.488245,Corroborating evidence
+76e7b3_0122,1,0.736076,Corroborating evidence
+77136c_0109,0,0.364873,Discordant evidence — manual review
+77136c_0249,1,0.597803,Corroborating evidence
+794ad4_0217,0,0.353696,Discordant evidence — manual review
+79c471_0056,1,0.506869,Corroborating evidence
+79c471_0246,1,0.702402,Corroborating evidence
+79c471_2330,1,0.562713,Corroborating evidence
+7a9471_0191,1,0.426549,Corroborating evidence
+7f641f_0019,1,0.468947,Corroborating evidence
+7f641f_0160,1,0.589782,Corroborating evidence
+7f641f_0375,0,0.365826,Discordant evidence — manual review
+7f641f_0441,1,0.55859,Corroborating evidence
+80742f_2050,1,0.518405,Corroborating evidence
+80742f_2072,1,0.402969,Corroborating evidence
+80742f_2076,0,0.365907,Discordant evidence — manual review
+80742f_2080,1,0.490457,Corroborating evidence
+80742f_2081,1,0.500797,Corroborating evidence
+812446_0285,1,0.718135,Corroborating evidence
+815f94_0073,1,0.418423,Corroborating evidence
+81b012_0470,1,0.562858,Corroborating evidence
+8234d1_0170,0,0.271623,Discordant evidence — manual review
+859a6a_0321,1,0.639848,Corroborating evidence
+859a6a_5703,1,0.591885,Corroborating evidence
+859a6a_6096,0,0.328055,Discordant evidence — manual review
+859a6a_6099,0,0.350886,Discordant evidence — manual review
+866cd1_0155,0,0.208264,Discordant evidence — manual review
+86ad8f_0017,1,0.483439,Corroborating evidence
+86ad8f_0246,0,0.36423,Discordant evidence — manual review
+86ad8f_0249,1,0.387016,Corroborating evidence
+86bbbc_0189,0,0.305296,Discordant evidence — manual review
+86bbbc_0201,1,0.564783,Insufficient evidence — manual review
+888e8a_0127,0,0.367774,Discordant evidence — manual review
+888e8a_0128,1,0.575921,Corroborating evidence
+888e8a_0130,1,0.54938,Corroborating evidence
+8af63e_0184,0,0.221916,Discordant evidence — manual review
+8af63e_0202,0,0.350354,Discordant evidence — manual review
+8af63e_0504,0,0.218577,Discordant evidence — manual review
+8af63e_0647,0,0.207143,Discordant evidence — manual review
+8af63e_0865,0,0.307282,Discordant evidence — manual review
+8b1d42_0031,1,0.55298,Corroborating evidence
+8c1f64_0008,1,0.677709,Corroborating evidence
+8cedaf_0059,1,0.606999,Corroborating evidence
+8cedaf_0139,1,0.584475,Corroborating evidence
+8cedaf_0147,1,0.483573,Corroborating evidence
+8d8d82_0112,1,0.780179,Corroborating evidence
+8dc2c4_0057,1,0.413837,Corroborating evidence
+8eaf47_0431,1,0.40633,Corroborating evidence
+8f5f43_0171,1,0.668068,Corroborating evidence
+8f5f43_0178,1,0.606695,Corroborating evidence
+8f5f43_0332,1,0.469892,Corroborating evidence
+8f5f43_0480,1,0.555793,Corroborating evidence
+8f5f43_0577,1,0.547491,Corroborating evidence
+8f767d_0049,0,0.223582,Discordant evidence — manual review
+8f7c53_0055,1,0.48738,Corroborating evidence
+8f7c53_0553,1,0.663283,Corroborating evidence
+8f7c53_0728,1,0.69313,Corroborating evidence
+8f7c53_0822,1,0.66999,Corroborating evidence
+8f7c53_0837,1,0.772237,Corroborating evidence
+902590_0832,1,0.590819,Corroborating evidence
+902590_1107,1,0.739334,Insufficient evidence — manual review
+902590_1108,1,0.65752,Insufficient evidence — manual review
+902590_1109,1,0.756199,Insufficient evidence — manual review
+92ebb4_0040,1,0.51355,Corroborating evidence
+92fc27_0348,1,0.668972,Corroborating evidence
+969200_0015,0,0.365436,Discordant evidence — manual review
+98aab7_0052,0,0.222085,Discordant evidence — manual review
+98ccdd_0130,0,0.284732,Discordant evidence — manual review
+996dc7_0013,1,0.394889,Corroborating evidence
+996dc7_0151,0,0.28085,Discordant evidence — manual review
+996dc7_0153,0,0.359565,Discordant evidence — manual review
+996dc7_0300,0,0.303875,Discordant evidence — manual review
+9a5e2d_0111,1,0.748404,Corroborating evidence
+9a5e2d_0797,1,0.711989,Corroborating evidence
+9b5117_2212,0,0.330375,Discordant evidence — manual review
+9b5117_2510,1,0.469133,Corroborating evidence
+9b5117_2522,1,0.592169,Corroborating evidence
+9b5117_4672,1,0.562924,Corroborating evidence
+9b5117_4871,1,0.49931,Corroborating evidence
+9b90c2_0158,1,0.435911,Corroborating evidence
+9be76a_0103,1,0.375547,Corroborating evidence
+9be76a_0117,1,0.390226,Corroborating evidence
+9be76a_0169,0,0.358461,Discordant evidence — manual review
+9bf289_0830,0,0.257824,Discordant evidence — manual review
+9f2987_1190,1,0.519617,Corroborating evidence
+a06fbf_0373,0,0.180419,Discordant evidence — manual review
+a06fbf_0500,1,0.532279,Corroborating evidence
+a06fbf_0533,0,0.206333,Discordant evidence — manual review
+a0ee86_0019,1,0.442629,Corroborating evidence
+a0ee86_0029,1,0.532122,Corroborating evidence
+a0ee86_0070,0,0.331255,Discordant evidence — manual review
+a0ee86_0075,0,0.30106,Discordant evidence — manual review
+a11da1_3298,0,0.232849,Discordant evidence — manual review
+a11da1_3942,0,0.212512,Discordant evidence — manual review
+a11da1_4358,1,0.717215,Corroborating evidence
+a11da1_7379,1,0.47071,Corroborating evidence
+a11da1_7388,1,0.535422,Corroborating evidence
+a1a906_0038,1,0.604539,Corroborating evidence
+a1f11f_0149,0,0.220895,Discordant evidence — manual review
+a241ee_0831,1,0.533115,Corroborating evidence
+a259c6_4629,1,0.448418,Corroborating evidence
+a259c6_4839,1,0.59887,Corroborating evidence
+a259c6_4865,1,0.715212,Corroborating evidence
+a259c6_4872,1,0.588737,Corroborating evidence
+a259c6_4940,0,0.264821,Discordant evidence — manual review
+a32fdb_1334,1,0.61849,Insufficient evidence — manual review
+a32fdb_3120,1,0.515333,Insufficient evidence — manual review
+a32fdb_4805,1,0.548899,Insufficient evidence — manual review
+a32fdb_4815,1,0.57584,Insufficient evidence — manual review
+a32fdb_4834,1,0.469505,Insufficient evidence — manual review
+a3a527_0588,1,0.468865,Corroborating evidence
+a42432_0027,1,0.446276,Corroborating evidence
+a42432_0092,0,0.315006,Discordant evidence — manual review
+a42432_0138,0,0.354606,Discordant evidence — manual review
+a43688_0145,1,0.632974,Corroborating evidence
+a7f769_0051,1,0.709081,Corroborating evidence
+a7f769_0059,1,0.826456,Corroborating evidence
+a7f769_0062,1,0.787465,Corroborating evidence
+a87064_0103,1,0.443085,Corroborating evidence
+a87064_0108,1,0.493225,Corroborating evidence
+a87064_0111,1,0.747545,Corroborating evidence
+a8e34c_0087,1,0.57428,Corroborating evidence
+a8e34c_0122,0,0.371913,Discordant evidence — manual review
+a8e34c_0156,1,0.460727,Corroborating evidence
+aa2248_0017,0,0.140113,Discordant evidence — manual review
+aa90d1_0019,1,0.39594,Corroborating evidence
+ab92b0_0032,1,0.433748,Corroborating evidence
+abadce_0096,0,0.349508,Discordant evidence — manual review
+abadce_0099,0,0.226484,Discordant evidence — manual review
+abadce_0112,1,0.512244,Corroborating evidence
+abcf18_0103,0,0.33729,Discordant evidence — manual review
+adf314_0044,1,0.644813,Corroborating evidence
+adf314_0046,1,0.459329,Corroborating evidence
+adf314_0053,1,0.446613,Corroborating evidence
+adf314_0055,0,0.359759,Discordant evidence — manual review
+af50c5_0777,1,0.47885,Corroborating evidence
+b1f0fc_0211,1,0.512579,Corroborating evidence
+b25e32_0012,1,0.72009,Corroborating evidence
+b34eac_0097,1,0.474344,Corroborating evidence
+b5f57c_0066,1,0.636601,Corroborating evidence
+b5f57c_0231,1,0.65743,Corroborating evidence
+b87209_0103,1,0.754537,Corroborating evidence
+b8c9b3_0003,1,0.571188,Insufficient evidence — manual review
+b8c9b3_0293,1,0.680239,Insufficient evidence — manual review
+b8c9b3_0295,1,0.627748,Corroborating evidence
+b8c9b3_0296,1,0.43608,Corroborating evidence
+ba3513_0163,1,0.483038,Corroborating evidence
+bb6b1d_0708,1,0.501284,Corroborating evidence
+bb7f6d_0944,1,0.525477,Corroborating evidence
+bb7f6d_0963,0,0.312635,Discordant evidence — manual review
+bb7f6d_0965,0,0.229332,Discordant evidence — manual review
+bb7f6d_0974,1,0.376175,Corroborating evidence
+bb7f6d_0982,0,0.188296,Discordant evidence — manual review
+bbf5dc_0343,1,0.747879,Insufficient evidence — manual review
+bbf5dc_1329,1,0.468411,Insufficient evidence — manual review
+bbf5dc_1352,1,0.479429,Insufficient evidence — manual review
+bbf5dc_1427,1,0.5894,Insufficient evidence — manual review
+bdec2d_0064,0,0.128805,Discordant evidence — manual review
+c1f7bb_0092,1,0.507719,Corroborating evidence
+c20dc2_0061,0,0.213292,Discordant evidence — manual review
+c31f8e_0101,1,0.781018,Corroborating evidence
+c39171_0020,1,0.432171,Corroborating evidence
+c39171_0021,1,0.398055,Corroborating evidence
+c39171_0026,1,0.407255,Corroborating evidence
+c39171_0027,1,0.402103,Corroborating evidence
+c3b846_0150,1,0.624865,Corroborating evidence
+c4638b_0031,1,0.441391,Corroborating evidence
+c4638b_0069,1,0.48926,Corroborating evidence
+c4638b_0109,1,0.549351,Corroborating evidence
+c4638b_0118,1,0.540081,Corroborating evidence
+c4638b_0123,1,0.613941,Corroborating evidence
+c6504e_3489,1,0.445318,Corroborating evidence
+c6504e_4824,0,0.30638,Discordant evidence — manual review
+cac267_0872,0,0.157325,Discordant evidence — manual review
+cae797_0169,1,0.587817,Corroborating evidence
+cc24b3_0073,1,0.771401,Insufficient evidence — manual review
+cc24b3_0074,1,0.79821,Insufficient evidence — manual review
+cc24b3_0087,1,0.783893,Insufficient evidence — manual review
+ce1578_0495,0,0.275549,Discordant evidence — manual review
+ce1578_0500,1,0.460738,Corroborating evidence
+cfe739_0024,0,0.284741,Discordant evidence — manual review
+d004f8_0396,1,0.572528,Corroborating evidence
+d01ec7_0017,1,0.507899,Corroborating evidence
+d08026_0029,0,0.310167,Discordant evidence — manual review
+d08026_0034,0,0.246618,Discordant evidence — manual review
+d08e65_0566,0,0.360637,Discordant evidence — manual review
+d253ec_0086,1,0.421855,Corroborating evidence
+d2ada7_0026,1,0.56381,Corroborating evidence
+d4127b_0114,1,0.573039,Corroborating evidence
+d42053_2079,0,0.182655,Discordant evidence — manual review
+d42053_5858,0,0.233608,Discordant evidence — manual review
+d642b6_0024,1,0.374227,Corroborating evidence
+d70958_0241,1,0.635343,Corroborating evidence
+d70958_0385,1,0.715373,Corroborating evidence
+d78033_1517,1,0.4214,Insufficient evidence — manual review
+d78033_1521,1,0.525166,Insufficient evidence — manual review
+d7cfbb_0007,0,0.288519,Discordant evidence — manual review
+d9bfb6_0053,0,0.367517,Discordant evidence — manual review
+d9bfb6_0054,0,0.345062,Discordant evidence — manual review
+daa9ea_0044,1,0.60976,Corroborating evidence
+daa9ea_0101,1,0.59438,Corroborating evidence
+daa9ea_0639,0,0.317965,Discordant evidence — manual review
+daa9ea_0641,0,0.308559,Discordant evidence — manual review
+daa9ea_0645,0,0.307787,Discordant evidence — manual review
+db7942_0008,0,0.272121,Discordant evidence — manual review
+db7fc5_0886,0,0.280424,Discordant evidence — manual review
+dc3f8b_0024,1,0.499258,Corroborating evidence
+dd754e_0099,1,0.439825,Corroborating evidence
+df8187_0050,0,0.279488,Discordant evidence — manual review
+e07c36_0066,1,0.670349,Corroborating evidence
+e07c36_0783,1,0.500073,Corroborating evidence
+e07c36_0878,1,0.560029,Corroborating evidence
+e07c36_0921,1,0.649266,Corroborating evidence
+e07c36_2610,1,0.649386,Corroborating evidence
+e09c60_2400,0,0.287278,Discordant evidence — manual review
+e100f6_0051,0,0.197697,Discordant evidence — manual review
+e11178_0834,1,0.576459,Corroborating evidence
+e2aad2_0081,0,0.199385,Discordant evidence — manual review
+e3295f_0040,1,0.44073,Corroborating evidence
+e3295f_0044,1,0.568731,Insufficient evidence — manual review
+e3295f_0105,1,0.300222,Insufficient evidence — manual review
+e3c4d9_0343,0,0.252032,Discordant evidence — manual review
+e45a18_0042,1,0.716094,Corroborating evidence
+e45a18_0105,1,0.652589,Corroborating evidence
+e47db1_0066,1,0.657356,Corroborating evidence
+e50b1d_0014,1,0.525166,Corroborating evidence
+e5843c_5196,1,0.735671,Corroborating evidence
+e5843c_5336,1,0.704093,Corroborating evidence
+e5843c_6620,1,0.792038,Corroborating evidence
+e8517f_0136,1,0.676095,Corroborating evidence
+ebc7c4_0038,1,0.520241,Corroborating evidence
+ed4349_0104,1,0.583172,Corroborating evidence
+ed4349_0124,1,0.71533,Corroborating evidence
+eddc25_0101,1,0.460983,Corroborating evidence
+eddc25_0154,1,0.460336,Corroborating evidence
+eddc25_0169,1,0.447605,Corroborating evidence
+eed075_0107,1,0.402003,Corroborating evidence
+eed075_0111,0,0.28222,Discordant evidence — manual review
+f11bc9_0345,1,0.617744,Corroborating evidence
+f15dee_2699,0,0.318336,Discordant evidence — manual review
+f4488e_0206,0,0.234311,Discordant evidence — manual review
+f7877e_0026,1,0.462129,Corroborating evidence
+f7880c_0044,1,0.584112,Corroborating evidence
+f7880c_0045,1,0.418004,Corroborating evidence
+f8575f_0003,1,0.568871,Insufficient evidence — manual review
+f8575f_0006,1,0.484726,Insufficient evidence — manual review
+f8575f_0007,1,0.470426,Insufficient evidence — manual review
+f8575f_0009,0,0.328652,Discordant evidence — manual review
+f8575f_0011,0,0.334303,Discordant evidence — manual review
+fb7dda_0228,1,0.667405,Corroborating evidence
+fb7dda_0398,1,0.730207,Corroborating evidence
+fce8b4_0026,1,0.382768,Corroborating evidence
+ffad1e_0211,1,0.578485,Corroborating evidence

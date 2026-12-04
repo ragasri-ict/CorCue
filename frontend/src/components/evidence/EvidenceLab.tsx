@@ -6,6 +6,7 @@ interface EvidenceLabProps {
   data: EvidenceLabData | null;
   loading: boolean;
   onInspectCase: (recordId: string) => void;
+  onOpenChallenge?: () => void;
 }
 
 function pct(v: number): string {
@@ -117,7 +118,7 @@ function HorizontalMetricsChart({ rows, title }: { rows: ChartRow[]; title: stri
 
 const EXPORTED_CASES = new Set(["v579l", "v179l", "a185l", "v221l", "f543l", "f545l", "v815l", "t383l"]);
 
-export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) {
+export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: EvidenceLabProps) {
   const [resilienceCases, setResilienceCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
   const [selectedResId, setSelectedResId] = useState<string>("v579l");
   const [selectedResMode, setSelectedResMode] = useState<string>("all_pulsatile_removed");
@@ -156,7 +157,9 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
     baselines_comparison: baseComp,
     external_validation: extVal,
     failure_atlas: atlas,
+    external_failure_atlas: extAtlas,
     signal_resilience: resilience,
+    safety_failure_investigation: safetyAudit,
     cpu_latency_profile: cpuLat,
   } = data;
 
@@ -548,20 +551,92 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                     falseLabel={`False VT (n=${extVal.vtac_test_metrics.false_alarms})`}
                     m={extVal.vtac_test_metrics}
                   />
-                  <div style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)", marginTop: 8 }}>
-                    <strong>Subgroup Transfer Breakdown:</strong> With ABP (n=
-                    {extVal.subgroups_diagnostic.with_abp.episodes}): Sens{" "}
-                    {pct(extVal.subgroups_diagnostic.with_abp.sensitivity)}, Spec{" "}
-                    {pct(extVal.subgroups_diagnostic.with_abp.specificity)}, FN{" "}
-                    {extVal.subgroups_diagnostic.with_abp.fn}. Without ABP (n=
-                    {extVal.subgroups_diagnostic.without_abp.episodes}): Sens{" "}
-                    {pct(extVal.subgroups_diagnostic.without_abp.sensitivity)}, Spec{" "}
-                    {pct(extVal.subgroups_diagnostic.without_abp.specificity)}, FN{" "}
-                    {extVal.subgroups_diagnostic.without_abp.fn}. Confidence intervals clustered by patient record ID
-                    (2,000 bootstrap replicates).
-                  </div>
+                  {extAtlas && (
+                    <table className="lab-table" style={{ marginTop: 10 }}>
+                      <thead>
+                        <tr>
+                          <th>Observational Subgroup</th>
+                          <th className="num">Episodes (Pts)</th>
+                          <th className="num">Sens [95% CI]</th>
+                          <th className="num">Spec [95% CI]</th>
+                          <th className="num">Abstain</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>With ABP Channel</td>
+                          <td className="num">
+                            {extAtlas.observational_abp_subgroups.with_abp.episodes} ({extAtlas.observational_abp_subgroups.with_abp.patient_records})
+                          </td>
+                          <td className="num">
+                            {pct(extAtlas.observational_abp_subgroups.with_abp.sensitivity)} · FN {extAtlas.observational_abp_subgroups.with_abp.fn}
+                          </td>
+                          <td className="num">{pct(extAtlas.observational_abp_subgroups.with_abp.specificity)}</td>
+                          <td className="num">{pct(extAtlas.observational_abp_subgroups.with_abp.abstention_rate)}</td>
+                        </tr>
+                        <tr>
+                          <td>Without ABP (PLETH Only)</td>
+                          <td className="num">
+                            {extAtlas.observational_abp_subgroups.without_abp.episodes} ({extAtlas.observational_abp_subgroups.without_abp.patient_records})
+                          </td>
+                          <td className="num">
+                            {pct(extAtlas.observational_abp_subgroups.without_abp.sensitivity)} · FN {extAtlas.observational_abp_subgroups.without_abp.fn}
+                          </td>
+                          <td className="num">{pct(extAtlas.observational_abp_subgroups.without_abp.specificity)}</td>
+                          <td className="num">{pct(extAtlas.observational_abp_subgroups.without_abp.abstention_rate)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  )}
+                  <p style={{ fontSize: 11, color: "var(--lab-ink-secondary)", marginTop: 6 }}>
+                    <strong>Observational Caution:</strong> {extAtlas?.observational_abp_subgroups.causal_caution ?? "Arterial line (ABP) presence reflects institutional protocol and patient acuity, NOT causal channel proof."}
+                  </p>
                 </div>
               </div>
+
+              {extAtlas && (
+                <div style={{ marginTop: 14 }}>
+                  <h3 className="lab-card-title" style={{ fontSize: 14, marginBottom: 8 }}>
+                    <span>External VTaC Failure Atlas — All {extAtlas.total_missed_genuine_vtac} Missed Genuine VT Alarms</span>
+                    <span className="lab-tag">Zero Post-Alarm Samples · Inspectable Waveforms</span>
+                  </h3>
+                  <div className="atlas-grid">
+                    {extAtlas.missed_genuine_vtac_alarms.map((vfn) => (
+                      <div key={vfn.event_id} className="atlas-case-card">
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                          <div>
+                            <strong className="mono">{vfn.event_id}</strong>{" "}
+                            <span style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)" }}>
+                              &middot; {vfn.failure_group}
+                            </span>
+                          </div>
+                          <button type="button" className="lab-action-btn" onClick={() => onInspectCase(vfn.event_id)}>
+                            Inspect waveform &rarr;
+                          </button>
+                        </div>
+                        <div className="mono" style={{ fontSize: 11, color: "#991b1b" }}>
+                          RF {vfn.rf_score.toFixed(4)} (&minus;{vfn.threshold_margin.toFixed(4)} below 0.3736) &middot;{" "}
+                          {vfn.adapted_channels} (raw: {vfn.raw_channels})
+                        </div>
+                        <div style={{ fontSize: 11.5 }}>
+                          <strong>Signals:</strong> ECG {vfn.measurements.best_ecg_rate_10s_bpm ?? "—"} bpm (SQI{" "}
+                          {vfn.measurements.best_ecg_sqi_10s?.toFixed(2) ?? "—"}, QRS{" "}
+                          {vfn.measurements.best_ecg_qrs_width_15s_ms ?? "—"} ms, corr{" "}
+                          {vfn.measurements.best_ecg_morph_corr?.toFixed(2) ?? "—"}) vs{" "}
+                          {vfn.measurements.best_pulsatile_source ?? "Pulse"}{" "}
+                          {vfn.measurements.best_pulsatile_rate_10s_bpm ?? "—"} bpm (SQI{" "}
+                          {vfn.measurements.best_pulsatile_sqi_10s?.toFixed(2) ?? "—"}
+                          {vfn.measurements.abp_min4s_pp_ratio_15vbase !== null
+                            ? `, PP ratio ${vfn.measurements.abp_min4s_pp_ratio_15vbase.toFixed(2)}`
+                            : ""}
+                          ).
+                        </div>
+                        <div style={{ fontSize: 11.5 }}>{vfn.failure_explanation}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
         </section>
@@ -730,6 +805,28 @@ export function EvidenceLab({ data, loading, onInspectCase }: EvidenceLabProps) 
                   </tbody>
                 </table>
               </div>
+
+              {safetyAudit && (
+                <div className="lab-warning-box" style={{ marginTop: 12 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    <strong>Safety Failure Audit &amp; Experimental Dev Mitigation (v1.3.0-exp)</strong>
+                    {onOpenChallenge && (
+                      <button type="button" className="lab-action-btn" onClick={onOpenChallenge}>
+                        Explore Live in Challenge CorCue &rarr;
+                      </button>
+                    )}
+                  </div>
+                  <p style={{ margin: "6px 0", fontSize: 12 }}>
+                    <strong>Root Cause:</strong> {safetyAudit.root_cause_summary}{" "}
+                    ({safetyAudit.holdout_noisy_ecg_failure_mechanism.fns_with_clean_pulsatile_masking_ecg}/
+                    {safetyAudit.holdout_noisy_ecg_failure_mechanism.total_noisy_holdout_fns} noisy holdout FNs had clean
+                    pulsatile channels [median SQI {safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_puls_sqi_10s.toFixed(2)}] masking degraded ECG [median SQI {safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_ecg_sqi_10s.toFixed(3)}]).
+                    Experimental gate <code>v1.3.0-exp</code> reduced noisy-ECG Dev (*s) FNs from 13 to 1 (Sens{" "}
+                    <code>91.50% &rarr; 99.35%</code>) and on <em>post-hoc exploratory</em> Holdout reduced noisy FNs
+                    from 26 to 12 (<code>81.56% &rarr; 91.49%</code>), at a lower clean specificity trade-off (<code>50.43% &rarr; 41.03%</code>). Frozen <code>v1.2.0</code> remains unchanged.
+                  </p>
+                </div>
+              )}
 
               {activeShowcase && cleanCond && stressCond && (
                 <div className="resilience-compare-box">

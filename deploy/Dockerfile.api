@@ -1,0 +1,22 @@
+# Optional CPU-bounded FastAPI research inference container for Challenge CorCue & 75,000-sample verification.
+# Requires de-identified Challenge 2015 WFDB records mounted or copied under /app/data/raw/training
+# (never baked into public Git repositories).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    CORCUE_RATE_LIMIT_PER_MIN=30 \
+    CORCUE_CORS_ORIGINS="*"
+
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY corcue ./corcue
+COPY models/final_corcue_v1 ./models/final_corcue_v1
+COPY data/manifests ./data/manifests
+COPY protocol.json ./protocol.json
+
+EXPOSE 8000
+CMD ["uvicorn", "corcue.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

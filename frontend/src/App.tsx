@@ -8,8 +8,10 @@ import { EvidenceInspector } from "./components/workspace/EvidenceInspector";
 import { EvidencePassportModal } from "./components/workspace/EvidencePassportModal";
 import { CustomUploadModal } from "./components/workspace/CustomUploadModal";
 import { EvidenceLab } from "./components/evidence/EvidenceLab";
+import { ChallengeCorcueView } from "./components/challenge/ChallengeCorcueView";
 
-type ActiveTab = "workspace" | "evidence";
+type ActiveTab = "workspace" | "challenge" | "evidence";
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 export interface BackendHealth {
   checked: boolean;
@@ -59,7 +61,7 @@ export function App() {
       });
       return;
     }
-    fetch("/api/v1/health")
+    fetch(`${API_BASE_URL}/api/v1/health`)
       .then(async (r) => {
         const ct = r.headers.get("content-type") ?? "";
         if (!r.ok || !ct.includes("application/json")) {
@@ -190,7 +192,7 @@ export function App() {
     setLiveLoading(true);
     setLiveError(null);
     try {
-      const resp = await fetch("/api/v1/verify-recorded-case", {
+      const resp = await fetch(`${API_BASE_URL}/api/v1/verify-recorded-case`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
@@ -256,6 +258,13 @@ export function App() {
           </button>
           <button
             type="button"
+            className={`mode-tab ${activeTab === "challenge" ? "active" : ""}`}
+            onClick={() => setActiveTab("challenge")}
+          >
+            Challenge CorCue
+          </button>
+          <button
+            type="button"
             className={`mode-tab ${activeTab === "evidence" ? "active" : ""}`}
             onClick={() => setActiveTab("evidence")}
           >
@@ -316,8 +325,21 @@ export function App() {
             onOpenPassport={() => setShowPassport(true)}
           />
         </div>
+      ) : activeTab === "challenge" ? (
+        <ChallengeCorcueView
+          labData={labData}
+          apiOnline={backendHealth.online && backendHealth.rawAvailable}
+          apiBaseUrl={API_BASE_URL}
+          onJumpToWorkspace={handleInspectCaseFromLab}
+          onJumpToEvidenceLab={() => setActiveTab("evidence")}
+        />
       ) : (
-        <EvidenceLab data={labData} loading={loadingLab} onInspectCase={handleInspectCaseFromLab} />
+        <EvidenceLab
+          data={labData}
+          loading={loadingLab}
+          onInspectCase={handleInspectCaseFromLab}
+          onOpenChallenge={() => setActiveTab("challenge")}
+        />
       )}
 
       {uploadBanner && (

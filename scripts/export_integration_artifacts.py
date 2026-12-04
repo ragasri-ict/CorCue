@@ -109,8 +109,10 @@ def main() -> int:
             "model_metadata": bundle["model_metadata"],
             "baselines_comparison": _opt_json("baselines_comparison.json"),
             "external_validation": _opt_json("external_results.json"),
+            "external_failure_atlas": _opt_json("external_failure_atlas.json"),
             "failure_atlas": _opt_json("failure_atlas.json"),
             "signal_resilience": _opt_json("signal_resilience.json"),
+            "safety_failure_investigation": _opt_json("safety_failure_investigation.json"),
             "cpu_latency_profile": _opt_json("cpu_latency_profile.json"),
         }
         FRONTEND_LAB_JSON.write_text(json.dumps(lab_payload, indent=2), encoding="utf-8")
