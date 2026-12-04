@@ -6,10 +6,10 @@
     "dev_manifest_sha256_match": true,
     "holdout_manifest_sha256_match": true
   },
-  "live_flagship_challenge_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 3910.5 ms \u00b7 75,000 samples/ch",
+  "live_flagship_challenge_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 500.3 ms \u00b7 75,000 samples/ch",
   "live_guided_step4_exp_verdict": "Insufficient evidence \u2014 manual review",
   "challenge_rf_gini_and_seed_visible": true,
-  "live_workspace_queue_count": 43,
+  "live_workspace_queue_count": 46,
   "live_workspace_75k_api_verified": true,
   "passport_hash_and_repro_visible": true,
   "evidence_lab_light_logo_ok": true,

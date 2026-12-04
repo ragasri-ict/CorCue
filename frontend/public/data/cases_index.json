@@ -927,5 +927,71 @@
     "best_ecg_sqi_10s": 0.799,
     "best_pulsatile_sqi_10s": 0.973,
     "historical_label": 1
+  },
+  {
+    "record_id": "v133l",
+    "alarm_type": "Ventricular_Tachycardia",
+    "split": "locked_holdout_demo",
+    "demo_category": "challenge_corcue_showcase",
+    "status_final": "Corroborating evidence",
+    "final_score": 0.6511,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.6511,
+    "channels": [
+      "II",
+      "MCL",
+      "ABP",
+      "RESP"
+    ],
+    "pleth_present": false,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.99,
+    "best_pulsatile_sqi_10s": 0.94,
+    "historical_label": 1
+  },
+  {
+    "record_id": "b659l",
+    "alarm_type": "Bradycardia",
+    "split": "locked_holdout_demo",
+    "demo_category": "challenge_corcue_showcase",
+    "status_final": "Corroborating evidence",
+    "final_score": 0.7347,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.7347,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "ABP"
+    ],
+    "pleth_present": true,
+    "abp_present": true,
+    "best_ecg_sqi_10s": 0.96,
+    "best_pulsatile_sqi_10s": 0.75,
+    "historical_label": 1
+  },
+  {
+    "record_id": "a161l",
+    "alarm_type": "Asystole",
+    "split": "locked_holdout_demo",
+    "demo_category": "challenge_corcue_showcase",
+    "status_final": "Corroborating evidence",
+    "final_score": 0.6739,
+    "status_b1": "Corroborating evidence",
+    "status_rf": "Corroborating evidence",
+    "rf_score": 0.6739,
+    "channels": [
+      "II",
+      "V",
+      "PLETH",
+      "RESP"
+    ],
+    "pleth_present": true,
+    "abp_present": false,
+    "best_ecg_sqi_10s": 0.91,
+    "best_pulsatile_sqi_10s": 1.0,
+    "historical_label": 1
   }
 ]

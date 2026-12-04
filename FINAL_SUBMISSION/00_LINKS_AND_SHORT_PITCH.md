@@ -1,0 +1,21 @@
+# CorCue — Consolidated Final Submission Index
+
+- **Project Name:** `CorCue`
+- **Short Tagline:** `Beyond the beep. — Vendor-neutral secondary evidence verification & failure analysis for critical ICU arrhythmia alarms, without ever suppressing bedside alerts.`
+- **Live Public Application & Serverless API:** https://corcue-icu.vercel.app
+- **Public GitHub URL:** *Run push steps in `../OPEN_FIRST_AT_8AM.md` then paste URL here.*
+- **Approved Devpost Cover (`1280×720`):** `corcue-devpost-thumbnail.png`
+- **Opening Video Slate (`1920×1080`):** `corcue-presentation-cover.png`
+
+## Folder Contents
+- `DEVPOST_DRAFT.md` — Full 20-section Devpost written submission
+- `PROJECT_DESCRIPTION.md` — Concise project summary & short pitch
+- `DEMO_SCRIPT.md` — Exact `2:10` word-for-word narration script
+- `SCREEN_RECORDING_PLAN.md` — Timestamped storyboard & backup plan
+- `CORCUE_SUBTITLES.srt` — Timecoded `.srt` captions
+- `FOUNDER_DEFENSE.md` — 1-page morning revision sheet + 30 judge Q&As
+- `SCIENTIFIC_INTEGRITY_REPORT.md` — Auto-generated tables, paired CIs, McNemar, cost-ratios, calibration
+- `LIMITATIONS.md` — Honest limitations & negative findings
+- `SUBMISSION_CHECKLIST.md` — Official Devpost rules & submission verification
+- `screenshots/` — Best desktop, presentation, Passport & mobile PNG captures
+- `verification/` — Live Playwright, performance, Red Team leakage/retraining, and clean-repro JSON logs

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AlarmCategory, VerificationResponse } from "../../types/contract";
 
 interface CustomUploadModalProps {
@@ -10,6 +10,14 @@ interface CustomUploadModalProps {
 export function CustomUploadModal({ liveAvailable, onResult, onClose }: CustomUploadModalProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -72,7 +80,16 @@ export function CustomUploadModal({ liveAvailable, onResult, onClose }: CustomUp
           <strong>STRICT PRIVACY &amp; FORMAT CONTRACT:</strong> Upload ONLY de-identified research JSON recordings (never PHI/PII). Requires <code>sampling_rate_hz = 250.0</code>, <code>300.0s</code> (<code>75,000</code> samples/channel), allowed WFDB channel names, physical units (<code>mV</code>, <code>mmHg</code>, <code>NU</code>), and &ge;1 ECG + &ge;1 pulsatile channel. Unsupported inputs fail explicitly (422 / 413).
         </div>
         <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
-          <input type="file" accept=".json,application/json" onChange={handleFileChange} disabled={loading || !liveAvailable} />
+          <label htmlFor="corcue-json-upload" style={{ fontSize: 12, fontWeight: 600 }}>
+            Select de-identified 250 Hz 300s JSON waveform file:
+          </label>
+          <input
+            id="corcue-json-upload"
+            type="file"
+            accept=".json,application/json"
+            onChange={handleFileChange}
+            disabled={loading || !liveAvailable}
+          />
           {!liveAvailable && (
             <div className="lab-alert-box">
               Backend `/api/v1/verify-alarm` is unavailable in public static mode. CorCue never simulates live inference on arbitrary uploads without the FastAPI engine.

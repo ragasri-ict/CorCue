@@ -1,0 +1,100 @@
+{
+  "verified_url": "https://corcue-icu.vercel.app",
+  "measured_at_utc": "2026-12-04T20:18:53Z",
+  "initial_load": {
+    "wall_clock_ready_ms": 3006.16,
+    "domContentLoadedMs": 1269,
+    "loadEventMs": 1269,
+    "firstContentfulPaintMs": 1512,
+    "jsHeapMB": 26.6
+  },
+  "serverless_challenge_corcue_inference": {
+    "cold_or_first_run_ms": 4515.19,
+    "first_run_server_banner": "LIVE RUNTIME CPU INFERENCE \u00b7 3151.8 ms \u00b7 75,000 samples/ch",
+    "warm_second_run_ms": 1939.01,
+    "environment": "Vercel Serverless Python 3.12 + SciPy + scikit-learn + on-demand PhysioNet WFDB fetch"
+  },
+  "end_to_end_passport_and_a11y": {
+    "passport_has_challenge_stress_meta": true,
+    "passport_closed_by_escape": true,
+    "upload_label_for_ok": true,
+    "challenge": {
+      "imgsMissingAlt": 0,
+      "btnsWithoutName": 0,
+      "hasNav": true,
+      "hasH1": true,
+      "hasH2": true
+    }
+  },
+  "five_viewport_overflow_matrix": {
+    "challenge": {
+      "1920x1080": {
+        "scrollW": 1920,
+        "innerW": 1920
+      },
+      "1440x900": {
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "1280x720": {
+        "scrollW": 1280,
+        "innerW": 1280
+      },
+      "768x1024": {
+        "scrollW": 768,
+        "innerW": 768
+      },
+      "390x844": {
+        "scrollW": 390,
+        "innerW": 390
+      }
+    },
+    "workspace": {
+      "1920x1080": {
+        "scrollW": 1920,
+        "innerW": 1920
+      },
+      "1440x900": {
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "1280x720": {
+        "scrollW": 1280,
+        "innerW": 1280
+      },
+      "768x1024": {
+        "scrollW": 768,
+        "innerW": 768
+      },
+      "390x844": {
+        "scrollW": 390,
+        "innerW": 390
+      }
+    },
+    "evidence": {
+      "1920x1080": {
+        "scrollW": 1920,
+        "innerW": 1920
+      },
+      "1440x900": {
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "1280x720": {
+        "scrollW": 1280,
+        "innerW": 1280
+      },
+      "768x1024": {
+        "scrollW": 768,
+        "innerW": 768
+      },
+      "390x844": {
+        "scrollW": 390,
+        "innerW": 390
+      }
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": []
+}

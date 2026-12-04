@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import type { CaseDetail, VerificationResponse } from "../../types/contract";
 
-interface ChallengeAuditMeta {
+export interface ChallengeAuditMeta {
   title: string;
   mode: string;
   seed: number;
@@ -28,6 +29,13 @@ export function EvidencePassportModal({
   challengeAudit = null,
   onClose,
 }: EvidencePassportModalProps) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   const prov = response.provenance;
   const ev = response.physiological_evidence;
   const presentSignals = response.channel_assessments.filter((c) => c.present).map((c) => c.channel_name);

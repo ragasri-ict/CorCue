@@ -3,7 +3,7 @@
 **Project Name:** CorCue
 **Tagline:** Beyond the beep. — Critical Care Alarm Intelligence (Vendor-neutral secondary physiological evidence verification for ICU arrhythmia alarms, without ever suppressing bedside alerts.)
 
-**Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly on the **60-Second Flagship Challenge CorCue Experience**, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `43`-case static fallback.)*
+**Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly on the **60-Second Flagship Challenge CorCue Experience**, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `46`-case static fallback.)*
 **Downloadable Auto-Generated Scientific Report:** [`reports/SCIENTIFIC_INTEGRITY_REPORT.md`](file:///c:/Users/Lenovo/Projects/CorCue/reports/SCIENTIFIC_INTEGRITY_REPORT.md)
 
 > **Research & Safety Mandate:** CorCue is a retrospectively evaluated research prototype, **not** a clinically validated or FDA-cleared medical device. It **never** suppresses, mutes, dismisses, or delays bedside ICU alarms, and signal discordance never establishes that a true crisis is absent.
@@ -25,7 +25,7 @@ Opening directly on **`Challenge CorCue`**, any reviewer can walk end-to-end acr
 3. **Discovered Model Failure (`v133l`, `0.35 mV` ECG noise):** Clean arterial pulse (`SQI 0.94`) masks ruined ECG (`SQI 0.29`) in frozen `corcue/policy.py`, collapsing holdout sensitivity **`97.16% -> 81.56%`** (`26/26` noisy FNs). Clicking **`Run Live Runtime CPU Inference (300s)`** executes full `75,000`-sample Python inference live over HTTPS.
 4. **Experimental Bilateral Mitigation (`v1.3.0-exp`):** Detects unreadable ECG despite clean pulse (`Dev FNs 13 -> 1`), displaying the exact sensitivity-vs-abstention burden trade-off.
 
-Paired secondary modules expose the **`43`-case Investigation Workspace** (synchronized zoom/pan/crosshair, per-lead `Evidence Comparison`, printable **Evidence Passport**, de-identified local JSON schema check) and the **§1–§6 Evidence Lab Monograph**.
+Paired secondary modules expose the **`46`-case Investigation Workspace** (synchronized zoom/pan/crosshair, per-lead `Evidence Comparison`, printable **Evidence Passport** exported from both Workspace & Challenge CorCue, de-identified local JSON schema check) and the **§1–§6 Evidence Lab Monograph**.
 
 ---
 

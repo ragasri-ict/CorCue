@@ -14,6 +14,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 import csv
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -298,7 +299,7 @@ def _load_wfdb_record(rec_id: str) -> wfdb.Record:
                     part.unlink(missing_ok=True)
                 raise HTTPException(
                     status_code=503,
-                    detail=f"Public PhysioNet record fetch unavailable for {rec_id}.{ext}: {exc}",
+                    detail=f"Public PhysioNet record fetch unavailable for {rec_id}.",
                 ) from exc
 
     return wfdb.rdrecord(str(TMP_WFDB_DIR / rec_id))
@@ -435,6 +436,12 @@ def verify_alarm(req: VerifyAlarmRequest) -> dict[str, Any]:
                 detail=f"Channel {ch.name!r} exceeds maximum length ({n_samples} > {MAX_INPUT_SAMPLES} samples).",
             )
         lengths.append(n_samples)
+        for sample_v in ch.samples[:EXPECTED_PRE_ALARM_SAMPLES]:
+            if sample_v is not None and (not math.isfinite(float(sample_v)) or abs(float(sample_v)) > 1e6):
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Channel {ch.name!r} contains non-finite or extreme magnitude sample outside [-1e6, 1e6].",
+                )
 
     if ecg_count < 1 or pulsatile_count < 1:
         raise HTTPException(

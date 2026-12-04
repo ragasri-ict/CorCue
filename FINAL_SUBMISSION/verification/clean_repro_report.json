@@ -1,0 +1,86 @@
+{
+  "scope": "full",
+  "scope_disclosure": "Reproduces frozen-model inference, checksums, adapted baseline, VTaC transfer, and synthetic stress scenarios from committed frozen pipeline; does NOT claim end-to-end model retraining reproduction.",
+  "python_executable": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\corcue_clean_env_xpcj3pdi\\.venv_clean\\Scripts\\python.exe",
+  "python_version": "3.11.9",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "wfdb": "5.17.0"
+  },
+  "dataset_sha256_ok": 1502,
+  "dataset_sha256_fail": 0,
+  "artifact_hashes": {
+    "protocol_sha256_match": true,
+    "model_pipeline_sha256_match": true,
+    "dev_manifest_sha256_match": true,
+    "holdout_manifest_sha256_match": true
+  },
+  "reproduced_confusion_matrix": {
+    "tp": 137,
+    "fp": 116,
+    "tn": 118,
+    "fn": 4
+  },
+  "reproduced_metrics": {
+    "sensitivity": 0.9716,
+    "specificity": 0.5043,
+    "challenge_2015_score": 0.6522
+  },
+  "parity_vs_frozen": {
+    "predictions_identical_375_of_375": true,
+    "status_strings_identical_375_of_375": true,
+    "max_abs_score_diff": 0.0
+  },
+  "baseline_adaptation_repro": {
+    "episodes": 375,
+    "tp": 102,
+    "fp": 119,
+    "tn": 115,
+    "fn": 39,
+    "sensitivity": 0.7234,
+    "specificity": 0.4915,
+    "challenge_2015_score": 0.4087,
+    "matches_frozen_baselines_comparison": true
+  },
+  "resilience_repro": {
+    "all_pulsatile_removed": {
+      "tp": 141,
+      "fp": 234,
+      "tn": 0,
+      "fn": 0,
+      "abstentions": 375,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "challenge_2015_score": 0.376,
+      "matches_reported": true
+    },
+    "ecg_gaussian_noise_30s": {
+      "tp": 115,
+      "fp": 61,
+      "tn": 173,
+      "fn": 26,
+      "abstentions": 12,
+      "sensitivity": 0.8156,
+      "specificity": 0.7393,
+      "challenge_2015_score": 0.6013,
+      "matches_reported": true
+    }
+  },
+  "external_vtac_repro": {
+    "status": "VERIFIED",
+    "files_sha256_ok": 964,
+    "files_sha256_fail": 0,
+    "episodes": 482,
+    "tp": 130,
+    "fp": 223,
+    "tn": 122,
+    "fn": 7,
+    "abstentions": 48,
+    "predictions_identical_482_of_482": true,
+    "status_strings_identical_482_of_482": true,
+    "max_abs_score_diff": 0.0
+  }
+}

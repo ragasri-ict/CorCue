@@ -5,7 +5,7 @@ import { SafetyBanner } from "./components/ui/SafetyBanner";
 import { CaseQueue } from "./components/workspace/CaseQueue";
 import { WaveformViewer } from "./components/workspace/WaveformViewer";
 import { EvidenceInspector } from "./components/workspace/EvidenceInspector";
-import { EvidencePassportModal } from "./components/workspace/EvidencePassportModal";
+import { EvidencePassportModal, type ChallengeAuditMeta } from "./components/workspace/EvidencePassportModal";
 import { CustomUploadModal } from "./components/workspace/CustomUploadModal";
 import { EvidenceLab } from "./components/evidence/EvidenceLab";
 import { ChallengeCorcueView } from "./components/challenge/ChallengeCorcueView";
@@ -47,6 +47,7 @@ export function App() {
   const [labData, setLabData] = useState<EvidenceLabData | null>(null);
   const [loadingLab, setLoadingLab] = useState<boolean>(true);
   const [showPassport, setShowPassport] = useState<boolean>(false);
+  const [challengePassportAudit, setChallengePassportAudit] = useState<ChallengeAuditMeta | null>(null);
   const [showUpload, setShowUpload] = useState<boolean>(false);
   const [uploadBanner, setUploadBanner] = useState<string | null>(null);
 
@@ -245,6 +246,14 @@ export function App() {
     setActiveTab("workspace");
   };
 
+  const handleExportChallengePassport = (recordId: string, audit: ChallengeAuditMeta) => {
+    setChallengePassportAudit(audit);
+    if (selectedId !== recordId) {
+      setSelectedId(recordId);
+    }
+    setShowPassport(true);
+  };
+
   return (
     <div className="app-shell">
       <header className="top-bar">
@@ -337,6 +346,7 @@ export function App() {
           apiBaseUrl={API_BASE_URL}
           onJumpToWorkspace={handleInspectCaseFromLab}
           onJumpToEvidenceLab={() => setActiveTab("evidence")}
+          onExportChallengePassport={handleExportChallengePassport}
         />
       ) : (
         <EvidenceLab
@@ -361,7 +371,11 @@ export function App() {
           caseData={caseData}
           response={activeResponse}
           liveMode={liveResponse !== null && liveResponse.record_id === caseData.record_id}
-          onClose={() => setShowPassport(false)}
+          challengeAudit={challengePassportAudit}
+          onClose={() => {
+            setShowPassport(false);
+            setChallengePassportAudit(null);
+          }}
         />
       )}
 

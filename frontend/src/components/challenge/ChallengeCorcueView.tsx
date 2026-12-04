@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ResilienceSignalCanvas } from "../evidence/ResilienceSignalCanvas";
 import { StatusBadge } from "../ui/StatusBadge";
+import type { ChallengeAuditMeta } from "../workspace/EvidencePassportModal";
 import type {
   ChallengeCorcueLiveResponse,
   EvidenceLabData,
@@ -13,6 +14,7 @@ interface ChallengeCorcueViewProps {
   apiBaseUrl: string;
   onJumpToWorkspace: (recordId: string) => void;
   onJumpToEvidenceLab: () => void;
+  onExportChallengePassport: (recordId: string, audit: ChallengeAuditMeta) => void;
 }
 
 const STATIC_DEMO_BUILD = import.meta.env.VITE_STATIC_DEMO === "true";
@@ -57,6 +59,7 @@ export function ChallengeCorcueView({
   apiBaseUrl,
   onJumpToWorkspace,
   onJumpToEvidenceLab,
+  onExportChallengePassport,
 }: ChallengeCorcueViewProps) {
   const [cases, setCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
   const [topFeatures, setTopFeatures] = useState<TopRfFeature[]>([]);
@@ -70,6 +73,8 @@ export function ChallengeCorcueView({
   const [liveResult, setLiveResult] = useState<ChallengeCorcueLiveResponse | null>(null);
   const [liveLoading, setLiveLoading] = useState(false);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const reqKeyRef = useRef<string>("");
 
   const GUIDED_STEPS = [
     {
@@ -141,8 +146,14 @@ export function ChallengeCorcueView({
       .catch(() => {});
   }, []);
 
-  // Clear stale live runtime payload whenever controls change unless re-invoked explicitly
+  // Clear stale live runtime payload & abort in-flight request whenever controls change
   useEffect(() => {
+    reqKeyRef.current = `${selectedRecordId}:${selectedMode}:${policyMode}`;
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
+    }
+    setLiveLoading(false);
     setLiveResult(null);
     setLiveError(null);
   }, [selectedRecordId, selectedMode, policyMode]);
@@ -161,12 +172,21 @@ export function ChallengeCorcueView({
 
   const handleRunLive = async () => {
     if (!canRunLive) return;
+    if (abortRef.current) {
+      abortRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const reqKey = `${selectedRecordId}:${selectedMode}:${policyMode}`;
+    reqKeyRef.current = reqKey;
+
     setLiveLoading(true);
     setLiveError(null);
     try {
       const resp = await fetch(`${apiBaseUrl}/api/v1/challenge-corcue`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           record_id: selectedRecordId,
           perturbation_mode: selectedMode,
@@ -184,11 +204,20 @@ export function ChallengeCorcueView({
         throw new Error(msg);
       }
       const data: ChallengeCorcueLiveResponse = await resp.json();
+      if (controller.signal.aborted || reqKeyRef.current !== reqKey) return;
       setLiveResult(data);
     } catch (e) {
-      setLiveError(e instanceof Error ? e.message : "Live Challenge CorCue inference failed.");
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      if (reqKeyRef.current !== reqKey) return;
+      setLiveError(
+        e instanceof Error
+          ? `${e.message} — displaying labelled static precomputed fallback.`
+          : "Live Challenge CorCue inference failed — displaying static precomputed fallback."
+      );
     } finally {
-      setLiveLoading(false);
+      if (reqKeyRef.current === reqKey) {
+        setLiveLoading(false);
+      }
     }
   };
 
@@ -281,6 +310,29 @@ export function ChallengeCorcueView({
             </button>
             <button type="button" className="btn-control" onClick={() => onJumpToWorkspace(selectedRecordId)}>
               Inspect {selectedRecordId} Full 60s &rarr;
+            </button>
+            <button
+              type="button"
+              className="btn-control"
+              disabled={!activeCase}
+              onClick={() => {
+                if (!activeCase) return;
+                onExportChallengePassport(selectedRecordId, {
+                  title: PERTURBATION_CHOICES.find((p) => p.mode === selectedMode)?.shortLabel ?? selectedMode,
+                  mode: selectedMode,
+                  seed: 1337,
+                  policyMode,
+                  origStatus,
+                  modStatus,
+                  origScore,
+                  modScore,
+                });
+              }}
+            >
+              Export Passport
+            </button>
+            <button type="button" className="btn-control" onClick={() => activateGuidedStep(1)} title="Reset Challenge Tour to Step 1 clean baseline">
+              Reset
             </button>
             <button type="button" className="btn-control" onClick={onJumpToEvidenceLab}>
               Evidence Lab &amp; VTaC (n=482) &rarr;

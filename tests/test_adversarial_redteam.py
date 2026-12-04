@@ -163,6 +163,22 @@ class AdversarialRedTeamTests(unittest.TestCase):
         )
         self.assertEqual(r_malformed.status_code, 422)
 
+        # Extreme out-of-range float sample (|v| > 1e6) -> 422
+        extreme_samples = [1e12] + [0.0] * (n - 1)
+        r_extreme = self.client.post(
+            "/api/v1/verify-alarm",
+            json={
+                "record_id": "adv_extreme",
+                "alarm_type": "Bradycardia",
+                "sampling_rate_hz": fs,
+                "channels": [
+                    {"name": "II", "unit": "mV", "samples": extreme_samples},
+                    {"name": "PLETH", "unit": "NU", "samples": zeros},
+                ],
+            },
+        )
+        self.assertEqual(r_extreme.status_code, 422)
+
     def test_remote_fetch_disabled_and_absent_raw_returns_503(self) -> None:
         from pathlib import Path
         with (

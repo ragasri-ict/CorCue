@@ -1,0 +1,28 @@
+{
+  "verified_url": "https://corcue-icu.vercel.app",
+  "title": "CorCue \u2014 Beyond the beep.",
+  "frozen_hashes_verified": {
+    "model_pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc",
+    "dev_manifest_sha256_match": true,
+    "holdout_manifest_sha256_match": true
+  },
+  "live_flagship_challenge_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 500.3 ms \u00b7 75,000 samples/ch",
+  "live_guided_step4_exp_verdict": "Insufficient evidence \u2014 manual review",
+  "challenge_rf_gini_and_seed_visible": true,
+  "live_workspace_queue_count": 46,
+  "live_workspace_75k_api_verified": true,
+  "passport_hash_and_repro_visible": true,
+  "evidence_lab_light_logo_ok": true,
+  "evidence_lab_vtac_visible": true,
+  "mobile_390x844_overflow": {
+    "scrollW": 390,
+    "innerW": 390
+  },
+  "static_fallback_verified": {
+    "pill_text": "PRECOMPUTED EXPERIMENTAL ARTIFACT (STATIC FALLBACK \u2014 RUNTIME UNAVAILABLE)",
+    "runtime_button_disabled": true
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": []
+}
