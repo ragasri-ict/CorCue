@@ -484,5 +484,885 @@
     },
     "disclaimer": "Development-only 5-fold Stratified CV (and nested CV for threshold target >=99% genuine-alarm retention). NOT independent clinical validation; held-out 'l' records were not accessed."
   },
-  "holdout_results": null
+  "phase2_dev_experiments": {
+    "candidates": {
+      "C0_frozen_histgb_v11": {
+        "overall": {
+          "records": 375,
+          "tp": 153,
+          "fp": 153,
+          "tn": 69,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.3108,
+          "ppv": 0.5,
+          "npv": 1.0,
+          "challenge_2015_score": 0.592,
+          "auroc": 0.9343,
+          "brier_score": 0.1052
+        },
+        "at_0_50": {
+          "records": 375,
+          "tp": 126,
+          "fp": 34,
+          "tn": 188,
+          "fn": 27,
+          "sensitivity": 0.8235,
+          "specificity": 0.8468,
+          "ppv": 0.7875,
+          "npv": 0.8744,
+          "challenge_2015_score": 0.6501,
+          "auroc": 0.9343,
+          "brier_score": 0.1052
+        },
+        "median_threshold": 0.0558,
+        "state_counts": {
+          "Corroborating evidence": 306,
+          "Discordant evidence \u2014 manual review": 69
+        }
+      },
+      "C1_refined_histgb_v12": {
+        "overall": {
+          "records": 375,
+          "tp": 153,
+          "fp": 140,
+          "tn": 82,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.3694,
+          "ppv": 0.5222,
+          "npv": 1.0,
+          "challenge_2015_score": 0.6267,
+          "auroc": 0.9543,
+          "brier_score": 0.0878
+        },
+        "at_0_50": {
+          "records": 375,
+          "tp": 137,
+          "fp": 28,
+          "tn": 194,
+          "fn": 16,
+          "sensitivity": 0.8954,
+          "specificity": 0.8739,
+          "ppv": 0.8303,
+          "npv": 0.9238,
+          "challenge_2015_score": 0.754,
+          "auroc": 0.9543,
+          "brier_score": 0.0878
+        },
+        "median_threshold": 0.0547,
+        "state_counts": {
+          "Corroborating evidence": 293,
+          "Discordant evidence \u2014 manual review": 82
+        }
+      },
+      "C2_refined_rf_v12": {
+        "overall": {
+          "records": 375,
+          "tp": 153,
+          "fp": 112,
+          "tn": 110,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.4955,
+          "ppv": 0.5774,
+          "npv": 1.0,
+          "challenge_2015_score": 0.7013,
+          "auroc": 0.9356,
+          "brier_score": 0.1394
+        },
+        "at_0_50": {
+          "records": 375,
+          "tp": 142,
+          "fp": 55,
+          "tn": 167,
+          "fn": 11,
+          "sensitivity": 0.9281,
+          "specificity": 0.7523,
+          "ppv": 0.7208,
+          "npv": 0.9382,
+          "challenge_2015_score": 0.7375,
+          "auroc": 0.9356,
+          "brier_score": 0.1394
+        },
+        "median_threshold": 0.3736,
+        "state_counts": {
+          "Corroborating evidence": 265,
+          "Discordant evidence \u2014 manual review": 110
+        }
+      },
+      "C3_hybrid_gated_histgb_v12": {
+        "overall": {
+          "records": 375,
+          "tp": 153,
+          "fp": 146,
+          "tn": 76,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.3423,
+          "ppv": 0.5117,
+          "npv": 1.0,
+          "challenge_2015_score": 0.6107,
+          "auroc": 0.9543,
+          "brier_score": 0.0878,
+          "abstention_count": 17,
+          "abstention_rate": 0.0453,
+          "coverage_rate": 0.9547
+        },
+        "at_0_50": {
+          "records": 375,
+          "tp": 137,
+          "fp": 28,
+          "tn": 194,
+          "fn": 16,
+          "sensitivity": 0.8954,
+          "specificity": 0.8739,
+          "ppv": 0.8303,
+          "npv": 0.9238,
+          "challenge_2015_score": 0.754,
+          "auroc": 0.9543,
+          "brier_score": 0.0878
+        },
+        "median_threshold": 0.0547,
+        "state_counts": {
+          "Corroborating evidence": 282,
+          "Discordant evidence \u2014 manual review": 76,
+          "Insufficient evidence \u2014 manual review": 17
+        }
+      },
+      "C3b_hybrid_gated_rf_v12": {
+        "overall": {
+          "records": 375,
+          "tp": 153,
+          "fp": 118,
+          "tn": 104,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.4685,
+          "ppv": 0.5646,
+          "npv": 1.0,
+          "challenge_2015_score": 0.6853,
+          "auroc": 0.9356,
+          "brier_score": 0.1394,
+          "abstention_count": 17,
+          "abstention_rate": 0.0453,
+          "coverage_rate": 0.9547
+        },
+        "at_0_50": {
+          "records": 375,
+          "tp": 142,
+          "fp": 55,
+          "tn": 167,
+          "fn": 11,
+          "sensitivity": 0.9281,
+          "specificity": 0.7523,
+          "ppv": 0.7208,
+          "npv": 0.9382,
+          "challenge_2015_score": 0.7375,
+          "auroc": 0.9356,
+          "brier_score": 0.1394
+        },
+        "median_threshold": 0.3736,
+        "state_counts": {
+          "Corroborating evidence": 254,
+          "Discordant evidence \u2014 manual review": 104,
+          "Insufficient evidence \u2014 manual review": 17
+        }
+      }
+    },
+    "ablation_ecg_only_vs_multisignal": {
+      "histgb_ecg_only": {
+        "records": 375,
+        "tp": 151,
+        "fp": 158,
+        "tn": 64,
+        "fn": 2,
+        "sensitivity": 0.9869,
+        "specificity": 0.2883,
+        "ppv": 0.4887,
+        "npv": 0.9697,
+        "challenge_2015_score": 0.5614,
+        "auroc": 0.9207,
+        "brier_score": 0.1185
+      },
+      "histgb_multisignal": {
+        "records": 375,
+        "tp": 153,
+        "fp": 140,
+        "tn": 82,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.3694,
+        "ppv": 0.5222,
+        "npv": 1.0,
+        "challenge_2015_score": 0.6267,
+        "auroc": 0.9543,
+        "brier_score": 0.0878
+      },
+      "rf_ecg_only": {
+        "records": 375,
+        "tp": 152,
+        "fp": 137,
+        "tn": 85,
+        "fn": 1,
+        "sensitivity": 0.9935,
+        "specificity": 0.3829,
+        "ppv": 0.526,
+        "npv": 0.9884,
+        "challenge_2015_score": 0.6253,
+        "auroc": 0.9221,
+        "brier_score": 0.1366
+      },
+      "rf_multisignal": {
+        "records": 375,
+        "tp": 153,
+        "fp": 112,
+        "tn": 110,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.4955,
+        "ppv": 0.5774,
+        "npv": 1.0,
+        "challenge_2015_score": 0.7013,
+        "auroc": 0.9356,
+        "brier_score": 0.1394
+      }
+    }
+  },
+  "holdout_results": {
+    "evaluation_status": "completed",
+    "split": "locked_holdout_long_375",
+    "episodes_evaluated": 375,
+    "processing_failures": 0,
+    "pre_alarm_boundary_seconds": 300.0,
+    "max_samples_verified": 75000,
+    "latency_ms_per_episode": {
+      "feature_extraction_mean_ms": 242.93,
+      "feature_extraction_p95_ms": 339.88,
+      "model_batch_predict_total_ms": 131.86
+    },
+    "model_metadata": {
+      "model_id": "corcue-hybrid-rf-v1.2.0",
+      "frozen_threshold": 0.3736,
+      "pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc"
+    },
+    "final_model_holdout": {
+      "episodes": 375,
+      "true_alarms": 141,
+      "false_alarms": 234,
+      "tp": 137,
+      "fp": 116,
+      "tn": 118,
+      "fn": 4,
+      "sensitivity": 0.9716,
+      "specificity": 0.5043,
+      "ppv": 0.5415,
+      "npv": 0.9672,
+      "challenge_2015_score": 0.6522,
+      "false_alarms_flagged_per_100": 50.43,
+      "genuine_alarms_missed_per_100": 2.84,
+      "auroc": 0.926,
+      "brier_score": 0.1434,
+      "abstention_count": 12,
+      "abstention_rate": 0.032,
+      "coverage_rate": 0.968,
+      "ci_95_episode_level": {
+        "sensitivity_95ci": [
+          0.9293,
+          0.9889
+        ],
+        "specificity_95ci": [
+          0.4407,
+          0.5677
+        ],
+        "ppv_95ci": [
+          0.4799,
+          0.6018
+        ],
+        "npv_95ci": [
+          0.9187,
+          0.9872
+        ],
+        "challenge_2015_score_95ci": [
+          0.5955,
+          0.7054
+        ],
+        "auroc_95ci": [
+          0.9014,
+          0.9503
+        ],
+        "abstention_rate_95ci": [
+          0.0184,
+          0.0551
+        ]
+      },
+      "selective_classification_covered_only": {
+        "covered_episodes": 363,
+        "excluded_abstentions": 12,
+        "tp": 130,
+        "fp": 111,
+        "tn": 118,
+        "fn": 4,
+        "sensitivity": 0.9701,
+        "specificity": 0.5153
+      },
+      "state_distribution": {
+        "Corroborating evidence": 241,
+        "Discordant evidence \u2014 manual review": 122,
+        "Insufficient evidence \u2014 manual review": 12
+      }
+    },
+    "comparators_holdout": {
+      "baseline_0_all_genuine": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 141,
+        "fp": 234,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "ppv": 0.376,
+        "npv": 0.0,
+        "challenge_2015_score": 0.376,
+        "false_alarms_flagged_per_100": 0.0,
+        "genuine_alarms_missed_per_100": 0.0
+      },
+      "baseline_1_deterministic_rule": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 127,
+        "fp": 130,
+        "tn": 104,
+        "fn": 14,
+        "sensitivity": 0.9007,
+        "specificity": 0.4444,
+        "ppv": 0.4942,
+        "npv": 0.8814,
+        "challenge_2015_score": 0.536,
+        "false_alarms_flagged_per_100": 44.44,
+        "genuine_alarms_missed_per_100": 9.93
+      },
+      "c0_frozen_histgb_v11": {
+        "episodes": 375,
+        "true_alarms": 141,
+        "false_alarms": 234,
+        "tp": 139,
+        "fp": 163,
+        "tn": 71,
+        "fn": 2,
+        "sensitivity": 0.9858,
+        "specificity": 0.3034,
+        "ppv": 0.4603,
+        "npv": 0.9726,
+        "challenge_2015_score": 0.5483,
+        "false_alarms_flagged_per_100": 30.34,
+        "genuine_alarms_missed_per_100": 1.42,
+        "auroc": 0.9146,
+        "brier_score": 0.123,
+        "ci_95_episode_level": {
+          "sensitivity_95ci": [
+            0.9498,
+            0.9961
+          ],
+          "specificity_95ci": [
+            0.2481,
+            0.3651
+          ],
+          "ppv_95ci": [
+            0.4049,
+            0.5166
+          ],
+          "npv_95ci": [
+            0.9055,
+            0.9925
+          ],
+          "challenge_2015_score_95ci": [
+            0.4935,
+            0.6042
+          ],
+          "auroc_95ci": [
+            0.884,
+            0.9426
+          ]
+        }
+      }
+    },
+    "per_alarm_type": {
+      "Asystole": {
+        "episodes": 63,
+        "true_alarms": 10,
+        "false_alarms": 53,
+        "tp": 10,
+        "fp": 23,
+        "tn": 30,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.566,
+        "ppv": 0.303,
+        "npv": 1.0,
+        "challenge_2015_score": 0.6349,
+        "false_alarms_flagged_per_100": 56.6,
+        "genuine_alarms_missed_per_100": 0.0,
+        "auroc": 0.9132,
+        "brier_score": 0.1469,
+        "abstention_count": 3,
+        "abstention_rate": 0.0476,
+        "coverage_rate": 0.9524,
+        "selective_classification_covered_only": {
+          "covered_episodes": 60,
+          "excluded_abstentions": 3,
+          "tp": 7,
+          "fp": 23,
+          "tn": 30,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.566
+        },
+        "state_counts": {
+          "Discordant evidence \u2014 manual review": 30,
+          "Corroborating evidence": 30,
+          "Insufficient evidence \u2014 manual review": 3
+        }
+      },
+      "Bradycardia": {
+        "episodes": 44,
+        "true_alarms": 20,
+        "false_alarms": 24,
+        "tp": 20,
+        "fp": 14,
+        "tn": 10,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.4167,
+        "ppv": 0.5882,
+        "npv": 1.0,
+        "challenge_2015_score": 0.6818,
+        "false_alarms_flagged_per_100": 41.67,
+        "genuine_alarms_missed_per_100": 0.0,
+        "auroc": 0.95,
+        "brier_score": 0.1431,
+        "abstention_count": 1,
+        "abstention_rate": 0.0227,
+        "coverage_rate": 0.9773,
+        "selective_classification_covered_only": {
+          "covered_episodes": 43,
+          "excluded_abstentions": 1,
+          "tp": 20,
+          "fp": 13,
+          "tn": 10,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.4348
+        },
+        "state_counts": {
+          "Corroborating evidence": 33,
+          "Discordant evidence \u2014 manual review": 10,
+          "Insufficient evidence \u2014 manual review": 1
+        }
+      },
+      "Tachycardia": {
+        "episodes": 68,
+        "true_alarms": 63,
+        "false_alarms": 5,
+        "tp": 63,
+        "fp": 5,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "ppv": 0.9265,
+        "npv": 0.0,
+        "challenge_2015_score": 0.9265,
+        "false_alarms_flagged_per_100": 0.0,
+        "genuine_alarms_missed_per_100": 0.0,
+        "auroc": 0.9619,
+        "brier_score": 0.049,
+        "abstention_count": 4,
+        "abstention_rate": 0.0588,
+        "coverage_rate": 0.9412,
+        "selective_classification_covered_only": {
+          "covered_episodes": 64,
+          "excluded_abstentions": 4,
+          "tp": 59,
+          "fp": 5,
+          "tn": 0,
+          "fn": 0,
+          "sensitivity": 1.0,
+          "specificity": 0.0
+        },
+        "state_counts": {
+          "Corroborating evidence": 64,
+          "Insufficient evidence \u2014 manual review": 4
+        }
+      },
+      "Ventricular_Flutter_Fib": {
+        "episodes": 28,
+        "true_alarms": 4,
+        "false_alarms": 24,
+        "tp": 2,
+        "fp": 9,
+        "tn": 15,
+        "fn": 2,
+        "sensitivity": 0.5,
+        "specificity": 0.625,
+        "ppv": 0.1818,
+        "npv": 0.8824,
+        "challenge_2015_score": 0.4722,
+        "false_alarms_flagged_per_100": 62.5,
+        "genuine_alarms_missed_per_100": 50.0,
+        "auroc": 0.6042,
+        "brier_score": 0.1889,
+        "abstention_count": 0,
+        "abstention_rate": 0.0,
+        "coverage_rate": 1.0,
+        "selective_classification_covered_only": {
+          "covered_episodes": 28,
+          "excluded_abstentions": 0,
+          "tp": 2,
+          "fp": 9,
+          "tn": 15,
+          "fn": 2,
+          "sensitivity": 0.5,
+          "specificity": 0.625
+        },
+        "state_counts": {
+          "Discordant evidence \u2014 manual review": 17,
+          "Corroborating evidence": 11
+        }
+      },
+      "Ventricular_Tachycardia": {
+        "episodes": 172,
+        "true_alarms": 44,
+        "false_alarms": 128,
+        "tp": 42,
+        "fp": 65,
+        "tn": 63,
+        "fn": 2,
+        "sensitivity": 0.9545,
+        "specificity": 0.4922,
+        "ppv": 0.3925,
+        "npv": 0.9692,
+        "challenge_2015_score": 0.5833,
+        "false_alarms_flagged_per_100": 49.22,
+        "genuine_alarms_missed_per_100": 4.55,
+        "auroc": 0.8594,
+        "brier_score": 0.1722,
+        "abstention_count": 4,
+        "abstention_rate": 0.0233,
+        "coverage_rate": 0.9767,
+        "selective_classification_covered_only": {
+          "covered_episodes": 168,
+          "excluded_abstentions": 4,
+          "tp": 42,
+          "fp": 61,
+          "tn": 63,
+          "fn": 2,
+          "sensitivity": 0.9545,
+          "specificity": 0.5081
+        },
+        "state_counts": {
+          "Corroborating evidence": 103,
+          "Discordant evidence \u2014 manual review": 65,
+          "Insufficient evidence \u2014 manual review": 4
+        }
+      }
+    },
+    "confidence_interval_note": "95% Wilson CIs for proportions and 2000-resample bootstrap CIs for Challenge Score/AUROC are episode-level estimates; repeated-patient clustering within the holdout subset cannot be adjusted because patient identifiers are not exposed in WFDB records."
+  },
+  "failure_analysis": {
+    "missed_genuine_alarms_fn": [
+      {
+        "record_id": "f543l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "final_prob": 0.303231,
+        "final_status": "Discordant evidence \u2014 manual review",
+        "best_ecg_sqi_10s": 0.16850597851018953,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9984480751349851,
+        "best_ecg_rate_10s_bpm": 171.4789652469297,
+        "best_pulsatile_rate_10s_bpm": 200.0,
+        "best_ecg_max_pause_10s_sec": 0.68,
+        "final_rationale": "Best ECG lead rate (10s onset): 171.5 bpm vs 163.9 bpm (60s); SQI 0.17. | Independent PLETH rate (10s): 200.0 bpm; SQI 1.00. | ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.80. | Calibrated model corroboration probability: 0.303 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "f545l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "final_prob": 0.348758,
+        "final_status": "Discordant evidence \u2014 manual review",
+        "best_ecg_sqi_10s": 0.3532635744105903,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9938069176702425,
+        "best_ecg_rate_10s_bpm": 180.72289156626505,
+        "best_pulsatile_rate_10s_bpm": 150.0,
+        "best_ecg_max_pause_10s_sec": 1.04,
+        "final_rationale": "Best ECG lead rate (10s onset): 180.7 bpm vs 137.6 bpm (60s); SQI 0.35. | Independent PLETH rate (10s): 150.0 bpm; SQI 0.99. | ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.24. | Calibrated model corroboration probability: 0.349 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "v221l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "final_prob": 0.321884,
+        "final_status": "Discordant evidence \u2014 manual review",
+        "best_ecg_sqi_10s": 0.7826173961628778,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9429649065248973,
+        "best_ecg_rate_10s_bpm": 81.9672131147541,
+        "best_pulsatile_rate_10s_bpm": 142.43924392439243,
+        "best_ecg_max_pause_10s_sec": 0.748,
+        "final_rationale": "Best ECG lead rate (10s onset): 82.0 bpm vs 80.9 bpm (60s); SQI 0.78. | Independent ABP rate (10s): 142.4 bpm; SQI 0.94. | Estimated ECG QRS width (15s template): 112 ms. | Onset vs baseline ECG QRS morphology correlation: 0.96. | Minimum 4s ABP pulse-pressure ratio vs baseline: 0.86. | ECG vs ABP rate difference: 60.5 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.322 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "v815l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "final_prob": 0.365148,
+        "final_status": "Discordant evidence \u2014 manual review",
+        "best_ecg_sqi_10s": 0.9798328511824218,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9847210892987547,
+        "best_ecg_rate_10s_bpm": 126.05042016806723,
+        "best_pulsatile_rate_10s_bpm": 123.97540983606558,
+        "best_ecg_max_pause_10s_sec": 1.008,
+        "final_rationale": "Best ECG lead rate (10s onset): 126.1 bpm vs 114.5 bpm (60s); SQI 0.98. | Independent ABP rate (10s): 124.0 bpm; SQI 0.98. | Estimated ECG QRS width (15s template): 228 ms. | Onset vs baseline ECG QRS morphology correlation: -0.25. | Minimum 4s ABP pulse-pressure ratio vs baseline: 1.21. | ECG vs ABP rate difference: 2.1 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.365 (operating threshold 0.374; score alone is not physiological proof)."
+      }
+    ],
+    "overconfident_false_alarms_top10": [
+      {
+        "record_id": "a315l",
+        "alarm_type": "Asystole",
+        "final_prob": 0.861091,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9984949352756411,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.7626659918179818,
+        "final_rationale": "Best ECG lead rate (10s onset): 33.3 bpm vs 35.5 bpm (60s); SQI 1.00. | Independent PLETH rate (10s): 34.2 bpm; SQI 0.76. | 15s onset max pauses \u2014 ECG cross-lead min/max: 3.09s / 3.09s | Independent pulsatile max pause (15s): 1.82s. | Calibrated model corroboration probability: 0.861 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "b703l",
+        "alarm_type": "Bradycardia",
+        "final_prob": 0.837387,
+        "final_status": "Insufficient evidence \u2014 manual review",
+        "best_ecg_sqi_10s": 0.9964202570803082,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.0,
+        "final_rationale": "Best ECG lead rate (10s onset): 78.7 bpm vs 73.9 bpm (60s); SQI 1.00. | Independent PLETH pulse rate unavailable in 10s window (SQI 0.00). | Lowest 5-beat ECG sliding HR (30s): 39.9 bpm (threshold < 40 bpm). | Calibrated model corroboration probability: 0.837 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "b341l",
+        "alarm_type": "Bradycardia",
+        "final_prob": 0.828937,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9965083403797312,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9975765655346657,
+        "final_rationale": "Best ECG lead rate (10s onset): 52.1 bpm vs 60.5 bpm (60s); SQI 1.00. | Independent PLETH rate (10s): 54.7 bpm; SQI 1.00. | Lowest 5-beat ECG sliding HR (30s): 45.4 bpm (threshold < 40 bpm). | Calibrated model corroboration probability: 0.829 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "v403l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "final_prob": 0.753931,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9664312774311726,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9995789670757408,
+        "final_rationale": "Best ECG lead rate (10s onset): 51.9 bpm vs 53.4 bpm (60s); SQI 0.97. | Independent ABP rate (10s): 52.4 bpm; SQI 1.00. | Estimated ECG QRS width (15s template): 32 ms. | Onset vs baseline ECG QRS morphology correlation: 0.80. | Minimum 4s ABP pulse-pressure ratio vs baseline: 0.74. | ECG vs ABP rate difference: 0.5 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.754 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "v647l",
+        "alarm_type": "Ventricular_Tachycardia",
+        "final_prob": 0.743654,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9504985113890702,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9367722648935637,
+        "final_rationale": "Best ECG lead rate (10s onset): 123.6 bpm vs 63.6 bpm (60s); SQI 0.95. | Independent PLETH rate (10s): 91.1 bpm; SQI 0.94. | Estimated ECG QRS width (15s template): 56 ms. | Onset vs baseline ECG QRS morphology correlation: 0.98. | ECG vs PLETH rate difference: 32.5 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.744 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "a591l",
+        "alarm_type": "Asystole",
+        "final_prob": 0.742029,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.7706826346640487,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.8814948865072103,
+        "final_rationale": "Best ECG lead rate (10s onset): 81.5 bpm vs 52.7 bpm (60s); SQI 0.77. | Independent PLETH rate (10s): 90.9 bpm; SQI 0.88. | 15s onset max pauses \u2014 ECG cross-lead min/max: 2.59s / 3.26s | Independent pulsatile max pause (15s): 1.93s. | Calibrated model corroboration probability: 0.742 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "t383l",
+        "alarm_type": "Tachycardia",
+        "final_prob": 0.741292,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9221227114740294,
+        "best_pulsatile_source": "ABP",
+        "best_pulsatile_sqi_10s": 0.9991591418486789,
+        "final_rationale": "Best ECG lead rate (10s onset): 179.7 bpm vs 95.5 bpm (60s); SQI 0.92. | Independent ABP rate (10s): 95.5 bpm; SQI 1.00. | Highest 17-beat ECG sliding HR (30s): 196.7 bpm (threshold > 140 bpm). | Calibrated model corroboration probability: 0.741 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "f415l",
+        "alarm_type": "Ventricular_Flutter_Fib",
+        "final_prob": 0.736142,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9889845569752367,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9964807026349929,
+        "final_rationale": "Best ECG lead rate (10s onset): 75.9 bpm vs 76.1 bpm (60s); SQI 0.99. | Independent PLETH rate (10s): 76.1 bpm; SQI 1.00. | ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.47. | Calibrated model corroboration probability: 0.736 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "b339l",
+        "alarm_type": "Bradycardia",
+        "final_prob": 0.734414,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.9951007562625936,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.9898866742056085,
+        "final_rationale": "Best ECG lead rate (10s onset): 54.3 bpm vs 61.7 bpm (60s); SQI 1.00. | Independent PLETH rate (10s): 55.8 bpm; SQI 0.99. | Lowest 5-beat ECG sliding HR (30s): 45.4 bpm (threshold < 40 bpm). | Calibrated model corroboration probability: 0.734 (operating threshold 0.374; score alone is not physiological proof)."
+      },
+      {
+        "record_id": "a667l",
+        "alarm_type": "Asystole",
+        "final_prob": 0.709739,
+        "final_status": "Corroborating evidence",
+        "best_ecg_sqi_10s": 0.41739819274876533,
+        "best_pulsatile_source": "PLETH",
+        "best_pulsatile_sqi_10s": 0.709301052871046,
+        "final_rationale": "Best ECG lead rate (10s onset): 160.0 bpm vs 104.9 bpm (60s); SQI 0.42. | Independent PLETH rate (10s): 50.2 bpm; SQI 0.71. | 15s onset max pauses \u2014 ECG cross-lead min/max: 0.73s / 1.00s | Independent pulsatile max pause (15s): 2.20s. | Calibrated model corroboration probability: 0.710 (operating threshold 0.374; score alone is not physiological proof)."
+      }
+    ],
+    "vt_holdout_summary": {
+      "episodes": 172,
+      "true_alarms": 44,
+      "false_alarms": 128,
+      "tp": 42,
+      "fp": 65,
+      "tn": 63,
+      "fn": 2,
+      "sensitivity": 0.9545,
+      "specificity": 0.4922,
+      "ppv": 0.3925,
+      "npv": 0.9692,
+      "challenge_2015_score": 0.5833,
+      "false_alarms_flagged_per_100": 49.22,
+      "genuine_alarms_missed_per_100": 4.55,
+      "auroc": 0.8594,
+      "brier_score": 0.1722,
+      "abstention_count": 4,
+      "abstention_rate": 0.0233,
+      "coverage_rate": 0.9767,
+      "selective_classification_covered_only": {
+        "covered_episodes": 168,
+        "excluded_abstentions": 4,
+        "tp": 42,
+        "fp": 61,
+        "tn": 63,
+        "fn": 2,
+        "sensitivity": 0.9545,
+        "specificity": 0.5081
+      },
+      "state_counts": {
+        "Corroborating evidence": 103,
+        "Discordant evidence \u2014 manual review": 65,
+        "Insufficient evidence \u2014 manual review": 4
+      }
+    },
+    "rare_vf_holdout_summary": {
+      "episodes": 28,
+      "true_alarms": 4,
+      "false_alarms": 24,
+      "tp": 2,
+      "fp": 9,
+      "tn": 15,
+      "fn": 2,
+      "sensitivity": 0.5,
+      "specificity": 0.625,
+      "ppv": 0.1818,
+      "npv": 0.8824,
+      "challenge_2015_score": 0.4722,
+      "false_alarms_flagged_per_100": 62.5,
+      "genuine_alarms_missed_per_100": 50.0,
+      "auroc": 0.6042,
+      "brier_score": 0.1889,
+      "abstention_count": 0,
+      "abstention_rate": 0.0,
+      "coverage_rate": 1.0,
+      "selective_classification_covered_only": {
+        "covered_episodes": 28,
+        "excluded_abstentions": 0,
+        "tp": 2,
+        "fp": 9,
+        "tn": 15,
+        "fn": 2,
+        "sensitivity": 0.5,
+        "specificity": 0.625
+      },
+      "state_counts": {
+        "Discordant evidence \u2014 manual review": 17,
+        "Corroborating evidence": 11
+      }
+    },
+    "missing_and_contaminated_summary": {
+      "pleth_missing": 66,
+      "abp_missing": 196,
+      "usable_pulsatile_10s_zero": 12,
+      "abstained_records": [
+        "a185l",
+        "a345l",
+        "a639l",
+        "b703l",
+        "t209l",
+        "t305l",
+        "t521l",
+        "t801l",
+        "v259l",
+        "v463l",
+        "v475l",
+        "v531l"
+      ]
+    }
+  },
+  "model_metadata": {
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "feature_schema_version": "1.2.0",
+    "decision_policy": {
+      "policy_module": "corcue.policy.apply_hybrid_policy",
+      "enable_quality_gate": true,
+      "frozen_probability_threshold": 0.3736,
+      "threshold_selection_method": "Median of 5 outer nested-CV folds targeting >=99% genuine-alarm retention on dev_short_manifest ONLY",
+      "nested_fold_thresholds": [
+        0.3736,
+        0.3592,
+        0.3746,
+        0.3756,
+        0.3536
+      ],
+      "asystole_pause_safety_guard_sec": 3.5,
+      "permitted_output_states": [
+        "Corroborating evidence",
+        "Discordant evidence \u2014 manual review",
+        "Insufficient evidence \u2014 manual review"
+      ],
+      "operational_eval_mapping": {
+        "Corroborating evidence": 1,
+        "Insufficient evidence \u2014 manual review": 1,
+        "Discordant evidence \u2014 manual review": 0
+      }
+    },
+    "provenance": {
+      "git_commit_before_freeze": "HEAD",
+      "protocol_sha256": "0289d6b0112319b6d50f31bff8451db66d8468a3c95bee32cdf3d8b7d43bcd1b",
+      "dev_manifest_sha256": "c8d84d5fe207bcd346d886d7e15ba2d4830dd577041b5f643a69af6922194631",
+      "holdout_manifest_sha256": "7d5e17de6f742de3e63789894619cd215ce48c29c02220c87e6e1f9e6962fad9",
+      "pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc",
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "library_versions": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.2",
+        "scipy": "1.17.1",
+        "scikit_learn": "1.9.1",
+        "wfdb": "5.17.0",
+        "joblib": "1.6.0"
+      }
+    }
+  }
 }

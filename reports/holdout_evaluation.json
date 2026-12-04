@@ -1,0 +1,343 @@
+{
+  "evaluation_status": "completed",
+  "split": "locked_holdout_long_375",
+  "episodes_evaluated": 375,
+  "processing_failures": 0,
+  "pre_alarm_boundary_seconds": 300.0,
+  "max_samples_verified": 75000,
+  "latency_ms_per_episode": {
+    "feature_extraction_mean_ms": 242.93,
+    "feature_extraction_p95_ms": 339.88,
+    "model_batch_predict_total_ms": 131.86
+  },
+  "model_metadata": {
+    "model_id": "corcue-hybrid-rf-v1.2.0",
+    "frozen_threshold": 0.3736,
+    "pipeline_sha256": "e8f0edaabe0ecf02abaf0ba74f85544555904f7e34618c3fd8f3c63a7f1cb9fc"
+  },
+  "final_model_holdout": {
+    "episodes": 375,
+    "true_alarms": 141,
+    "false_alarms": 234,
+    "tp": 137,
+    "fp": 116,
+    "tn": 118,
+    "fn": 4,
+    "sensitivity": 0.9716,
+    "specificity": 0.5043,
+    "ppv": 0.5415,
+    "npv": 0.9672,
+    "challenge_2015_score": 0.6522,
+    "false_alarms_flagged_per_100": 50.43,
+    "genuine_alarms_missed_per_100": 2.84,
+    "auroc": 0.926,
+    "brier_score": 0.1434,
+    "abstention_count": 12,
+    "abstention_rate": 0.032,
+    "coverage_rate": 0.968,
+    "ci_95_episode_level": {
+      "sensitivity_95ci": [
+        0.9293,
+        0.9889
+      ],
+      "specificity_95ci": [
+        0.4407,
+        0.5677
+      ],
+      "ppv_95ci": [
+        0.4799,
+        0.6018
+      ],
+      "npv_95ci": [
+        0.9187,
+        0.9872
+      ],
+      "challenge_2015_score_95ci": [
+        0.5955,
+        0.7054
+      ],
+      "auroc_95ci": [
+        0.9014,
+        0.9503
+      ],
+      "abstention_rate_95ci": [
+        0.0184,
+        0.0551
+      ]
+    },
+    "selective_classification_covered_only": {
+      "covered_episodes": 363,
+      "excluded_abstentions": 12,
+      "tp": 130,
+      "fp": 111,
+      "tn": 118,
+      "fn": 4,
+      "sensitivity": 0.9701,
+      "specificity": 0.5153
+    },
+    "state_distribution": {
+      "Corroborating evidence": 241,
+      "Discordant evidence \u2014 manual review": 122,
+      "Insufficient evidence \u2014 manual review": 12
+    }
+  },
+  "comparators_holdout": {
+    "baseline_0_all_genuine": {
+      "episodes": 375,
+      "true_alarms": 141,
+      "false_alarms": 234,
+      "tp": 141,
+      "fp": 234,
+      "tn": 0,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "ppv": 0.376,
+      "npv": 0.0,
+      "challenge_2015_score": 0.376,
+      "false_alarms_flagged_per_100": 0.0,
+      "genuine_alarms_missed_per_100": 0.0
+    },
+    "baseline_1_deterministic_rule": {
+      "episodes": 375,
+      "true_alarms": 141,
+      "false_alarms": 234,
+      "tp": 127,
+      "fp": 130,
+      "tn": 104,
+      "fn": 14,
+      "sensitivity": 0.9007,
+      "specificity": 0.4444,
+      "ppv": 0.4942,
+      "npv": 0.8814,
+      "challenge_2015_score": 0.536,
+      "false_alarms_flagged_per_100": 44.44,
+      "genuine_alarms_missed_per_100": 9.93
+    },
+    "c0_frozen_histgb_v11": {
+      "episodes": 375,
+      "true_alarms": 141,
+      "false_alarms": 234,
+      "tp": 139,
+      "fp": 163,
+      "tn": 71,
+      "fn": 2,
+      "sensitivity": 0.9858,
+      "specificity": 0.3034,
+      "ppv": 0.4603,
+      "npv": 0.9726,
+      "challenge_2015_score": 0.5483,
+      "false_alarms_flagged_per_100": 30.34,
+      "genuine_alarms_missed_per_100": 1.42,
+      "auroc": 0.9146,
+      "brier_score": 0.123,
+      "ci_95_episode_level": {
+        "sensitivity_95ci": [
+          0.9498,
+          0.9961
+        ],
+        "specificity_95ci": [
+          0.2481,
+          0.3651
+        ],
+        "ppv_95ci": [
+          0.4049,
+          0.5166
+        ],
+        "npv_95ci": [
+          0.9055,
+          0.9925
+        ],
+        "challenge_2015_score_95ci": [
+          0.4935,
+          0.6042
+        ],
+        "auroc_95ci": [
+          0.884,
+          0.9426
+        ]
+      }
+    }
+  },
+  "per_alarm_type": {
+    "Asystole": {
+      "episodes": 63,
+      "true_alarms": 10,
+      "false_alarms": 53,
+      "tp": 10,
+      "fp": 23,
+      "tn": 30,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.566,
+      "ppv": 0.303,
+      "npv": 1.0,
+      "challenge_2015_score": 0.6349,
+      "false_alarms_flagged_per_100": 56.6,
+      "genuine_alarms_missed_per_100": 0.0,
+      "auroc": 0.9132,
+      "brier_score": 0.1469,
+      "abstention_count": 3,
+      "abstention_rate": 0.0476,
+      "coverage_rate": 0.9524,
+      "selective_classification_covered_only": {
+        "covered_episodes": 60,
+        "excluded_abstentions": 3,
+        "tp": 7,
+        "fp": 23,
+        "tn": 30,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.566
+      },
+      "state_counts": {
+        "Discordant evidence \u2014 manual review": 30,
+        "Corroborating evidence": 30,
+        "Insufficient evidence \u2014 manual review": 3
+      }
+    },
+    "Bradycardia": {
+      "episodes": 44,
+      "true_alarms": 20,
+      "false_alarms": 24,
+      "tp": 20,
+      "fp": 14,
+      "tn": 10,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.4167,
+      "ppv": 0.5882,
+      "npv": 1.0,
+      "challenge_2015_score": 0.6818,
+      "false_alarms_flagged_per_100": 41.67,
+      "genuine_alarms_missed_per_100": 0.0,
+      "auroc": 0.95,
+      "brier_score": 0.1431,
+      "abstention_count": 1,
+      "abstention_rate": 0.0227,
+      "coverage_rate": 0.9773,
+      "selective_classification_covered_only": {
+        "covered_episodes": 43,
+        "excluded_abstentions": 1,
+        "tp": 20,
+        "fp": 13,
+        "tn": 10,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.4348
+      },
+      "state_counts": {
+        "Corroborating evidence": 33,
+        "Discordant evidence \u2014 manual review": 10,
+        "Insufficient evidence \u2014 manual review": 1
+      }
+    },
+    "Tachycardia": {
+      "episodes": 68,
+      "true_alarms": 63,
+      "false_alarms": 5,
+      "tp": 63,
+      "fp": 5,
+      "tn": 0,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "ppv": 0.9265,
+      "npv": 0.0,
+      "challenge_2015_score": 0.9265,
+      "false_alarms_flagged_per_100": 0.0,
+      "genuine_alarms_missed_per_100": 0.0,
+      "auroc": 0.9619,
+      "brier_score": 0.049,
+      "abstention_count": 4,
+      "abstention_rate": 0.0588,
+      "coverage_rate": 0.9412,
+      "selective_classification_covered_only": {
+        "covered_episodes": 64,
+        "excluded_abstentions": 4,
+        "tp": 59,
+        "fp": 5,
+        "tn": 0,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.0
+      },
+      "state_counts": {
+        "Corroborating evidence": 64,
+        "Insufficient evidence \u2014 manual review": 4
+      }
+    },
+    "Ventricular_Flutter_Fib": {
+      "episodes": 28,
+      "true_alarms": 4,
+      "false_alarms": 24,
+      "tp": 2,
+      "fp": 9,
+      "tn": 15,
+      "fn": 2,
+      "sensitivity": 0.5,
+      "specificity": 0.625,
+      "ppv": 0.1818,
+      "npv": 0.8824,
+      "challenge_2015_score": 0.4722,
+      "false_alarms_flagged_per_100": 62.5,
+      "genuine_alarms_missed_per_100": 50.0,
+      "auroc": 0.6042,
+      "brier_score": 0.1889,
+      "abstention_count": 0,
+      "abstention_rate": 0.0,
+      "coverage_rate": 1.0,
+      "selective_classification_covered_only": {
+        "covered_episodes": 28,
+        "excluded_abstentions": 0,
+        "tp": 2,
+        "fp": 9,
+        "tn": 15,
+        "fn": 2,
+        "sensitivity": 0.5,
+        "specificity": 0.625
+      },
+      "state_counts": {
+        "Discordant evidence \u2014 manual review": 17,
+        "Corroborating evidence": 11
+      }
+    },
+    "Ventricular_Tachycardia": {
+      "episodes": 172,
+      "true_alarms": 44,
+      "false_alarms": 128,
+      "tp": 42,
+      "fp": 65,
+      "tn": 63,
+      "fn": 2,
+      "sensitivity": 0.9545,
+      "specificity": 0.4922,
+      "ppv": 0.3925,
+      "npv": 0.9692,
+      "challenge_2015_score": 0.5833,
+      "false_alarms_flagged_per_100": 49.22,
+      "genuine_alarms_missed_per_100": 4.55,
+      "auroc": 0.8594,
+      "brier_score": 0.1722,
+      "abstention_count": 4,
+      "abstention_rate": 0.0233,
+      "coverage_rate": 0.9767,
+      "selective_classification_covered_only": {
+        "covered_episodes": 168,
+        "excluded_abstentions": 4,
+        "tp": 42,
+        "fp": 61,
+        "tn": 63,
+        "fn": 2,
+        "sensitivity": 0.9545,
+        "specificity": 0.5081
+      },
+      "state_counts": {
+        "Corroborating evidence": 103,
+        "Discordant evidence \u2014 manual review": 65,
+        "Insufficient evidence \u2014 manual review": 4
+      }
+    }
+  },
+  "confidence_interval_note": "95% Wilson CIs for proportions and 2000-resample bootstrap CIs for Challenge Score/AUROC are episode-level estimates; repeated-patient clustering within the holdout subset cannot be adjusted because patient identifiers are not exposed in WFDB records."
+}

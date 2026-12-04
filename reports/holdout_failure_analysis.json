@@ -1,0 +1,248 @@
+{
+  "missed_genuine_alarms_fn": [
+    {
+      "record_id": "f543l",
+      "alarm_type": "Ventricular_Flutter_Fib",
+      "final_prob": 0.303231,
+      "final_status": "Discordant evidence \u2014 manual review",
+      "best_ecg_sqi_10s": 0.16850597851018953,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9984480751349851,
+      "best_ecg_rate_10s_bpm": 171.4789652469297,
+      "best_pulsatile_rate_10s_bpm": 200.0,
+      "best_ecg_max_pause_10s_sec": 0.68,
+      "final_rationale": "Best ECG lead rate (10s onset): 171.5 bpm vs 163.9 bpm (60s); SQI 0.17. | Independent PLETH rate (10s): 200.0 bpm; SQI 1.00. | ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.80. | Calibrated model corroboration probability: 0.303 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "f545l",
+      "alarm_type": "Ventricular_Flutter_Fib",
+      "final_prob": 0.348758,
+      "final_status": "Discordant evidence \u2014 manual review",
+      "best_ecg_sqi_10s": 0.3532635744105903,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9938069176702425,
+      "best_ecg_rate_10s_bpm": 180.72289156626505,
+      "best_pulsatile_rate_10s_bpm": 150.0,
+      "best_ecg_max_pause_10s_sec": 1.04,
+      "final_rationale": "Best ECG lead rate (10s onset): 180.7 bpm vs 137.6 bpm (60s); SQI 0.35. | Independent PLETH rate (10s): 150.0 bpm; SQI 0.99. | ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.24. | Calibrated model corroboration probability: 0.349 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "v221l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "final_prob": 0.321884,
+      "final_status": "Discordant evidence \u2014 manual review",
+      "best_ecg_sqi_10s": 0.7826173961628778,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9429649065248973,
+      "best_ecg_rate_10s_bpm": 81.9672131147541,
+      "best_pulsatile_rate_10s_bpm": 142.43924392439243,
+      "best_ecg_max_pause_10s_sec": 0.748,
+      "final_rationale": "Best ECG lead rate (10s onset): 82.0 bpm vs 80.9 bpm (60s); SQI 0.78. | Independent ABP rate (10s): 142.4 bpm; SQI 0.94. | Estimated ECG QRS width (15s template): 112 ms. | Onset vs baseline ECG QRS morphology correlation: 0.96. | Minimum 4s ABP pulse-pressure ratio vs baseline: 0.86. | ECG vs ABP rate difference: 60.5 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.322 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "v815l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "final_prob": 0.365148,
+      "final_status": "Discordant evidence \u2014 manual review",
+      "best_ecg_sqi_10s": 0.9798328511824218,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9847210892987547,
+      "best_ecg_rate_10s_bpm": 126.05042016806723,
+      "best_pulsatile_rate_10s_bpm": 123.97540983606558,
+      "best_ecg_max_pause_10s_sec": 1.008,
+      "final_rationale": "Best ECG lead rate (10s onset): 126.1 bpm vs 114.5 bpm (60s); SQI 0.98. | Independent ABP rate (10s): 124.0 bpm; SQI 0.98. | Estimated ECG QRS width (15s template): 228 ms. | Onset vs baseline ECG QRS morphology correlation: -0.25. | Minimum 4s ABP pulse-pressure ratio vs baseline: 1.21. | ECG vs ABP rate difference: 2.1 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.365 (operating threshold 0.374; score alone is not physiological proof)."
+    }
+  ],
+  "overconfident_false_alarms_top10": [
+    {
+      "record_id": "a315l",
+      "alarm_type": "Asystole",
+      "final_prob": 0.861091,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9984949352756411,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.7626659918179818,
+      "final_rationale": "Best ECG lead rate (10s onset): 33.3 bpm vs 35.5 bpm (60s); SQI 1.00. | Independent PLETH rate (10s): 34.2 bpm; SQI 0.76. | 15s onset max pauses \u2014 ECG cross-lead min/max: 3.09s / 3.09s | Independent pulsatile max pause (15s): 1.82s. | Calibrated model corroboration probability: 0.861 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "b703l",
+      "alarm_type": "Bradycardia",
+      "final_prob": 0.837387,
+      "final_status": "Insufficient evidence \u2014 manual review",
+      "best_ecg_sqi_10s": 0.9964202570803082,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.0,
+      "final_rationale": "Best ECG lead rate (10s onset): 78.7 bpm vs 73.9 bpm (60s); SQI 1.00. | Independent PLETH pulse rate unavailable in 10s window (SQI 0.00). | Lowest 5-beat ECG sliding HR (30s): 39.9 bpm (threshold < 40 bpm). | Calibrated model corroboration probability: 0.837 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "b341l",
+      "alarm_type": "Bradycardia",
+      "final_prob": 0.828937,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9965083403797312,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9975765655346657,
+      "final_rationale": "Best ECG lead rate (10s onset): 52.1 bpm vs 60.5 bpm (60s); SQI 1.00. | Independent PLETH rate (10s): 54.7 bpm; SQI 1.00. | Lowest 5-beat ECG sliding HR (30s): 45.4 bpm (threshold < 40 bpm). | Calibrated model corroboration probability: 0.829 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "v403l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "final_prob": 0.753931,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9664312774311726,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9995789670757408,
+      "final_rationale": "Best ECG lead rate (10s onset): 51.9 bpm vs 53.4 bpm (60s); SQI 0.97. | Independent ABP rate (10s): 52.4 bpm; SQI 1.00. | Estimated ECG QRS width (15s template): 32 ms. | Onset vs baseline ECG QRS morphology correlation: 0.80. | Minimum 4s ABP pulse-pressure ratio vs baseline: 0.74. | ECG vs ABP rate difference: 0.5 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.754 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "v647l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "final_prob": 0.743654,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9504985113890702,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9367722648935637,
+      "final_rationale": "Best ECG lead rate (10s onset): 123.6 bpm vs 63.6 bpm (60s); SQI 0.95. | Independent PLETH rate (10s): 91.1 bpm; SQI 0.94. | Estimated ECG QRS width (15s template): 56 ms. | Onset vs baseline ECG QRS morphology correlation: 0.98. | ECG vs PLETH rate difference: 32.5 bpm (rate disagreement alone does not exclude VT). | Calibrated model corroboration probability: 0.744 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "a591l",
+      "alarm_type": "Asystole",
+      "final_prob": 0.742029,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.7706826346640487,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.8814948865072103,
+      "final_rationale": "Best ECG lead rate (10s onset): 81.5 bpm vs 52.7 bpm (60s); SQI 0.77. | Independent PLETH rate (10s): 90.9 bpm; SQI 0.88. | 15s onset max pauses \u2014 ECG cross-lead min/max: 2.59s / 3.26s | Independent pulsatile max pause (15s): 1.93s. | Calibrated model corroboration probability: 0.742 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "t383l",
+      "alarm_type": "Tachycardia",
+      "final_prob": 0.741292,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9221227114740294,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.9991591418486789,
+      "final_rationale": "Best ECG lead rate (10s onset): 179.7 bpm vs 95.5 bpm (60s); SQI 0.92. | Independent ABP rate (10s): 95.5 bpm; SQI 1.00. | Highest 17-beat ECG sliding HR (30s): 196.7 bpm (threshold > 140 bpm). | Calibrated model corroboration probability: 0.741 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "f415l",
+      "alarm_type": "Ventricular_Flutter_Fib",
+      "final_prob": 0.736142,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9889845569752367,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9964807026349929,
+      "final_rationale": "Best ECG lead rate (10s onset): 75.9 bpm vs 76.1 bpm (60s); SQI 0.99. | Independent PLETH rate (10s): 76.1 bpm; SQI 1.00. | ECG 3\u20139 Hz fibrillatory spectral power ratio (10s): 0.47. | Calibrated model corroboration probability: 0.736 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "b339l",
+      "alarm_type": "Bradycardia",
+      "final_prob": 0.734414,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.9951007562625936,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.9898866742056085,
+      "final_rationale": "Best ECG lead rate (10s onset): 54.3 bpm vs 61.7 bpm (60s); SQI 1.00. | Independent PLETH rate (10s): 55.8 bpm; SQI 0.99. | Lowest 5-beat ECG sliding HR (30s): 45.4 bpm (threshold < 40 bpm). | Calibrated model corroboration probability: 0.734 (operating threshold 0.374; score alone is not physiological proof)."
+    },
+    {
+      "record_id": "a667l",
+      "alarm_type": "Asystole",
+      "final_prob": 0.709739,
+      "final_status": "Corroborating evidence",
+      "best_ecg_sqi_10s": 0.41739819274876533,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.709301052871046,
+      "final_rationale": "Best ECG lead rate (10s onset): 160.0 bpm vs 104.9 bpm (60s); SQI 0.42. | Independent PLETH rate (10s): 50.2 bpm; SQI 0.71. | 15s onset max pauses \u2014 ECG cross-lead min/max: 0.73s / 1.00s | Independent pulsatile max pause (15s): 2.20s. | Calibrated model corroboration probability: 0.710 (operating threshold 0.374; score alone is not physiological proof)."
+    }
+  ],
+  "vt_holdout_summary": {
+    "episodes": 172,
+    "true_alarms": 44,
+    "false_alarms": 128,
+    "tp": 42,
+    "fp": 65,
+    "tn": 63,
+    "fn": 2,
+    "sensitivity": 0.9545,
+    "specificity": 0.4922,
+    "ppv": 0.3925,
+    "npv": 0.9692,
+    "challenge_2015_score": 0.5833,
+    "false_alarms_flagged_per_100": 49.22,
+    "genuine_alarms_missed_per_100": 4.55,
+    "auroc": 0.8594,
+    "brier_score": 0.1722,
+    "abstention_count": 4,
+    "abstention_rate": 0.0233,
+    "coverage_rate": 0.9767,
+    "selective_classification_covered_only": {
+      "covered_episodes": 168,
+      "excluded_abstentions": 4,
+      "tp": 42,
+      "fp": 61,
+      "tn": 63,
+      "fn": 2,
+      "sensitivity": 0.9545,
+      "specificity": 0.5081
+    },
+    "state_counts": {
+      "Corroborating evidence": 103,
+      "Discordant evidence \u2014 manual review": 65,
+      "Insufficient evidence \u2014 manual review": 4
+    }
+  },
+  "rare_vf_holdout_summary": {
+    "episodes": 28,
+    "true_alarms": 4,
+    "false_alarms": 24,
+    "tp": 2,
+    "fp": 9,
+    "tn": 15,
+    "fn": 2,
+    "sensitivity": 0.5,
+    "specificity": 0.625,
+    "ppv": 0.1818,
+    "npv": 0.8824,
+    "challenge_2015_score": 0.4722,
+    "false_alarms_flagged_per_100": 62.5,
+    "genuine_alarms_missed_per_100": 50.0,
+    "auroc": 0.6042,
+    "brier_score": 0.1889,
+    "abstention_count": 0,
+    "abstention_rate": 0.0,
+    "coverage_rate": 1.0,
+    "selective_classification_covered_only": {
+      "covered_episodes": 28,
+      "excluded_abstentions": 0,
+      "tp": 2,
+      "fp": 9,
+      "tn": 15,
+      "fn": 2,
+      "sensitivity": 0.5,
+      "specificity": 0.625
+    },
+    "state_counts": {
+      "Discordant evidence \u2014 manual review": 17,
+      "Corroborating evidence": 11
+    }
+  },
+  "missing_and_contaminated_summary": {
+    "pleth_missing": 66,
+    "abp_missing": 196,
+    "usable_pulsatile_10s_zero": 12,
+    "abstained_records": [
+      "a185l",
+      "a345l",
+      "a639l",
+      "b703l",
+      "t209l",
+      "t305l",
+      "t521l",
+      "t801l",
+      "v259l",
+      "v463l",
+      "v475l",
+      "v531l"
+    ]
+  }
+}

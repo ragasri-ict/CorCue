@@ -1,0 +1,91 @@
+{
+  "note": "Selected recorded cases chosen AFTER locked holdout evaluation for clinical demonstration only.",
+  "examples": [
+    {
+      "demo_category": "A_corroborating_genuine_alarm",
+      "disclaimer": "Selected post-evaluation demonstration example ONLY; NOT a representative performance estimate.",
+      "record_id": "v579l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "historical_label": 1,
+      "final_status": "Corroborating evidence",
+      "model_probability": 0.8349,
+      "abstained": false,
+      "best_ecg_sqi_10s": 0.979,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.99,
+      "rationale": [
+        "Best ECG lead rate (10s onset): 137.6 bpm vs 128.2 bpm (60s); SQI 0.98.",
+        "Independent ABP rate (10s): 126.2 bpm; SQI 0.99.",
+        "Estimated ECG QRS width (15s template): 208 ms.",
+        "Onset vs baseline ECG QRS morphology correlation: 1.00.",
+        "Minimum 4s ABP pulse-pressure ratio vs baseline: 0.88.",
+        "ECG vs ABP rate difference: 11.4 bpm (rate disagreement alone does not exclude VT).",
+        "Calibrated model corroboration probability: 0.835 (operating threshold 0.374; score alone is not physiological proof)."
+      ]
+    },
+    {
+      "demo_category": "B_correctly_identified_false_alarm",
+      "disclaimer": "Selected post-evaluation demonstration example ONLY; NOT a representative performance estimate.",
+      "record_id": "v179l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "historical_label": 0,
+      "final_status": "Discordant evidence \u2014 manual review",
+      "model_probability": 0.0752,
+      "abstained": false,
+      "best_ecg_sqi_10s": 0.593,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.999,
+      "rationale": [
+        "Best ECG lead rate (10s onset): 87.0 bpm vs 87.7 bpm (60s); SQI 0.59.",
+        "Independent ABP rate (10s): 86.0 bpm; SQI 1.00.",
+        "Estimated ECG QRS width (15s template): 28 ms.",
+        "Onset vs baseline ECG QRS morphology correlation: 0.96.",
+        "Minimum 4s ABP pulse-pressure ratio vs baseline: 0.99.",
+        "ECG vs ABP rate difference: 1.0 bpm (rate disagreement alone does not exclude VT).",
+        "Calibrated model corroboration probability: 0.075 (operating threshold 0.374; score alone is not physiological proof)."
+      ]
+    },
+    {
+      "demo_category": "C_insufficient_evidence_abstention",
+      "disclaimer": "Selected post-evaluation demonstration example ONLY; NOT a representative performance estimate.",
+      "record_id": "a185l",
+      "alarm_type": "Asystole",
+      "historical_label": 1,
+      "final_status": "Insufficient evidence \u2014 manual review",
+      "model_probability": 0.8679,
+      "abstained": true,
+      "best_ecg_sqi_10s": 0.999,
+      "best_pulsatile_source": "PLETH",
+      "best_pulsatile_sqi_10s": 0.0,
+      "rationale": [
+        "Best ECG lead rate (10s onset): 45.0 bpm vs 32.2 bpm (60s); SQI 1.00.",
+        "Independent PLETH pulse rate unavailable in 10s window (SQI 0.00).",
+        "15s onset max pauses \u2014 ECG cross-lead min/max: 5.26s / 5.28s",
+        "Independent pulsatile max pause (15s): 15.00s.",
+        "Calibrated model corroboration probability: 0.868 (operating threshold 0.374; score alone is not physiological proof)."
+      ]
+    },
+    {
+      "demo_category": "D_genuine_model_error_fn",
+      "disclaimer": "Selected post-evaluation demonstration example ONLY; NOT a representative performance estimate.",
+      "record_id": "v221l",
+      "alarm_type": "Ventricular_Tachycardia",
+      "historical_label": 1,
+      "final_status": "Discordant evidence \u2014 manual review",
+      "model_probability": 0.3219,
+      "abstained": false,
+      "best_ecg_sqi_10s": 0.783,
+      "best_pulsatile_source": "ABP",
+      "best_pulsatile_sqi_10s": 0.943,
+      "rationale": [
+        "Best ECG lead rate (10s onset): 82.0 bpm vs 80.9 bpm (60s); SQI 0.78.",
+        "Independent ABP rate (10s): 142.4 bpm; SQI 0.94.",
+        "Estimated ECG QRS width (15s template): 112 ms.",
+        "Onset vs baseline ECG QRS morphology correlation: 0.96.",
+        "Minimum 4s ABP pulse-pressure ratio vs baseline: 0.86.",
+        "ECG vs ABP rate difference: 60.5 bpm (rate disagreement alone does not exclude VT).",
+        "Calibrated model corroboration probability: 0.322 (operating threshold 0.374; score alone is not physiological proof)."
+      ]
+    }
+  ]
+}

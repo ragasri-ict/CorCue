@@ -34,3 +34,8 @@
 - **Date**: 2026-12-04
 - **Context**: Milestone 1 stops prior to frontend implementation.
 - **Decision**: Specify typed request/response contract in `corcue/contract.py` and `docs/INFERENCE_CONTRACT.md` enforcing the 3 permitted output states and non-suppression safety notice.
+
+## D008 — Phase 2 Model Freeze (`corcue-hybrid-rf-v1.2.0`) & Locked Holdout Evaluation
+- **Date**: 2026-12-04
+- **Context**: Refined `v1.2.0` features (boundary-spanning 15s Asystole pauses, dual-lead agreement, QRS width/morphology shift, HF spike ratio, 4s transient pulsatile collapse) outperformed `C0` across all dev CV candidates, and controlled ECG-only vs multisignal ablation confirmed substantial gains from independent pulsatile signals.
+- **Decision**: Selected and froze `C3b` (`corcue-hybrid-rf-v1.2.0`, nested-CV median threshold `0.3736`) with quality gating (`corcue/policy.py`) at Git commit `a678f73eced3e3576814737e65574881daf271d5` prior to executing a single untouched evaluation on `holdout_long_manifest.csv` (`375` `*l` records truncated to `300.0 s`). No retraining or threshold adjustment occurred post-evaluation.
