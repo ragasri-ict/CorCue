@@ -1,6 +1,11 @@
-# Corcue — Vendor-Neutral Secondary Evidence Verification for Critical ICU Arrhythmia Alarms
+<p align="center">
+  <img src="branding/corcue-logo-dark.png" alt="CorCue — Beyond the beep." height="64" />
+</p>
 
-> **Safety & Status Notice:** Corcue is an experimental research prototype — **NOT a clinically validated medical device**. Corcue **never suppresses, dismisses, mutes, or overrides bedside ICU alarms**. Signal discordance never establishes that a true physiological crisis is absent.
+# CorCue — Beyond the beep.
+### Vendor-Neutral Secondary Evidence Verification for Critical ICU Arrhythmia Alarms
+
+> **Safety & Status Notice:** CorCue is an experimental research prototype — **NOT a clinically validated medical device**. CorCue **never suppresses, dismisses, mutes, or overrides bedside ICU alarms**. Signal discordance never establishes that a true physiological crisis is absent.
 
 ---
 
@@ -43,17 +48,18 @@ corcue/signals.py (v1.2.0) — Per-channel SQI, 10s/30s/60s HR, pauses, ECG-vs-p
    ▼
 corcue/policy.py — Uncalibrated RF score vs threshold (tau = 0.3736) + quality gate + Asystole guard
    │               -> {Corroborating evidence | Discordant evidence — manual review | Insufficient evidence — manual review}
-   ├──► corcue/api.py (FastAPI: /api/v1/verify-recorded-case [75,000-sample parity] & /api/v1/verify-alarm)
-   └──► frontend/ (React + TypeScript + Canvas Telemetry Workspace & Editorial Evidence Lab)
+   ├──► corcue/api.py (FastAPI: /api/v1/verify-recorded-case [75k parity], /api/v1/challenge-corcue [stress runtime], & /api/v1/verify-alarm)
+   └──► frontend/ (React + TypeScript + Canvas Workspace, Challenge CorCue Lab & Editorial Evidence Monograph)
 ```
 
 ---
 
 ## 4. Dataset Provenance, Licensing & Open-Source Governance
 
-- **Physiological Dataset:** [PhysioNet / Computing in Cardiology Challenge 2015 v1.0.0](https://doi.org/10.13026/c9fg-a467) (Clifford et al., *Reducing false arrhythmia alarms in the ICU*, `DOI: 10.13026/c9fg-a467`), **750** de-identified recordings (`250 Hz`), `1502/1502` SHA-256 file checksums verified against `SHA256SUMS.txt`.
-- **Dataset License Separation:** Raw PhysioNet waveforms and exported replay segments (`frontend/public/data/cases/*.json`, see [ATTRIBUTION.md](file:///c:/Users/Lenovo/Projects/CorCue/frontend/public/data/ATTRIBUTION.md)) are distributed under **Open Data Commons Attribution License (ODC-By v1.0)**. Raw recordings (`data/raw/`) are **never committed to Git**.
-- **Proposed Code License (Pending Owner Approval):** See [LICENSE_PROPOSED_MIT.txt](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt). The owners propose adopting the **MIT License** exclusively for original Corcue software (`corcue/`, `frontend/src/`, `scripts/`, `tests/`), strictly separate from the PhysioNet ODC-By v1.0 dataset assets. Do not publish or redistribute under MIT without formal owner sign-off.
+- **Primary Development/Holdout Dataset:** [PhysioNet / Computing in Cardiology Challenge 2015 v1.0.0](https://doi.org/10.13026/c9fg-a467) (Clifford et al., *Reducing false arrhythmia alarms in the ICU*, `DOI: 10.13026/c9fg-a467`), **750** de-identified recordings (`250 Hz`), `1502/1502` SHA-256 file checksums verified against `SHA256SUMS.txt` (**ODC-By v1.0**).
+- **External Transfer Cohort:** [PhysioNet VTaC v1.1](https://doi.org/10.13026/jg2e-tf67) (Lehman et al., NeurIPS 2023, `DOI: 10.13026/jg2e-tf67`), **482** official `test` VT events across `226` patient records, `964/964` SHA-256 checksums verified (**CC BY-SA 4.0**).
+- **Dataset License Separation:** Raw waveforms (`data/raw/`, `data/external_vtac/raw_test/`) are **never committed to Git**. Exported static waveform replay segments (`frontend/public/data/cases/*.json`, see [ATTRIBUTION.md](file:///c:/Users/Lenovo/Projects/CorCue/frontend/public/data/ATTRIBUTION.md)) retain their respective ODC-By v1.0 / CC BY-SA 4.0 licenses.
+- **Proposed Code License (Pending Owner Approval):** See [LICENSE_PROPOSED_MIT.txt](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt) for original CorCue source code (`corcue/`, `frontend/src/`, `scripts/`, `tests/`), strictly separate from PhysioNet datasets and approved logo artwork ([BRAND_GUIDE.md](file:///c:/Users/Lenovo/Projects/CorCue/branding/BRAND_GUIDE.md)).
 
 ---
 
@@ -129,7 +135,7 @@ python3 -m venv .venv
 Open `http://127.0.0.1:5173`.
 
 ### Offline / Static Replay vs. Live FastAPI Inference & Vercel Deployment
-- **Static Public Demo (Vercel via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json)):** Built with `VITE_STATIC_DEMO=true npm run build` inside `frontend/`. Serves all 43 precomputed recorded cases (`frontend/public/data/cases/*.json`), interactive **Challenge CorCue** comparisons (`frontend/public/data/resilience_cases.json`), printable Evidence Passport export, de-identified local JSON schema validation, and frozen `Evidence Lab` artifacts (`frontend/public/data/evidence_lab.json`) with zero Python backend; live API verification buttons are cleanly disabled with explicit static-demo labeling.
+- **Live Public Static Demo (`https://corcue-icu.vercel.app`, via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json)):** Built with `VITE_STATIC_DEMO=true npm run build` inside `frontend/`. Serves all `43` precomputed recorded cases (`frontend/public/data/cases/*.json`), interactive **Challenge CorCue** comparisons (`frontend/public/data/resilience_cases.json`), printable Evidence Passport export, de-identified local JSON schema validation, and frozen `Evidence Lab` artifacts (`frontend/public/data/evidence_lab.json`) with zero Python backend; live API verification buttons are cleanly disabled with explicit static-demo labeling. See [`docs/PUBLIC_INFERENCE_FEASIBILITY.md`](file:///c:/Users/Lenovo/Projects/CorCue/docs/PUBLIC_INFERENCE_FEASIBILITY.md) for container options (`deploy/Dockerfile.api`) and zero-budget serverless constraints.
 - **With FastAPI backend + local PhysioNet files running:** Clicking **Verify Full 300s (API)** sends `record_id` to `POST /api/v1/verify-recorded-case`, loading the full `75,000`-sample pre-alarm recording (`[0, 300s)`) verified against the manifest for exact parity with frozen evaluation.
 - **Without backend or raw PhysioNet files (Offline / Static Mode):** The UI runs cleanly from precomputed 300s frozen case artifacts (`frontend/public/data/cases/*.json`) while displaying the synchronized final `60s` waveform strip (`[240, 300s)`). Offline unavailability is surfaced explicitly in the inspector.
 

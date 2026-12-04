@@ -45,10 +45,11 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 44px;
-  min-height: 44px;
+  height: 46px;
+  min-height: 46px;
   padding: 0 14px;
-  background: #070a0e;
+  background: #09090c;
+  border-top: 2px solid var(--brand-maroon);
   border-bottom: 1px solid var(--ws-border);
   gap: 12px;
 }
@@ -109,7 +110,17 @@ select {
 .mode-tab.active {
   background: var(--ws-surface-hover);
   color: var(--ws-text);
-  box-shadow: inset 0 -2px 0 var(--accent-primary);
+  box-shadow: inset 0 -2px 0 var(--brand-maroon-dark);
+}
+
+.loading-brand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: auto;
+  text-align: center;
 }
 
 .top-meta-group {
@@ -293,11 +304,11 @@ select {
   font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
-  color: var(--accent-primary);
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #f3b0ba;
+  background: rgba(120, 12, 29, 0.28);
+  border: 1px solid rgba(193, 39, 62, 0.45);
   border-radius: var(--radius-xs);
-  padding: 0 4px;
+  padding: 0 5px;
   line-height: 1.4;
 }
 
@@ -1006,14 +1017,14 @@ select {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  border-bottom: 2px solid #151921;
+  border-bottom: 2px solid var(--brand-maroon);
   padding-bottom: 10px;
 }
 
 .passport-kicker {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: #0f4c81;
+  color: var(--brand-maroon);
   letter-spacing: 0.05em;
 }
 
@@ -1509,7 +1520,7 @@ select {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.06em;
-  color: #7dd3fc;
+  color: #e48e9b;
 }
 
 .challenge-title {
@@ -1582,7 +1593,7 @@ select {
 }
 
 .narrative-step:hover {
-  border-color: #38bdf8;
+  border-color: var(--brand-maroon-dark);
   color: var(--text-primary);
 }
 
@@ -1599,7 +1610,7 @@ select {
 .ns-num {
   font-family: var(--font-mono);
   font-weight: 700;
-  color: #7dd3fc;
+  color: #e48e9b;
 }
 
 .challenge-grid {
@@ -1661,8 +1672,8 @@ select {
 .ch-record-btn.active,
 .ch-mode-btn.active,
 .ch-pol-btn.active {
-  background: #132030;
-  border-color: #38bdf8;
+  background: #1d1216;
+  border-color: var(--brand-maroon-dark);
   color: #f8fafc;
 }
 

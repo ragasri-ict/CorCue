@@ -15,7 +15,8 @@ Corcue separates real-time waveform investigation from scientific reporting usin
   - ANSI/AAMI EC13 Onset Band (`[290, 300]s`): `rgba(245, 158, 11, 0.08)` tint
 
 ### Surface B — Light Editorial Evidence Lab
-- **Archival Paper Surface**: `#f6f4ef` canvas, `#ffffff` report cards, `#efece4` subtle cells, `#151921` primary ink, `#475261` secondary ink, `#dad6cb` hairline rules, `#0f4c81` editorial accent.
+- **Archival Paper Surface**: `#f6f4ef` canvas, `#ffffff` report cards, `#efece4` subtle cells, `#151921` primary ink, `#475261` secondary ink, `#dad6cb` hairline rules, `#780c1d` official brand deep-maroon accent (`#c1273e` tint on dark chrome, paired with `#1d1b1b` carbon black).
+- **Functional Telemetry Preservation:** Approved brand maroon/black apply strictly to brand lockups, chrome hairlines, and editorial monograph rules; ECG (`#2ee59d`), mechanical perfusion (`#38bdf8`/`#f87171`), and safety/warning indicators (`#f59e0b`, `#ef4444`) never change merely to match decorative branding.
 - **Purpose**: High-legibility publication typography for confusion matrices, confidence intervals, ablation studies, and failure disclosures.
 
 ## 2. Typography & Numeric Precision
@@ -37,4 +38,5 @@ Strictly restricted to the three contract-permitted states (`StatusBadge.tsx`):
 - `EvidenceComparisonCanvas.tsx` — Signature dual-track normalized Electrical (`ECG`) vs. Mechanical (`PLETH`/`ABP`) synchronized comparison canvas with alignment readout and rate-disagreement guard.
 - `WaveformViewer.tsx` — View switcher (`Multisignal Strips` | `Evidence Comparison`), `10s / 30s / 60s` presets, zoom/pan, and channel visibility controls.
 - `EvidenceInspector.tsx` — Measured physiological table (`10s / 30s / 60s`), distinct model-estimated probability bar, live FastAPI vs. cached replay control, rationale, and contract provenance.
-- `EvidenceLab.tsx` — Artifact-backed scientific report with clickable failure-case navigation.
+- `EvidenceLab.tsx` — Artifact-backed scientific monograph (`§1–§6`) with clickable failure-case navigation.
+- `ChallengeCorcueView.tsx` — Signature interactive sensor-failure and ECG-noise stress laboratory (`v1.2.0` frozen vs `v1.3.0-exp` research-only experimental mitigation).

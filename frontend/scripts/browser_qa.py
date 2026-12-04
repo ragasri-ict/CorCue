@@ -43,6 +43,9 @@ def run_qa(out_dir: Path, stage: str) -> int:
                 page.goto(BASE_URL, wait_until="networkidle")
                 page.wait_for_selector(".queue-item", timeout=10000)
                 page.wait_for_timeout(500)
+                checks["functional_tests"]["dark_logo_loaded"] = page.evaluate(
+                    "() => { const img = document.querySelector('.brand-mark img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
+                )
             else:
                 page.wait_for_timeout(350)
 
@@ -63,8 +66,9 @@ def run_qa(out_dir: Path, stage: str) -> int:
             checks["functional_tests"]["crosshair_text"] = page.locator(".crosshair-readout").inner_text()
 
         # 3. Functional test: Live FastAPI verification button (full 75,000-sample parity) on default case (v579l)
-        verify_btn = page.locator("button", has_text="Verify Full 300s (API)")
+        verify_btn = page.locator("button:has-text('Verify Full 300s (API)')")
         if verify_btn.count() > 0:
+            page.wait_for_selector("button:not([disabled]):has-text('Verify Full 300s (API)')", timeout=8000)
             verify_btn.click()
             page.wait_for_selector("text=Live API (300s)", timeout=10000)
             checks["functional_tests"]["live_api_verified"] = True
@@ -173,6 +177,9 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.locator(".mode-tab", has_text="Evidence Lab").click()
         page.wait_for_selector(".lab-title", timeout=10000)
         page.wait_for_timeout(400)
+        checks["functional_tests"]["light_logo_loaded"] = page.evaluate(
+            "() => { const img = document.querySelector('.lab-masthead img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
+        )
         page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_top.png"))
 
         external_heading = page.locator(".lab-card-title", has_text="External")

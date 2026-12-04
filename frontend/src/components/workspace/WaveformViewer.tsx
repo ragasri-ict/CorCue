@@ -42,8 +42,14 @@ export function WaveformViewer({ caseData, activeResponse, loading }: WaveformVi
   if (loading || !caseData) {
     return (
       <main className="pane-center" aria-label="Waveform viewer">
-        <div style={{ margin: "auto", color: "var(--ws-text-muted)", fontFamily: "var(--font-mono)" }}>
-          {loading ? "Loading pre-alarm PhysioNet waveform..." : "Select a recorded alarm case."}
+        <div className="loading-brand-box">
+          <img src="/brand/corcue-monogram-dark.png" alt="CorCue monogram" width={44} height={44} />
+          <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--ws-text)" }}>
+            {loading ? "Loading pre-alarm PhysioNet telemetry..." : "Select a recorded alarm episode"}
+          </div>
+          <div style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
+            CorCue &middot; Beyond the beep. &middot; 250 Hz synchronized multi-channel view
+          </div>
         </div>
       </main>
     );

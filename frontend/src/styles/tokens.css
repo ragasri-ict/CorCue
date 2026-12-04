@@ -41,7 +41,10 @@
   --state-insufficient-bg: rgba(148, 163, 184, 0.12);
   --state-insufficient-border: rgba(148, 163, 184, 0.32);
 
-  --accent-primary: #38bdf8;
+  --accent-primary: #c1273e;
+  --brand-maroon: #780c1d;
+  --brand-maroon-dark: #c1273e;
+  --brand-black: #1d1b1b;
   --danger-muted: #f87171;
 
   /* Light Editorial Evidence Lab Palette */
@@ -52,8 +55,8 @@
   --lab-ink-secondary: #475261;
   --lab-ink-muted: #6e7785;
   --lab-rule: #dad6cb;
-  --lab-rule-strong: #151921;
-  --lab-accent: #0f4c81;
+  --lab-rule-strong: #1d1b1b;
+  --lab-accent: #780c1d;
   --lab-warn-bg: #fef7e6;
   --lab-warn-border: #d99b26;
   --lab-warn-fg: #7a4f01;

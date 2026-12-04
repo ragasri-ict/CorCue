@@ -180,7 +180,7 @@ export function ChallengeCorcueView({
       {/* Header & 8-Beat Narrative Bar */}
       <div className="challenge-top-band">
         <div>
-          <div className="challenge-kicker">CORCUE INTERACTIVE STRESS &amp; RELIABILITY LABORATORY · HOLD-OUT (*l) &amp; LIVE ENGINE</div>
+          <div className="challenge-kicker">CORCUE RELIABILITY LAB &middot; BEYOND THE BEEP. &middot; HOLDOUT (*l) &amp; LIVE ENGINE</div>
           <h1 className="challenge-title">
             Challenge CorCue: Sensor Dropout, Severe ECG Noise &amp; Safety Policy Boundaries
           </h1>
@@ -243,7 +243,17 @@ export function ChallengeCorcueView({
       </div>
 
       {loadingCases || !activeCase ? (
-        <div className="challenge-empty">Loading Challenge CorCue physiological recordings...</div>
+        <div className="challenge-empty">
+          <div className="loading-brand-box">
+            <img src="/brand/corcue-monogram-dark.png" alt="CorCue monogram" width={40} height={40} />
+            <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--ws-text)" }}>
+              Loading Challenge CorCue pre-alarm episodes...
+            </div>
+            <div style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
+              CorCue &middot; Beyond the beep.
+            </div>
+          </div>
+        </div>
       ) : (
         <div className="challenge-grid">
           {/* LEFT CONTROLS */}

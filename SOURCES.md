@@ -18,6 +18,17 @@ All citations, URLs, dataset documentation, and library attributions will be rec
     - 5 Alarm Categories: `Asystole` (no QRS >= 4 s), `Bradycardia` (HR < 40 bpm for 5 consecutive beats), `Tachycardia` (HR > 140 bpm for 17 consecutive beats), `Ventricular_Tachycardia` (>= 5 ventricular beats with HR > 100 bpm), `Ventricular_Flutter_Fib` (fibrillatory/flutter/oscillatory waveform >= 4 s).
     - Signal specifications: 12-bit, 250 Hz, FIR bandpass [0.05–40 Hz] + mains notch filter; 2 ECG leads + >= 1 pulsatile waveform (`PLETH` and/or `ABP`, plus possible other channels).
 
+## External Validation Dataset (Cross-Hospital VT Transfer)
+- **PhysioNet VTaC v1.1**: *A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors*
+  - Authors: Li-wei H. Lehman, Thomas Heldt, Gari D. Clifford, Roger G. Mark (NeurIPS 2023)
+  - URL: https://physionet.org/content/vtac/1.1/
+  - DOI (v1.1): `10.13026/jg2e-tf67`
+  - Dataset License: Creative Commons Attribution-ShareAlike 4.0 International (**CC BY-SA 4.0**)
+  - Verified Split & Parity (`benchmark_data_split.csv`, `SHA256SUMS.txt`): Official `test` partition holds `482` annotated VT alarm events across `226` patient records (`137` True / `345` False), recorded at `250 Hz` (`90,000` samples = `360s`, alarm onset `75,000` = `300.0s`), truncated strictly pre-alarm at `[0, 300.0)s`.
+
+## Official Comparator Reference
+- **Challenge 2015 Sample Entry (`challenge.m` v0.5)**: Qiao Li & Ikaro Silva (2014–2015), GNU GPL v3.0, archived at https://physionet.org/files/challenge-2015/1.0.0/entry.zip — Python 250 Hz adaptation documented in [docs/BASELINES_METHODOLOGY.md](file:///c:/Users/Lenovo/Projects/CorCue/docs/BASELINES_METHODOLOGY.md).
+
 ## Software & Algorithms
 - **Python 3.11.9** (`py -3.11`)
 - **wfdb (5.17.0)**: Official PhysioNet WFDB Python package for reading `.hea`/`.dat`/`.mat` records (`rdrecord`).

@@ -1,6 +1,8 @@
-# Corcue — Devpost Draft Submission
+# CorCue — Devpost Draft Submission
 
-**Tagline:** Vendor-neutral secondary physiological evidence verification for critical ICU arrhythmia alarms — without ever suppressing bedside alerts.
+**Tagline:** Beyond the beep. — Vendor-neutral secondary physiological evidence verification for critical ICU arrhythmia alarms, without ever suppressing bedside alerts.
+
+**Live Public Interactive Demo:** https://corcue-icu.vercel.app *(Static 43-case replay mode; genuine 300s runtime CPU inference supported via local/Docker FastAPI backend.)*
 
 > **Safety & Research Disclosure:** Corcue is an audited research prototype, **not** a clinically validated medical device. It never suppresses, dismisses, mutes, or delays bedside alarms.
 
@@ -43,5 +45,7 @@ Corcue inspects multi-channel physiological signals strictly inside the pre-alar
 - **AI-Assisted Development Disclosure:** Portions of software scaffolding, UI components, and documentation were drafted with AI coding assistance under human review and test verification.
 
 ## Cover / Media Assets
-- Cover image: [corcue-devpost-thumbnail.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-devpost-thumbnail.png)
-- Square icon: [corcue-icon-1024.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-icon-1024.png)
+- Minimal Devpost cover (`1280x720`): [corcue-devpost-thumbnail.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-devpost-thumbnail.png)
+- Presentation cover (`1920x1080`): [corcue-presentation-cover.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-presentation-cover.png)
+- Square icon (`1024x1024`): [corcue-icon-1024.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-icon-1024.png)
+- OG preview (`1200x630`): [og-preview.png](file:///c:/Users/Lenovo/Projects/CorCue/frontend/public/og-preview.png)

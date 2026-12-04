@@ -4,8 +4,8 @@ Use the verified screenshots stored under `reports/screenshots/` and cover media
 
 | Intended Upload Slot | File Path | What It Demonstrates |
 |---|---|---|
-| **Devpost Thumbnail (16:9 Cover)** | `branding/corcue-devpost-thumbnail.png` | Custom dual-rail identity, non-suppression promise, and verified holdout numbers (`n=375`). |
-| **Project / Org Square Icon** | `branding/corcue-icon-1024.png` | Standalone `1024x1024` Corcue dual-rail convergence emblem. |
+| **Devpost Thumbnail (16:9 Cover)** | `branding/corcue-devpost-thumbnail.png` | Official approved C/Q monogram & `CorCue` wordmark, `Beyond the beep.` tagline, and real `v579l` ECG + ABP onset traces (`1280x720`). |
+| **Project / Org Square Icon** | `branding/corcue-icon-1024.png` | Official `1024x1024` approved C/Q cardiac monogram square emblem. |
 | **Gallery 1 — Clinical Telemetry Hero** | `reports/screenshots/final_workspace_1440x900.png` | Synchronized ECG (`II`, `V`) + `ABP` strips for `v579l`, 4-Case Demo Tour, true per-channel SQI/HR table, and uncalibrated RF score meter. |
 | **Gallery 2 — Evidence Comparison Mode** | `reports/screenshots/final_evidence_comparison.png` | Electrical Lead `V` (`133.9 bpm`) overlaid directly above Mechanical `ABP` (`126.2 bpm`) across `[290, 300]s`. |
 | **Gallery 3 — Honest Quality Abstention** | `reports/screenshots/final_uncertain_case_a185l.png` | Held-out `a185l` Asystole alarm with flatlined `PLETH` triggering `Insufficient evidence — manual review`. |

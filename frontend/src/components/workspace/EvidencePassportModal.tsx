@@ -28,7 +28,13 @@ export function EvidencePassportModal({ caseData, response, liveMode, onClose }:
 
         <header className="passport-header">
           <div>
-            <div className="passport-kicker">CORCUE SECONDARY ALARM EVIDENCE PASSPORT &middot; RETROSPECTIVE AUDIT</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+              <img src="/brand/corcue-logo-light.png" alt="CorCue" style={{ height: 24, width: "auto" }} />
+              <span style={{ fontSize: 11.5, color: "#475261", borderLeft: "1px solid #dad6cb", paddingLeft: 10 }}>
+                Beyond the beep.
+              </span>
+            </div>
+            <div className="passport-kicker">SECONDARY ALARM EVIDENCE PASSPORT &middot; RETROSPECTIVE AUDIT</div>
             <h2 className="passport-title">
               Episode {caseData.record_id} &mdash; {caseData.alarm_type.replace(/_/g, " ")}
             </h2>

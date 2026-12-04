@@ -244,8 +244,8 @@ export function App() {
     <div className="app-shell">
       <header className="top-bar">
         <div className="brand-group">
-          <CorcueLogo />
-          <span className="brand-subtitle">Secondary ICU Alarm Evidence Workstation</span>
+          <CorcueLogo variant="dark" height={25} />
+          <span className="brand-subtitle">Beyond the beep. &middot; Secondary ICU Alarm Evidence</span>
         </div>
 
         <nav className="mode-tabs" aria-label="Primary sections">

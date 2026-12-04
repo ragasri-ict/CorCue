@@ -139,8 +139,16 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
   if (loading || !data || !data.protocol || !data.dataset_audit || !data.dev_baselines) {
     return (
       <div className="evidence-lab-page">
-        <div className="lab-container">
-          <p>{loading ? "Loading frozen research artifacts..." : "Research artifacts unavailable."}</p>
+        <div className="lab-container" style={{ padding: "56px 24px", textAlign: "center" }}>
+          <div className="loading-brand-box">
+            <img src="/brand/corcue-monogram.png" alt="CorCue" width={40} height={40} />
+            <div style={{ fontWeight: 600, fontSize: 14, color: "var(--lab-ink)" }}>
+              {loading ? "Loading frozen empirical monograph..." : "Research artifacts unavailable."}
+            </div>
+            <div style={{ fontSize: 12, color: "var(--lab-ink-secondary)" }}>
+              CorCue &middot; Beyond the beep.
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -216,6 +224,12 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
       <article className="lab-container lab-publication">
         <header className="lab-masthead">
           <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+              <img src="/brand/corcue-logo-light.png" alt="CorCue" style={{ height: 24, width: "auto" }} />
+              <span style={{ fontSize: 11.5, color: "var(--lab-ink-secondary)", borderLeft: "1px solid var(--lab-rule)", paddingLeft: 10 }}>
+                Beyond the beep.
+              </span>
+            </div>
             <div className="lab-kicker">CORCUE RESEARCH MONOGRAPH &middot; FROZEN EMPIRICAL AUDIT</div>
             <h1 className="lab-title">Secondary Verification of Critical ICU Arrhythmia Alarms</h1>
             <p className="lab-subtitle">
