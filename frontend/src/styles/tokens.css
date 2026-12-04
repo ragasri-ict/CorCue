@@ -1,0 +1,64 @@
+:root {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Dark Clinical Workspace Palette */
+  --ws-bg: #090d12;
+  --ws-panel: #0f151d;
+  --ws-surface: #151d28;
+  --ws-surface-hover: #1a2432;
+  --ws-canvas: #080c10;
+  --ws-grid-minor: rgba(148, 163, 184, 0.06);
+  --ws-grid-major: rgba(148, 163, 184, 0.14);
+  --ws-border: #1e2836;
+  --ws-border-strong: #2c3a4e;
+
+  --ws-text: #e6edf5;
+  --ws-text-secondary: #98a6b8;
+  --ws-text-muted: #657487;
+
+  /* Clinical Telemetry Trace Colors */
+  --trace-ecg-1: #2ee59d;
+  --trace-ecg-2: #76d7b0;
+  --trace-pleth: #38bdf8;
+  --trace-abp: #f87171;
+  --trace-resp: #94a3b8;
+  --trace-alarm: #ef4444;
+  --trace-onset: rgba(245, 158, 11, 0.10);
+  --trace-onset-line: rgba(245, 158, 11, 0.45);
+
+  /* Semantic Verification States */
+  --state-corroborating-fg: #34d399;
+  --state-corroborating-bg: rgba(16, 185, 129, 0.11);
+  --state-corroborating-border: rgba(16, 185, 129, 0.38);
+
+  --state-discordant-fg: #fbbf24;
+  --state-discordant-bg: rgba(245, 158, 11, 0.11);
+  --state-discordant-border: rgba(245, 158, 11, 0.42);
+
+  --state-insufficient-fg: #cbd5e1;
+  --state-insufficient-bg: rgba(148, 163, 184, 0.12);
+  --state-insufficient-border: rgba(148, 163, 184, 0.32);
+
+  --accent-primary: #38bdf8;
+  --danger-muted: #f87171;
+
+  /* Light Editorial Evidence Lab Palette */
+  --lab-bg: #f6f4ef;
+  --lab-surface: #ffffff;
+  --lab-surface-subtle: #efece4;
+  --lab-ink: #151921;
+  --lab-ink-secondary: #475261;
+  --lab-ink-muted: #6e7785;
+  --lab-rule: #dad6cb;
+  --lab-rule-strong: #151921;
+  --lab-accent: #0f4c81;
+  --lab-warn-bg: #fef7e6;
+  --lab-warn-border: #d99b26;
+  --lab-warn-fg: #7a4f01;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+}

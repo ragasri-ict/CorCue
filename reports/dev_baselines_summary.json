@@ -1,0 +1,204 @@
+{
+  "split": "development_only_short_375",
+  "feature_schema_version": "1.1.0",
+  "loaded_from_cache": true,
+  "feature_extraction_elapsed_sec": 0.01,
+  "model_cv_elapsed_sec": 74.4,
+  "missing_and_failures": {
+    "pleth_missing_records": 57,
+    "abp_missing_records": 211,
+    "both_pulsatile_missing_records": 0,
+    "usable_pulsatile_10s_zero_records": 18,
+    "processing_failures": 0,
+    "failed_record_ids": []
+  },
+  "baseline_0_all_genuine": {
+    "records": 375,
+    "tp": 153,
+    "fp": 222,
+    "tn": 0,
+    "fn": 0,
+    "sensitivity": 1.0,
+    "specificity": 0.0,
+    "challenge_2015_score": 0.408
+  },
+  "baseline_1_deterministic_rule": {
+    "overall": {
+      "records": 375,
+      "tp": 146,
+      "fp": 119,
+      "tn": 103,
+      "fn": 7,
+      "sensitivity": 0.9542,
+      "specificity": 0.464,
+      "challenge_2015_score": 0.6179
+    },
+    "state_distribution": {
+      "Corroborating evidence": 223,
+      "Discordant evidence \u2014 manual review": 110,
+      "Insufficient evidence \u2014 manual review": 42
+    },
+    "by_alarm_type": {
+      "Asystole": {
+        "records": 59,
+        "tp": 7,
+        "fp": 1,
+        "tn": 46,
+        "fn": 5,
+        "sensitivity": 0.5833,
+        "specificity": 0.9787,
+        "challenge_2015_score": 0.6709,
+        "states": {
+          "Discordant evidence \u2014 manual review": 51,
+          "Corroborating evidence": 8
+        }
+      },
+      "Bradycardia": {
+        "records": 45,
+        "tp": 25,
+        "fp": 6,
+        "tn": 13,
+        "fn": 1,
+        "sensitivity": 0.9615,
+        "specificity": 0.6842,
+        "challenge_2015_score": 0.7755,
+        "states": {
+          "Corroborating evidence": 27,
+          "Discordant evidence \u2014 manual review": 14,
+          "Insufficient evidence \u2014 manual review": 4
+        }
+      },
+      "Tachycardia": {
+        "records": 72,
+        "tp": 68,
+        "fp": 2,
+        "tn": 2,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.5,
+        "challenge_2015_score": 0.9722,
+        "states": {
+          "Corroborating evidence": 70,
+          "Discordant evidence \u2014 manual review": 2
+        }
+      },
+      "Ventricular_Flutter_Fib": {
+        "records": 30,
+        "tp": 2,
+        "fp": 3,
+        "tn": 25,
+        "fn": 0,
+        "sensitivity": 1.0,
+        "specificity": 0.8929,
+        "challenge_2015_score": 0.9,
+        "states": {
+          "Discordant evidence \u2014 manual review": 25,
+          "Corroborating evidence": 5
+        }
+      },
+      "Ventricular_Tachycardia": {
+        "records": 169,
+        "tp": 44,
+        "fp": 107,
+        "tn": 17,
+        "fn": 1,
+        "sensitivity": 0.9778,
+        "specificity": 0.1371,
+        "challenge_2015_score": 0.3526,
+        "states": {
+          "Corroborating evidence": 113,
+          "Insufficient evidence \u2014 manual review": 38,
+          "Discordant evidence \u2014 manual review": 18
+        }
+      }
+    }
+  },
+  "baseline_2_logistic_regression_5fold_cv": {
+    "at_threshold_0_50": {
+      "records": 375,
+      "tp": 133,
+      "fp": 56,
+      "tn": 166,
+      "fn": 20,
+      "sensitivity": 0.8693,
+      "specificity": 0.7477,
+      "challenge_2015_score": 0.6571
+    },
+    "at_nested_cv_target_99_retention": {
+      "records": 375,
+      "tp": 150,
+      "fp": 143,
+      "tn": 79,
+      "fn": 3,
+      "sensitivity": 0.9804,
+      "specificity": 0.3559,
+      "challenge_2015_score": 0.5917
+    },
+    "nested_fold_thresholds": [
+      0.0333,
+      0.0691,
+      0.0689,
+      0.0281,
+      0.0522
+    ]
+  },
+  "baseline_3_hist_gradient_boosting_5fold_cv": {
+    "at_threshold_0_50": {
+      "records": 375,
+      "tp": 126,
+      "fp": 34,
+      "tn": 188,
+      "fn": 27,
+      "sensitivity": 0.8235,
+      "specificity": 0.8468,
+      "challenge_2015_score": 0.6501
+    },
+    "at_nested_cv_target_99_retention": {
+      "records": 375,
+      "tp": 153,
+      "fp": 153,
+      "tn": 69,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.3108,
+      "challenge_2015_score": 0.592
+    },
+    "nested_fold_thresholds": [
+      0.0878,
+      0.0511,
+      0.0558,
+      0.0853,
+      0.025
+    ]
+  },
+  "baseline_4_random_forest_5fold_cv": {
+    "at_threshold_0_50": {
+      "records": 375,
+      "tp": 139,
+      "fp": 62,
+      "tn": 160,
+      "fn": 14,
+      "sensitivity": 0.9085,
+      "specificity": 0.7207,
+      "challenge_2015_score": 0.6937
+    },
+    "at_nested_cv_target_99_retention": {
+      "records": 375,
+      "tp": 150,
+      "fp": 129,
+      "tn": 93,
+      "fn": 3,
+      "sensitivity": 0.9804,
+      "specificity": 0.4189,
+      "challenge_2015_score": 0.6279
+    },
+    "nested_fold_thresholds": [
+      0.3662,
+      0.3773,
+      0.3478,
+      0.34,
+      0.2941
+    ]
+  },
+  "disclaimer": "Development-only 5-fold Stratified CV (and nested CV for threshold target >=99% genuine-alarm retention). NOT independent clinical validation; held-out 'l' records were not accessed."
+}

@@ -1,0 +1,59 @@
+{
+  "protocol_version": "1.0.0",
+  "frozen_at_utc": "2026-12-04T14:55:05.760968+00:00",
+  "dataset": {
+    "name": "PhysioNet/Computing in Cardiology Challenge 2015",
+    "version": "1.0.0",
+    "doi": "10.13026/c9fg-a467",
+    "url": "https://physionet.org/content/challenge-2015/1.0.0/",
+    "license": "Open Data Commons Attribution License v1.0 (ODC-By v1.0)",
+    "total_public_records": 750,
+    "sampling_rate_hz": 250
+  },
+  "pre_alarm_boundary": {
+    "max_duration_seconds": 300.0,
+    "max_samples_at_250hz": 75000,
+    "alarm_trigger_time_sec": 300.0,
+    "ansi_aami_ec13_onset_window_sec": [
+      290.0,
+      300.0
+    ],
+    "post_alarm_data_prohibited": true
+  },
+  "splits": {
+    "development": {
+      "name": "short_realtime",
+      "record_suffix": "s",
+      "record_count": 375,
+      "true_alarms": 153,
+      "false_alarms": 222,
+      "manifest_path": "data/manifests/dev_short_manifest.csv",
+      "manifest_sha256": "c8d84d5fe207bcd346d886d7e15ba2d4830dd577041b5f643a69af6922194631"
+    },
+    "locked_holdout": {
+      "name": "long_retrospective_truncated_to_300s",
+      "record_suffix": "l",
+      "record_count": 375,
+      "true_alarms": 141,
+      "false_alarms": 234,
+      "manifest_path": "data/manifests/holdout_long_manifest.csv",
+      "manifest_sha256": "7d5e17de6f742de3e63789894619cd215ce48c29c02220c87e6e1f9e6962fad9",
+      "locked": true,
+      "prohibited_uses": [
+        "feature_selection",
+        "hyperparameter_tuning",
+        "threshold_selection",
+        "model_selection"
+      ]
+    }
+  },
+  "patient_grouping_limitations": "Official PhysioNet Challenge 2015 documentation states that the short ('s') and long ('l') subsets are drawn from mutually exclusive patient populations, ensuring zero patient leakage between development and locked holdout. However, individual patient identifiers are not exposed in record filenames or WFDB headers, and up to 3 alarms per category (at least 5 min apart) may originate from the same patient within a given subset. Therefore, internal cross-validation within the development set cannot group by patient ID and must acknowledge potential within-patient correlation.",
+  "safety_mandate": {
+    "never_suppress_dismiss_or_override_alarms": true,
+    "permitted_output_states": [
+      "Corroborating evidence",
+      "Discordant evidence \u2014 manual review",
+      "Insufficient evidence \u2014 manual review"
+    ]
+  }
+}
