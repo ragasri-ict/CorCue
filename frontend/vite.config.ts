@@ -17,15 +17,21 @@ function readJsonIfExists(filePath: string): unknown | null {
 function corcueArtifactsPlugin(): Plugin {
   const repoRoot = path.resolve(__dirname, "..");
 
-  const attachMiddleware = (middlewares: { use: (path: string, fn: (req: unknown, res: { setHeader: (k: string, v: string) => void; end: (s: string) => void }) => void) => void }) => {
+  const attachMiddleware = (middlewares: {
+    use: (
+      path: string,
+      fn: (req: unknown, res: { setHeader: (k: string, v: string) => void; end: (s: string) => void }) => void
+    ) => void;
+  }) => {
     middlewares.use("/api/evidence-lab", (_req, res) => {
       const protocol = readJsonIfExists(path.join(repoRoot, "protocol.json"));
       const datasetAudit = readJsonIfExists(path.join(repoRoot, "reports", "dataset_audit_summary.json"));
       const devBaselines = readJsonIfExists(path.join(repoRoot, "reports", "dev_baselines_summary.json"));
-      const holdoutEval =
-        readJsonIfExists(path.join(repoRoot, "reports", "holdout_evaluation.json")) ??
-        readJsonIfExists(path.join(repoRoot, "reports", "holdout_results.json")) ??
-        readJsonIfExists(path.join(repoRoot, "reports", "final_holdout_summary.json"));
+      const phase2Dev = readJsonIfExists(path.join(repoRoot, "reports", "phase2_dev_experiments.json"));
+      const holdoutEval = readJsonIfExists(path.join(repoRoot, "reports", "holdout_evaluation.json"));
+      const failureAnalysis = readJsonIfExists(path.join(repoRoot, "reports", "holdout_failure_analysis.json"));
+      const selectedDemos = readJsonIfExists(path.join(repoRoot, "reports", "selected_demonstration_cases.json"));
+      const modelConfig = readJsonIfExists(path.join(repoRoot, "models", "final_corcue_v1", "model_config.json"));
 
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(
@@ -33,7 +39,11 @@ function corcueArtifactsPlugin(): Plugin {
           protocol,
           dataset_audit: datasetAudit,
           dev_baselines: devBaselines,
+          phase2_dev_experiments: phase2Dev,
           holdout_results: holdoutEval,
+          failure_analysis: failureAnalysis,
+          selected_demonstration_cases: selectedDemos,
+          model_metadata: modelConfig,
         })
       );
     });

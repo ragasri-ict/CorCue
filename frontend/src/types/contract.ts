@@ -219,5 +219,134 @@ export interface EvidenceLabData {
     };
     disclaimer: string;
   } | null;
-  holdout_results: Record<string, unknown> | null;
+  phase2_dev_experiments?: {
+    candidates: Record<
+      string,
+      {
+        overall: BaselineMetricsBlock & {
+          ppv?: number;
+          npv?: number;
+          auroc?: number;
+          brier_score?: number;
+          abstention_count?: number;
+          abstention_rate?: number;
+          coverage_rate?: number;
+        };
+        median_threshold: number;
+        state_counts: Record<string, number>;
+      }
+    >;
+    ablation_ecg_only_vs_multisignal: Record<
+      string,
+      | {
+          overall: BaselineMetricsBlock & {
+            ppv?: number;
+            npv?: number;
+            auroc?: number;
+            brier_score?: number;
+          };
+        }
+      | (BaselineMetricsBlock & {
+          ppv?: number;
+          npv?: number;
+          auroc?: number;
+          brier_score?: number;
+        })
+    >;
+  } | null;
+  holdout_results: {
+    evaluation_status: string;
+    split: string;
+    episodes_evaluated: number;
+    processing_failures: number;
+    pre_alarm_boundary_seconds: number;
+    max_samples_verified: number;
+    latency_ms_per_episode: {
+      feature_extraction_mean_ms: number;
+      feature_extraction_p95_ms: number;
+      model_batch_predict_total_ms: number;
+    };
+    model_metadata: {
+      model_id: string;
+      frozen_threshold: number;
+      pipeline_sha256: string;
+    };
+    final_model_holdout: BaselineMetricsBlock & {
+      episodes: number;
+      true_alarms: number;
+      false_alarms: number;
+      ppv: number;
+      npv: number;
+      false_alarms_flagged_per_100: number;
+      genuine_alarms_missed_per_100: number;
+      auroc: number;
+      brier_score: number;
+      abstention_count: number;
+      abstention_rate: number;
+      coverage_rate: number;
+      ci_95_episode_level: Record<string, [number, number]>;
+      selective_classification_covered_only: {
+        covered_episodes: number;
+        excluded_abstentions: number;
+        tp: number;
+        fp: number;
+        tn: number;
+        fn: number;
+        sensitivity: number;
+        specificity: number;
+      };
+      state_distribution: Record<string, number>;
+    };
+    comparators_holdout: Record<
+      string,
+      BaselineMetricsBlock & {
+        episodes: number;
+        ppv: number;
+        npv: number;
+        auroc?: number;
+        brier_score?: number;
+      }
+    >;
+    per_alarm_type: Record<
+      string,
+      BaselineMetricsBlock & {
+        episodes: number;
+        true_alarms: number;
+        false_alarms: number;
+        auroc: number;
+        brier_score: number;
+        abstention_count: number;
+        abstention_rate: number;
+        coverage_rate: number;
+      }
+    >;
+    confidence_interval_note: string;
+  } | null;
+  failure_analysis?: {
+    missed_genuine_alarms_fn: Array<{
+      record_id: string;
+      alarm_type: string;
+      final_prob: number;
+      final_status: string;
+      best_ecg_sqi_10s: number | null;
+      best_pulsatile_source: string | null;
+      best_pulsatile_sqi_10s: number | null;
+      best_ecg_rate_10s_bpm: number | null;
+      best_pulsatile_rate_10s_bpm: number | null;
+      final_rationale: string;
+    }>;
+  } | null;
+  selected_demonstration_cases?: {
+    note: string;
+    examples: Array<{
+      demo_category: string;
+      record_id: string;
+      alarm_type: string;
+      historical_label: number;
+      final_status: string;
+      model_probability: number;
+      abstained: boolean;
+      rationale: string[];
+    }>;
+  } | null;
 }
