@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 G Ragasri (ragasri-ict) — Research prototype; see LICENSE.
+
 """Lightweight FastAPI backend service implementing Corcue's inference contract.
 
 Loads ONLY the frozen model artifact from models/final_corcue_v1/ without

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 G Ragasri (ragasri-ict) — See LICENSE.
+
 """Vercel Python serverless entrypoint exposing the CorCue FastAPI app."""
 
 from __future__ import annotations

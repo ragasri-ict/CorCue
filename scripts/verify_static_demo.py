@@ -34,7 +34,7 @@ def main() -> int:
         raise RuntimeError(f"Missing static build under {DIST_DIR}. Build with VITE_STATIC_DEMO=true first.")
 
     handler = functools.partial(QuietHandler, directory=str(DIST_DIR))
-    with socketserver.TCPServer(("127.0.0.1", 0), handler) as httpd:
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as httpd:
         port = httpd.server_address[1]
         t = threading.Thread(target=httpd.serve_forever, daemon=True)
         t.start()

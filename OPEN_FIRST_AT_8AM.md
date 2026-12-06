@@ -14,10 +14,10 @@
 - **`https://corcue-icu.vercel.app`**
   - Opens directly on **Challenge CorCue (`60-Second Flagship Challenge Tour`)**, verified across `1920×1080`, `1440×900`, `1280×720`, `768×1024`, and `390×844` with `0 px` horizontal overflow, `0` console/page/HTTP errors, `46` inspectable cases, live Python CPU inference (`~500 ms` warm server / `~3.0s` initial FCP+load), and automatic clearly labelled static fallback when offline.
 
-## 3. Public GitHub URL & Licensing Boundary (Owner Push Required)
-- **Status on Host:** **Pending your `git push`** (`gh` CLI is absent and `git remote -v` is currently empty on this machine). Note: `LICENSE_PROPOSED_MIT.txt` applies MIT **ONLY** to original source code (`corcue/`, `frontend/src/`, `tests/`, original scripts) and explicitly excludes `scripts/run_baselines_extended.py` (**GNU GPL v3.0**) plus PhysioNet datasets (`ODC-By v1.0`, `CC BY-SA 4.0`). Run after reviewing:
+## 3. Public GitHub URL & GNU GPL v3.0 Licensing (Owner Push Ready)
+- **Software License Applied:** Root [`LICENSE`](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE) (`GNU GPL v3.0`) + [`THIRD_PARTY_AND_DATA_LICENSES.md`](file:///c:/Users/Lenovo/Projects/CorCue/THIRD_PARTY_AND_DATA_LICENSES.md) (datasets `ODC-By v1.0` / `CC BY-SA 4.0` and branding kept strictly separate).
 ```powershell
-git remote add origin https://github.com/<YOUR_USERNAME>/CorCue.git
+git remote add origin https://github.com/ragasri-ict/CorCue.git
 git push -u origin master
 ```
 
@@ -36,9 +36,9 @@ git push -u origin master
   - **Automatic Static Fallback:** Verified cleanly (`PRECOMPUTED EXPERIMENTAL ARTIFACT (STATIC FALLBACK — RUNTIME UNAVAILABLE)` when API unreachable).
 
 ## 6. Actual Remaining Blockers (Human Action Required)
-1. **Redeploy Updated `CorCue` & Push Git Repository to Public GitHub** (no external publish/deploy/push executed autonomously in this refinement pass; ratify MIT + GPL-v3 carve-out notice).
+1. **Authorize GitHub Repository Creation/Push (`ragasri-ict/CorCue`) & Vercel Deploy (`vercel --prod`)** -> verify live endpoints immediately after.
 2. **Record `~1:45` (`105s`) Screencast Video (`>= 60s` required)** — no playable video file exists yet.
-3. **Complete & Submit Devpost Form** prior to closing deadline (verify live button availability per Dec 6 EST / Dec 7 10:15 AM IST schedule).
+3. **Complete & Submit Devpost Form** prior to closing deadline (verify live button availability per Dec 6 PST / Dec 7 EST–IST schedule).
 
 ## 7. Final Demo Script Location
 - Word-for-word narration (`1:45` / `105s`): [`FINAL_SUBMISSION/DEMO_SCRIPT.md`](file:///c:/Users/Lenovo/Projects/CorCue/FINAL_SUBMISSION/DEMO_SCRIPT.md)

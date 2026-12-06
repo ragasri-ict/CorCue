@@ -2,7 +2,7 @@
 
 Exported pre-alarm waveform telemetry JSON excerpts under `frontend/public/data/cases/*.json` are derived strictly from public de-identified PhysioNet recordings across two separated datasets:
 
-## 1. PhysioNet / CinC Challenge 2015 v1.0.0 (`36` Cases: `a*`, `b*`, `f*`, `t*`, `v*`)
+## 1. PhysioNet / CinC Challenge 2015 v1.0.0 (`39` Cases: `a*`, `b*`, `f*`, `t*`, `v*`)
 - **Creators / Citation:** Clifford GD, Silva I, Moody B, Li Q, Kella D, Shahin A, Kooistra T, Perry D, Mark RG (*Computing in Cardiology* 2015; pp. 273–276).
 - **Persistent Identifier:** `DOI: 10.13026/c9fg-a467` (`https://physionet.org/content/challenge-2015/1.0.0/`)
 - **Data License:** Open Data Commons Attribution License v1.0 (**ODC-By v1.0**)

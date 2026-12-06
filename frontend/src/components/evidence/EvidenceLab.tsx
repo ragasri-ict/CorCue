@@ -1534,7 +1534,7 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                   </tr>
                   <tr>
                     <td>Licenses (Strictly Separated)</td>
-                    <td className="num">Core Code: Proposed MIT (excl. GPL-v3 adaptation) &middot; Ch2015: ODC-By &middot; VTaC: CC BY-SA 4.0</td>
+                    <td className="num">Code: GNU GPL v3.0 &middot; Ch2015: ODC-By v1.0 &middot; VTaC: CC BY-SA 4.0 &middot; Brand: Separate</td>
                   </tr>
                 </tbody>
               </table>

@@ -4,7 +4,7 @@
 **Tagline:** Beyond the beep. — Critical Care Alarm Intelligence (Vendor-neutral secondary physiological evidence verification for ICU arrhythmia alarms, without ever suppressing bedside alerts.)
 
 **Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly on the **60-Second Flagship Challenge CorCue Experience**, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `46`-case static fallback.)*
-**Public GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>`
+**Public GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>` (Prepared for `https://github.com/ragasri-ict/CorCue`)
 **Demonstration Video (`~1:45`):** `<ADD_RECORDED_VIDEO_URL>`
 **Downloadable Auto-Generated Scientific Report:** [`reports/SCIENTIFIC_INTEGRITY_REPORT.md`](file:///c:/Users/Lenovo/Projects/CorCue/reports/SCIENTIFIC_INTEGRITY_REPORT.md)
 
@@ -107,7 +107,7 @@ Rather than taking immediate Class II/III SaMD alarm-suppression liability, CorC
 ## 11. Reproducibility, AI Tools Disclosure & Attribution
 - **Clean-Env Repro Verified (`Python 3.11.9`):** `python scripts/verify_clean_repro.py --scope full` (`1,502/1,502` Ch2015 SHA-256, `964/964` VTaC SHA-256, `375/375` + `482/482` `max_abs_score_diff = 0.0`), `python scripts/compute_statistical_supplement.py`, `python scripts/run_redteam_verification.py` (`36`-record `0.0` feature leakage, `375/375` deterministic Dev retraining parity), and `python -m unittest discover -s tests -v` (`38/38` passed).
 - **AI Assistance Disclosure:** Authorial experimental design, hypothesis formulation, clinical safety rules, and frozen evaluation governance were human-directed; AI coding assistance (**Antigravity / Gemini coding agent**) assisted with Python/TypeScript software implementation, statistical automation scripts, UI components, and documentation under direct human audit and automated test verification.
-- **Data & Code Attribution:** PhysioNet/CinC Challenge 2015 v1.0.0 (`DOI: 10.13026/c9fg-a467`, **ODC-By v1.0**); PhysioNet VTaC v1.1 (`DOI: 10.13026/jg2e-tf67`, **CC BY-SA 4.0**); Adapted Challenge 2015 sample entry in `scripts/run_baselines_extended.py` (Qiao Li & Ikaro Silva, 2015 `challenge.m` v0.5, **GNU GPL v3.0**, attribution in `docs/BASELINES_METHODOLOGY.md`); Proposed MIT source license pending owner sign-off for original code excluding the GPL adaptation ([`LICENSE_PROPOSED_MIT.txt`](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt)).
+- **Data & Code Attribution:** PhysioNet/CinC Challenge 2015 v1.0.0 (`DOI: 10.13026/c9fg-a467`, **ODC-By v1.0**, `39` exported cases + Dev-trained `.joblib` produced work); PhysioNet VTaC v1.1 (`DOI: 10.13026/jg2e-tf67`, **CC BY-SA 4.0**, `7` Failure Atlas cases); Adapted Challenge 2015 sample entry in `scripts/run_baselines_extended.py` (Qiao Li & Ikaro Silva, `challenge.m` v0.5, **GNU GPL v3.0**, attribution in `docs/BASELINES_METHODOLOGY.md`). Software source code (`corcue/`, `frontend/src/`, `scripts/`, `tests/`, `api/`) is licensed under **GNU GPL v3.0** ([`LICENSE`](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE)); separate dataset and branding terms live in [`THIRD_PARTY_AND_DATA_LICENSES.md`](file:///c:/Users/Lenovo/Projects/CorCue/THIRD_PARTY_AND_DATA_LICENSES.md).
 
 ## Cover / Media Assets
 - Minimal Devpost thumbnail (`1280×720`): [corcue-devpost-thumbnail.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-devpost-thumbnail.png)

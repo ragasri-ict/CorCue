@@ -1,3 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# CorCue Python 250 Hz Adaptation of PhysioNet/CinC Challenge 2015 Sample Entry
+# Upstream Work: `challenge.m` v0.5, Copyright (C) 2014-2015 Qiao Li and Ikaro Silva
+# Modified Work: Copyright (C) 2026 G Ragasri (ragasri-ict), Dec 2026
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for details.
+
 """Evaluate a faithful Python adaptation of the Official Challenge 2015 Sample Entry.
 
 Reference implementation:
