@@ -188,6 +188,25 @@ class AdversarialRedTeamTests(unittest.TestCase):
             r = self.client.post("/api/v1/verify-recorded-case", json={"record_id": "v579l"})
             self.assertEqual(r.status_code, 503)
 
+    def test_runtime_body_limit_advertised_on_health_and_enforced(self) -> None:
+        r_local = self.client.get("/api/v1/health")
+        self.assertEqual(r_local.status_code, 200)
+        self.assertEqual(r_local.json()["runtime_environment"], "local-host")
+        self.assertEqual(r_local.json()["max_verify_alarm_body_bytes"], 14 * 1024 * 1024)
+
+        with patch.dict(os.environ, {"VERCEL": "1"}):
+            r_vercel = self.client.get("/api/v1/health")
+            self.assertEqual(r_vercel.status_code, 200)
+            self.assertEqual(r_vercel.json()["runtime_environment"], "vercel-serverless")
+            self.assertEqual(r_vercel.json()["max_verify_alarm_body_bytes"], 4_500_000)
+
+            r_oversized = self.client.post(
+                "/api/v1/verify-alarm",
+                content=b"{}",
+                headers={"Content-Type": "application/json", "Content-Length": "4600000"},
+            )
+            self.assertEqual(r_oversized.status_code, 413)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,8 @@ export interface BackendHealth {
   rawAvailable: boolean;
   recordedCaseAvailable: boolean;
   modelId: string | null;
+  runtimeEnvironment: string | null;
+  maxVerifyAlarmBodyBytes: number | null;
 }
 
 export function App() {
@@ -38,6 +40,8 @@ export function App() {
     rawAvailable: false,
     recordedCaseAvailable: false,
     modelId: null,
+    runtimeEnvironment: null,
+    maxVerifyAlarmBodyBytes: null,
   });
 
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -62,6 +66,8 @@ export function App() {
         rawAvailable: false,
         recordedCaseAvailable: false,
         modelId: null,
+        runtimeEnvironment: "static-demo",
+        maxVerifyAlarmBodyBytes: null,
       });
       return;
     }
@@ -80,6 +86,8 @@ export function App() {
           rawAvailable: Boolean(h.raw_physionet_dir_available),
           recordedCaseAvailable: Boolean(h.recorded_case_inference_available ?? h.raw_physionet_dir_available),
           modelId: h.model_id ?? null,
+          runtimeEnvironment: typeof h.runtime_environment === "string" ? h.runtime_environment : null,
+          maxVerifyAlarmBodyBytes: typeof h.max_verify_alarm_body_bytes === "number" ? h.max_verify_alarm_body_bytes : null,
         })
       )
       .catch(() =>
@@ -89,6 +97,8 @@ export function App() {
           rawAvailable: false,
           recordedCaseAvailable: false,
           modelId: null,
+          runtimeEnvironment: null,
+          maxVerifyAlarmBodyBytes: null,
         })
       );
   }, []);
@@ -382,6 +392,9 @@ export function App() {
       {showUpload && (
         <CustomUploadModal
           liveAvailable={backendHealth.online}
+          apiBaseUrl={API_BASE_URL}
+          runtimeEnvironment={backendHealth.runtimeEnvironment}
+          maxBodyBytes={backendHealth.maxVerifyAlarmBodyBytes}
           onResult={(resp, fname) => {
             setLiveResponse(resp);
             setUploadBanner(`Verified custom de-identified file '${fname}' via live 300s FastAPI -> ${resp.status}`);

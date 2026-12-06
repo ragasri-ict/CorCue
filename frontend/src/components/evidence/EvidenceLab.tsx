@@ -118,8 +118,158 @@ function HorizontalMetricsChart({ rows, title }: { rows: ChartRow[]; title: stri
 
 const EXPORTED_CASES = new Set(["v579l", "v179l", "a185l", "v221l", "f543l", "f545l", "v815l", "t383l"]);
 
+interface PairedComparisonBlock {
+  n_episodes: number;
+  bootstrap_replicates: number;
+  delta_sensitivity_pp: { point: number; ci_95: [number, number] };
+  delta_specificity_pp: { point: number; ci_95: [number, number] };
+  delta_challenge_score: { point: number; ci_95: [number, number] };
+  paired_mcnemar: {
+    overall_corcue_only_right: number;
+    overall_comp_only_right: number;
+    overall_exact_p: number;
+    false_alarms_exact_p: number;
+    true_alarms_exact_p: number;
+  };
+}
+
+interface Per100Bucket {
+  count: number;
+  denominator: number;
+  per_100: number;
+  per_100_95ci: [number, number];
+}
+
+interface OperatingSweepRow {
+  threshold: number;
+  is_frozen_operating_point: boolean;
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+  sensitivity: number;
+  specificity: number;
+  challenge_score: number;
+  abstentions: number;
+  coverage_rate: number;
+  covered_selective_fn_risk: number;
+}
+
+interface CalibrationCohortBlock {
+  note: string;
+  n_episodes: number;
+  brier_uncalibrated: number;
+  ece_quantile_8bin: number;
+  mce_quantile_8bin: number;
+  bins: Array<{
+    bin: number;
+    count: number;
+    true_events: number;
+    score_min: number;
+    score_max: number;
+    mean_score: number;
+    observed_true_rate: number;
+    abs_gap: number;
+  }>;
+}
+
+interface CostRatioPolicyRow {
+  policy_key: string;
+  label: string;
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+  fn_per_100_alarms: number;
+  fp_per_100_alarms: number;
+  cost_per_100_at_ratio: Record<string, number>;
+}
+
+interface StatisticalSupplementData {
+  paired_holdout_comparisons: Record<string, PairedComparisonBlock>;
+  per_100_tradeoff: Record<
+    string,
+    {
+      n_episodes: number;
+      ci_method: string;
+      clinical_caveat: string;
+      breakdown: Record<string, Per100Bucket>;
+    }
+  >;
+  operating_point_sweep_posthoc: {
+    note: string;
+    holdout_375: OperatingSweepRow[];
+  };
+  calibration_descriptive: {
+    holdout_375: CalibrationCohortBlock;
+    external_vtac_482: CalibrationCohortBlock;
+  };
+  cost_ratio_sensitivity_holdout: {
+    disclaimer: string;
+    noisy_ecg_stress_note: string;
+    policies_clean_holdout_375: CostRatioPolicyRow[];
+  };
+}
+
+interface RedteamVerificationData {
+  future_leakage_invariance: {
+    scope: string;
+    ch2015_records_tested: number;
+    vtac_records_tested: number;
+    total_records_tested: number;
+    max_abs_feature_diff: number;
+    max_abs_score_diff: number;
+    float64_rounding_note: string;
+    decision_mismatches: number;
+    invariance_passed: boolean;
+  };
+  split_and_waveform_separation: {
+    dev_records: number;
+    holdout_records: number;
+    overlapping_record_ids: string[];
+    overlapping_numeric_stems: string[];
+    cross_split_duplicate_prealarm_waveforms: number;
+    dev_unique_waveform_hashes: number;
+    holdout_unique_waveform_hashes: number;
+    run_phase2_uses_holdout_manifest: boolean;
+    freeze_final_loads_only_dev_subset: boolean;
+    patient_id_limitation: string;
+  };
+  deterministic_dev_retraining_check: {
+    frozen_model_unmodified: boolean;
+    frozen_pipeline_sha256: string;
+    retrained_joblib_sha256: string;
+    joblib_bytes_identical: boolean;
+    note_on_pickle_hash: string;
+    feature_importance_max_abs_diff: number;
+    holdout_375_max_abs_prob_diff: number;
+    holdout_375_identical_binary_decisions: number;
+    scope: string;
+  };
+}
+
+const PAIRED_LABELS: Record<string, string> = {
+  vs_li_silva_v05_adapted: "vs. Li & Silva v0.5 Adaptation (16s Pulsatile Rule)",
+  vs_baseline_1_rule: "vs. Baseline 1 Multi-Window Deterministic Rule",
+  vs_baseline_0_all_genuine: "vs. Baseline 0 All-Genuine Pass-Through",
+  vs_c0_histgb_v11: "vs. C0 Frozen HistGB v1.1.0",
+};
+
+function fmtSignedPp(b: { point: number; ci_95: [number, number] }, suffix = " pp"): string {
+  const sign = b.point >= 0 ? "+" : "";
+  const s0 = b.ci_95[0] >= 0 ? "+" : "";
+  const s1 = b.ci_95[1] >= 0 ? "+" : "";
+  return `${sign}${b.point.toFixed(suffix ? 2 : 4)}${suffix} [${s0}${b.ci_95[0].toFixed(suffix ? 2 : 4)}, ${s1}${b.ci_95[1].toFixed(suffix ? 2 : 4)}]`;
+}
+
+function fmtExactP(p: number): string {
+  return p < 0.0001 ? "< 0.0001" : p.toFixed(4);
+}
+
 export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: EvidenceLabProps) {
   const [resilienceCases, setResilienceCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
+  const [statSupp, setStatSupp] = useState<StatisticalSupplementData | null>(null);
+  const [redteamData, setRedteamData] = useState<RedteamVerificationData | null>(null);
   const [selectedResId, setSelectedResId] = useState<string>("v579l");
   const [selectedResMode, setSelectedResMode] = useState<string>("all_pulsatile_removed");
 
@@ -134,6 +284,16 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
         }
       })
       .catch(() => setResilienceCases(null));
+
+    fetch("/data/statistical_supplement.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s: StatisticalSupplementData | null) => setStatSupp(s))
+      .catch(() => setStatSupp(null));
+
+    fetch("/data/redteam_verification.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rt: RedteamVerificationData | null) => setRedteamData(rt))
+      .catch(() => setRedteamData(null));
   }, []);
 
   if (loading || !data || !data.protocol || !data.dataset_audit || !data.dev_baselines) {
@@ -258,11 +418,12 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
         {/* Interactive Publication TOC */}
         <nav className="pub-toc" aria-label="Evidence Lab Sections">
           <a href="#sec-holdout">&sect;1 Holdout &amp; Baselines</a>
+          <a href="#sec-stats">&sect;1b Paired Stats, Costs &amp; Calibration</a>
           <a href="#sec-external">&sect;2 External VTaC Validation</a>
           <a href="#sec-atlas">&sect;3 Clinical Failure Atlas</a>
-          <a href="#sec-resilience">&sect;4 Signal Resilience Lab</a>
+          <a href="#sec-resilience">&sect;4 Signal Resilience &amp; Mitigation</a>
           <a href="#sec-ablation">&sect;5 Dev Ablation &amp; CV</a>
-          <a href="#sec-repro">&sect;6 Latency &amp; Reproducibility</a>
+          <a href="#sec-repro">&sect;6 Latency, Leakage &amp; Reproducibility</a>
         </nav>
 
         {/* Headline Empirical Summary Strip */}
@@ -472,6 +633,237 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
           )}
         </section>
 
+        {/* §1b. Statistical Rigor: Paired Baselines, Cost-Ratio Sensitivity & Calibration */}
+        {statSupp && (
+          <section id="sec-stats" className="pub-section">
+            <div className="pub-section-head">
+              <h2 className="lab-card-title">
+                <span>&sect;1b. Paired Baseline Statistics, Operating Trade-Offs, Cost Ratios &amp; Calibration</span>
+                <span className="lab-tag">Statistical Supplement (2,000 Bootstraps &middot; McNemar Exact)</span>
+              </h2>
+            </div>
+
+            <div>
+              <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                Paired Holdout Comparisons vs. Frozen CorCue v1.2.0 (&tau;=0.3736, n=375)
+              </div>
+              <div style={{ overflowX: "auto" }}>
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th>Comparator (Identical 375 Holdout Episodes)</th>
+                      <th className="num">&Delta; Sensitivity [95% CI]</th>
+                      <th className="num">&Delta; Specificity [95% CI]</th>
+                      <th className="num">&Delta; Challenge Score [95% CI]</th>
+                      <th className="num">Discordant (CorCue+ / Comp+)</th>
+                      <th className="num">Exact McNemar p (Overall / True)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(statSupp.paired_holdout_comparisons).map(([key, cmp]) => (
+                      <tr key={key}>
+                        <td>{PAIRED_LABELS[key] ?? key}</td>
+                        <td className="num">{fmtSignedPp(cmp.delta_sensitivity_pp)}</td>
+                        <td className="num">{fmtSignedPp(cmp.delta_specificity_pp)}</td>
+                        <td className="num">{fmtSignedPp(cmp.delta_challenge_score, "")}</td>
+                        <td className="num">
+                          {cmp.paired_mcnemar.overall_corcue_only_right} / {cmp.paired_mcnemar.overall_comp_only_right}
+                        </td>
+                        <td className="num">
+                          {fmtExactP(cmp.paired_mcnemar.overall_exact_p)} / {fmtExactP(cmp.paired_mcnemar.true_alarms_exact_p)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 10 }}>
+              <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                Retrospective Per-100 Alarm State Breakdown &amp; Explicit Abstention Convention
+              </div>
+              <p style={{ margin: "0 0 6px 0", fontSize: 11.5, color: "var(--lab-ink-secondary)" }}>
+                <strong>Abstention Handling:</strong> Episodes routed to <code>Insufficient evidence &mdash; manual review</code>{" "}
+                (12/375 on Holdout; 48/482 on VTaC) are conservative positive retentions inside binary TP+FP metrics so zero alarms are
+                suppressed. {statSupp.per_100_tradeoff.challenge_2015_holdout_375?.clinical_caveat}
+              </p>
+              <div style={{ overflowX: "auto" }}>
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th>Cohort (Denominator)</th>
+                      <th className="num">Corroborating (Retained) / 100</th>
+                      <th className="num">False Pass-Through FP / 100</th>
+                      <th className="num">Discordant Flagged TN / 100</th>
+                      <th className="num">Missed Genuine FN / 100</th>
+                      <th className="num">Abstained (Insufficient) / 100 [95% CI]</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { key: "challenge_2015_holdout_375", name: "Challenge 2015 Holdout (n=375, Wilson CI)" },
+                      { key: "challenge_2015_holdout_vt_only_172", name: "Challenge 2015 Holdout VT Only (n=172, Wilson CI)" },
+                      { key: "external_vtac_482", name: "External VTaC Test (n=482, Patient-Clustered CI)" },
+                    ].map((row) => {
+                      const blk = statSupp.per_100_tradeoff[row.key]?.breakdown;
+                      if (!blk) return null;
+                      return (
+                        <tr key={row.key}>
+                          <td>{row.name}</td>
+                          <td className="num">
+                            {blk.corroborating_total_per_100.per_100.toFixed(1)} ({blk.corroborating_total_per_100.count})
+                          </td>
+                          <td className="num">
+                            {blk.corroborating_false_passthrough_per_100.per_100.toFixed(1)} ({blk.corroborating_false_passthrough_per_100.count})
+                          </td>
+                          <td className="num">
+                            {blk.discordant_true_false_alarm_per_100.per_100.toFixed(1)} ({blk.discordant_true_false_alarm_per_100.count})
+                          </td>
+                          <td className="num">
+                            {blk.discordant_missed_genuine_fn_per_100.per_100.toFixed(2)} ({blk.discordant_missed_genuine_fn_per_100.count})
+                          </td>
+                          <td className="num">
+                            {blk.insufficient_manual_review_per_100.per_100.toFixed(1)} ({blk.insufficient_manual_review_per_100.count}){" "}
+                            [{blk.insufficient_manual_review_per_100.per_100_95ci[0].toFixed(1)}&ndash;
+                            {blk.insufficient_manual_review_per_100.per_100_95ci[1].toFixed(1)}]
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="lab-grid-2" style={{ marginTop: 10 }}>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                  Sensitivity vs. Specificity Sweep (Post-Hoc Descriptive Only)
+                </div>
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th className="num">Threshold &tau;</th>
+                      <th className="num">Sens</th>
+                      <th className="num">Spec</th>
+                      <th className="num">FN</th>
+                      <th className="num">Score</th>
+                      <th className="num">Covered FN Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {statSupp.operating_point_sweep_posthoc.holdout_375.map((r) => (
+                      <tr
+                        key={r.threshold}
+                        style={r.is_frozen_operating_point ? { fontWeight: 700, background: "#eef5fa" } : undefined}
+                      >
+                        <td className="num">
+                          {r.threshold.toFixed(r.is_frozen_operating_point ? 4 : 2)}
+                          {r.is_frozen_operating_point ? " (Frozen)" : ""}
+                        </td>
+                        <td className="num">{pct(r.sensitivity)}</td>
+                        <td className="num">{pct(r.specificity)}</td>
+                        <td className="num">{r.fn}</td>
+                        <td className="num">{r.challenge_score.toFixed(4)}</td>
+                        <td className="num">{(r.covered_selective_fn_risk * 100).toFixed(2)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div style={{ fontSize: 11, color: "var(--lab-ink-muted)", marginTop: 4 }}>
+                  {statSupp.operating_point_sweep_posthoc.note} Quality-gate abstentions held constant at 12/375 (96.8% coverage).
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                  FN:FP Decision-Cost Ratio Sensitivity (Per 100 Alarms, Clean Holdout)
+                </div>
+                <table className="lab-table">
+                  <thead>
+                    <tr>
+                      <th>Policy</th>
+                      <th className="num">FN/100</th>
+                      <th className="num">FP/100</th>
+                      <th className="num">1:1</th>
+                      <th className="num">5:1</th>
+                      <th className="num">10:1</th>
+                      <th className="num">20:1</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {statSupp.cost_ratio_sensitivity_holdout.policies_clean_holdout_375.map((p) => (
+                      <tr
+                        key={p.policy_key}
+                        style={p.policy_key === "frozen_corcue_v1_2_0" ? { fontWeight: 700, background: "#eef5fa" } : undefined}
+                      >
+                        <td>{p.label}</td>
+                        <td className="num">{p.fn_per_100_alarms.toFixed(2)}</td>
+                        <td className="num">{p.fp_per_100_alarms.toFixed(2)}</td>
+                        <td className="num">{p.cost_per_100_at_ratio["1:1"].toFixed(1)}</td>
+                        <td className="num">{p.cost_per_100_at_ratio["5:1"].toFixed(1)}</td>
+                        <td className="num">{p.cost_per_100_at_ratio["10:1"].toFixed(1)}</td>
+                        <td className="num">{p.cost_per_100_at_ratio["20:1"].toFixed(1)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div style={{ fontSize: 11, color: "var(--lab-ink-muted)", marginTop: 4 }}>
+                  {statSupp.cost_ratio_sensitivity_holdout.disclaimer} {statSupp.cost_ratio_sensitivity_holdout.noisy_ecg_stress_note}
+                </div>
+              </div>
+            </div>
+
+            <div className="lab-warning-box" style={{ marginTop: 12 }}>
+              <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                Calibration &amp; ECE Honesty Audit (Uncalibrated RF Operating Scores — NOT Clinical Probabilities)
+              </div>
+              <p style={{ margin: "0 0 8px 0", fontSize: 11.5 }}>
+                Raw Random Forest vote fractions overestimate true-alarm event rates across intermediate bins (1:3 positive class weight in Dev).
+                No post-hoc probability calibration was fitted on Holdout or VTaC. Only the discrete 3-state policy around &tau;=0.3736 should be interpreted.
+              </p>
+              <div className="lab-grid-2">
+                {[
+                  { label: "Challenge 2015 Holdout (n=375)", cal: statSupp.calibration_descriptive.holdout_375 },
+                  { label: "External VTaC Test (n=482)", cal: statSupp.calibration_descriptive.external_vtac_482 },
+                ].map((c) => (
+                  <div key={c.label}>
+                    <div style={{ fontSize: 11.5, fontWeight: 600, marginBottom: 4 }}>
+                      {c.label}: Brier {c.cal.brier_uncalibrated.toFixed(4)} &middot; ECE {c.cal.ece_quantile_8bin.toFixed(4)} &middot; MCE{" "}
+                      {c.cal.mce_quantile_8bin.toFixed(4)}
+                    </div>
+                    <table className="lab-table">
+                      <thead>
+                        <tr>
+                          <th className="num">Bin</th>
+                          <th className="num">n (True)</th>
+                          <th className="num">Score Range</th>
+                          <th className="num">Mean Score</th>
+                          <th className="num">Observed Rate</th>
+                          <th className="num">|Gap|</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {c.cal.bins.map((b) => (
+                          <tr key={b.bin}>
+                            <td className="num">{b.bin}</td>
+                            <td className="num">{b.count} ({b.true_events})</td>
+                            <td className="num">{b.score_min.toFixed(2)}&ndash;{b.score_max.toFixed(2)}</td>
+                            <td className="num">{b.mean_score.toFixed(3)}</td>
+                            <td className="num">{b.observed_true_rate.toFixed(3)}</td>
+                            <td className="num">{b.abs_gap.toFixed(3)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* §2. External Multi-Hospital Transfer Evaluation (PhysioNet VTaC v1.1) */}
         <section id="sec-external" className="pub-section">
           <div className="pub-section-head">
@@ -593,9 +985,14 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                             {extAtlas.observational_abp_subgroups.with_abp.episodes} ({extAtlas.observational_abp_subgroups.with_abp.patient_records})
                           </td>
                           <td className="num">
-                            {pct(extAtlas.observational_abp_subgroups.with_abp.sensitivity)} · FN {extAtlas.observational_abp_subgroups.with_abp.fn}
+                            {pct(extAtlas.observational_abp_subgroups.with_abp.sensitivity)}
+                            {fmtCi(extAtlas.observational_abp_subgroups.with_abp.patient_clustered_95ci?.sensitivity_95ci)} &middot; FN{" "}
+                            {extAtlas.observational_abp_subgroups.with_abp.fn}
                           </td>
-                          <td className="num">{pct(extAtlas.observational_abp_subgroups.with_abp.specificity)}</td>
+                          <td className="num">
+                            {pct(extAtlas.observational_abp_subgroups.with_abp.specificity)}
+                            {fmtCi(extAtlas.observational_abp_subgroups.with_abp.patient_clustered_95ci?.specificity_95ci)}
+                          </td>
                           <td className="num">{pct(extAtlas.observational_abp_subgroups.with_abp.abstention_rate)}</td>
                         </tr>
                         <tr>
@@ -604,9 +1001,14 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                             {extAtlas.observational_abp_subgroups.without_abp.episodes} ({extAtlas.observational_abp_subgroups.without_abp.patient_records})
                           </td>
                           <td className="num">
-                            {pct(extAtlas.observational_abp_subgroups.without_abp.sensitivity)} · FN {extAtlas.observational_abp_subgroups.without_abp.fn}
+                            {pct(extAtlas.observational_abp_subgroups.without_abp.sensitivity)}
+                            {fmtCi(extAtlas.observational_abp_subgroups.without_abp.patient_clustered_95ci?.sensitivity_95ci)} &middot; FN{" "}
+                            {extAtlas.observational_abp_subgroups.without_abp.fn}
                           </td>
-                          <td className="num">{pct(extAtlas.observational_abp_subgroups.without_abp.specificity)}</td>
+                          <td className="num">
+                            {pct(extAtlas.observational_abp_subgroups.without_abp.specificity)}
+                            {fmtCi(extAtlas.observational_abp_subgroups.without_abp.patient_clustered_95ci?.specificity_95ci)}
+                          </td>
                           <td className="num">{pct(extAtlas.observational_abp_subgroups.without_abp.abstention_rate)}</td>
                         </tr>
                       </tbody>
@@ -847,8 +1249,76 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                     pulsatile channels [median SQI {safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_puls_sqi_10s.toFixed(2)}] masking degraded ECG [median SQI {safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_ecg_sqi_10s.toFixed(3)}]).
                     Experimental gate <code>v1.3.0-exp</code> reduced noisy-ECG Dev (*s) FNs from 13 to 1 (Sens{" "}
                     <code>91.50% &rarr; 99.35%</code>) and on <em>post-hoc exploratory</em> Holdout reduced noisy FNs
-                    from 26 to 12 (<code>81.56% &rarr; 91.49%</code>), at a lower clean specificity trade-off (<code>50.43% &rarr; 41.03%</code>). Frozen <code>v1.2.0</code> remains unchanged.
+                    from 26 to 12 (<code>81.56% &rarr; 91.49%</code>), at the cost of a major manual-review abstention increase
+                    (<code>58.7%</code> abstention under Holdout 0.35 mV ECG noise). Frozen <code>v1.2.0</code> remains unchanged.
                   </p>
+                  <div style={{ overflowX: "auto", marginTop: 8 }}>
+                    <table className="lab-table">
+                      <thead>
+                        <tr>
+                          <th>Safety Policy &amp; Condition Scope</th>
+                          <th className="num">Frozen Sens (FN)</th>
+                          <th className="num">Frozen Abstain</th>
+                          <th className="num">Exp v1.3 Sens (FN)</th>
+                          <th className="num">Exp v1.3 Spec</th>
+                          <th className="num">Exp v1.3 Abstention Burden</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[
+                          {
+                            label: "Dev Clean (*s, n=375 — Dev-Designed)",
+                            f: safetyAudit.development_only_mitigation_results.dev_clean.frozen_v1_2_0,
+                            e: safetyAudit.development_only_mitigation_results.dev_clean.experimental_v1_3_0,
+                          },
+                          {
+                            label: "Dev 0.35 mV ECG Noise (*s, n=375 — Dev-Designed)",
+                            f: safetyAudit.development_only_mitigation_results.dev_ecg_gaussian_noise_30s.frozen_v1_2_0,
+                            e: safetyAudit.development_only_mitigation_results.dev_ecg_gaussian_noise_30s.experimental_v1_3_0,
+                          },
+                          {
+                            label: "Holdout Clean (*l, n=375 — Post-Hoc Exploratory ONLY)",
+                            f: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_clean.frozen_v1_2_0,
+                            e: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_clean.experimental_v1_3_0,
+                          },
+                          {
+                            label: "Holdout 0.35 mV ECG Noise (*l, n=375 — Post-Hoc Exploratory ONLY)",
+                            f: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_ecg_gaussian_noise_30s.frozen_v1_2_0,
+                            e: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_ecg_gaussian_noise_30s.experimental_v1_3_0,
+                          },
+                        ].map((row) => (
+                          <tr key={row.label}>
+                            <td>{row.label}</td>
+                            <td className="num">{pct(row.f.sensitivity)} ({row.f.fn})</td>
+                            <td className="num">{row.f.abstentions}/{row.f.episodes} ({pct(row.f.abstention_rate)})</td>
+                            <td className="num">{pct(row.e.sensitivity)} ({row.e.fn})</td>
+                            <td className="num">{pct(row.e.specificity)}</td>
+                            <td className="num" style={{ fontWeight: 600 }}>
+                              {row.e.abstentions}/{row.e.episodes} ({pct(row.e.abstention_rate)})
+                            </td>
+                          </tr>
+                        ))}
+                        {safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.external_vtac_test_482?.experimental_v1_3_0 && extVal && (
+                          <tr>
+                            <td>External VTaC Test (n=482 — Post-Hoc Exploratory ONLY)</td>
+                            <td className="num">{pct(extVal.vtac_test_metrics.sensitivity)} ({extVal.vtac_test_metrics.fn})</td>
+                            <td className="num">{extVal.vtac_test_metrics.abstention_count}/482 ({pct(extVal.vtac_test_metrics.abstention_rate)})</td>
+                            <td className="num">
+                              {pct(safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.external_vtac_test_482.experimental_v1_3_0.sensitivity)} (
+                              {safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.external_vtac_test_482.experimental_v1_3_0.fn})
+                            </td>
+                            <td className="num">
+                              {pct(safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.external_vtac_test_482.experimental_v1_3_0.specificity)}
+                            </td>
+                            <td className="num" style={{ fontWeight: 600 }}>
+                              {safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.external_vtac_test_482.experimental_v1_3_0.abstentions}/482 (
+                              {pct(safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.external_vtac_test_482.experimental_v1_3_0.abstention_rate)})
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               )}
 
@@ -1064,7 +1534,7 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                   </tr>
                   <tr>
                     <td>Licenses (Strictly Separated)</td>
-                    <td className="num">Code: Proposed MIT &middot; Ch2015: ODC-By &middot; VTaC: CC BY-SA 4.0</td>
+                    <td className="num">Core Code: Proposed MIT (excl. GPL-v3 adaptation) &middot; Ch2015: ODC-By &middot; VTaC: CC BY-SA 4.0</td>
                   </tr>
                 </tbody>
               </table>
@@ -1093,9 +1563,93 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                 >
                   Paired CIs &amp; Calibration (.json)
                 </a>
+                <a
+                  href="/data/redteam_verification.json"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="lab-action-btn"
+                  style={{ textDecoration: "none" }}
+                >
+                  Leakage &amp; Retraining Verification (.json)
+                </a>
               </div>
             </div>
           </div>
+
+          {redteamData && (
+            <div className="lab-grid-2" style={{ marginTop: 12 }}>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                  Post-Alarm Leakage Invariance &amp; Split Governance Audit
+                </div>
+                <table className="lab-table">
+                  <tbody>
+                    <tr>
+                      <td>Real Post-Alarm Poisoning Check (&ge;300s overwritten)</td>
+                      <td className="num">
+                        {redteamData.future_leakage_invariance.total_records_tested} real records (
+                        {redteamData.future_leakage_invariance.ch2015_records_tested} Ch2015 +{" "}
+                        {redteamData.future_leakage_invariance.vtac_records_tested} VTaC)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Max Feature Delta / Decision Mismatches</td>
+                      <td className="num">
+                        {redteamData.future_leakage_invariance.max_abs_feature_diff.toFixed(1)} feature diff &middot;{" "}
+                        {redteamData.future_leakage_invariance.decision_mismatches} flips (Passed:{" "}
+                        {String(redteamData.future_leakage_invariance.invariance_passed)})
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Dev (*s) vs Holdout (*l) Overlap / Hash Duplicates</td>
+                      <td className="num">
+                        {redteamData.split_and_waveform_separation.overlapping_record_ids.length} IDs &middot;{" "}
+                        {redteamData.split_and_waveform_separation.overlapping_numeric_stems.length} stems &middot;{" "}
+                        {redteamData.split_and_waveform_separation.cross_split_duplicate_prealarm_waveforms} waveform hashes
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div style={{ fontSize: 11, color: "var(--lab-ink-muted)", marginTop: 4 }}>
+                  <strong>Subject ID Limitation:</strong> {redteamData.split_and_waveform_separation.patient_id_limitation}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 4 }}>
+                  Deterministic Development-Only RF Retraining Evidence (*s Only)
+                </div>
+                <table className="lab-table">
+                  <tbody>
+                    <tr>
+                      <td>Training Data Source &amp; Threshold</td>
+                      <td className="num">Dev *s features only (n=375) &middot; &tau;=0.3736 preserved</td>
+                    </tr>
+                    <tr>
+                      <td>Feature Importance Max |&Delta;| vs Frozen Artifact</td>
+                      <td className="num">{redteamData.deterministic_dev_retraining_check.feature_importance_max_abs_diff.toExponential(1)}</td>
+                    </tr>
+                    <tr>
+                      <td>Holdout 375 Score Max |&Delta;| / Binary Verdict Match</td>
+                      <td className="num">
+                        {redteamData.deterministic_dev_retraining_check.holdout_375_max_abs_prob_diff.toExponential(2)} &middot;{" "}
+                        <strong>{redteamData.deterministic_dev_retraining_check.holdout_375_identical_binary_decisions}/375 identical</strong>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Frozen Model Artifact Modified?</td>
+                      <td className="num">
+                        {redteamData.deterministic_dev_retraining_check.frozen_model_unmodified ? "No (SHA-256 unchanged)" : "Modified"}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div style={{ fontSize: 11, color: "var(--lab-ink-muted)", marginTop: 4 }}>
+                  {redteamData.deterministic_dev_retraining_check.note_on_pickle_hash}
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       </article>
     </div>

@@ -185,11 +185,31 @@ def run_qa(out_dir: Path, stage: str) -> int:
         )
         page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_top.png"))
 
+        stats_heading = page.locator("#sec-stats .lab-card-title")
+        if stats_heading.count() > 0:
+            stats_heading.first.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            checks["functional_tests"]["stat_supp_rendered"] = (
+                page.locator("#sec-stats", has_text="+24.82 pp").count() > 0
+                and page.locator("#sec-stats", has_text="0.1658").count() > 0
+            )
+            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_stats.png"))
+
         external_heading = page.locator(".lab-card-title", has_text="External")
         if external_heading.count() > 0:
             external_heading.first.scroll_into_view_if_needed()
             page.wait_for_timeout(250)
             page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_external.png"))
+
+        repro_heading = page.locator("#sec-repro .lab-card-title")
+        if repro_heading.count() > 0:
+            repro_heading.first.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            checks["functional_tests"]["redteam_repro_rendered"] = (
+                page.locator("#sec-repro", has_text="36 real records").count() > 0
+                and page.locator("#sec-repro", has_text="375/375 identical").count() > 0
+            )
+            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_repro.png"))
 
         ablation_heading = page.locator(".lab-card-title", has_text="Ablation")
         if ablation_heading.count() > 0:

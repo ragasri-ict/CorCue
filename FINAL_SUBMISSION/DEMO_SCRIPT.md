@@ -1,32 +1,25 @@
-# CorCue — 2-Minute Live Judge Narration Script
+# CorCue — Concise Judge Narration Script (1:45 / 105s)
 
-- **Target Runtime:** `2:10` (exceeds Devpost `60s` minimum cleanly; actual `.mp4` screen capture must be recorded on live app prior to submission).
+- **Target Runtime:** `1:45` (`105 seconds` — squarely inside `90–120s`; actual `.mp4` screen capture must be recorded on the live app prior to submission).
 - **Live URL:** `https://corcue-icu.vercel.app` (landing directly on **Challenge CorCue**).
 
 ---
 
-### `[0:00–0:15]` Opening Hook & Non-Suppression Mandate
-> "An ICU monitor sounds an alarm. But what happens when the signals disagree? And what happens when the AI investigating that alarm gets it wrong? Bedside ICUs generate over 150 alarms per bed per day, and up to 85 to 99 percent can be false or non-actionable—yet silencing critical alarms risks fatal patient harm. **CorCue** investigates pre-alarm ECG alongside independent arterial pressure and pulse oximetry (`[0, 300.0)s`) to surface inspectable context, without ever suppressing a single bedside alarm."
+### `[0:00–0:15]` Problem, Non-Suppression Rule & Pipeline Architecture
+> "Bedside ICU monitors trigger over 150 alarms per bed per day, with 72 to 99 percent false—yet silencing critical alarms can be fatal. **CorCue** is a secondary verification system that **never suppresses an alarm**. It inspects strictly pre-alarm ECG alongside arterial pressure and pulse oximetry (`[0, 300.0)s` at `250 Hz`), combining signal-quality gating, `74` cross-channel features, and a frozen Random Forest (`tau = 0.3736`)."
 
-### `[0:15–0:30]` Flagship Step 1 & Step 2 — Real ICU Recording & Sensor Corruption (`v579l`)
-- **Action:** Point to **Challenge CorCue** landing screen (`v579l`), then click **`Next Step (2/4)`**.
-> "In **Challenge CorCue**, Step 1 loads real held-out Ventricular Tachycardia episode **`v579l`**: ECG Lead II (`138 bpm`) couples cleanly to arterial blood pressure (`126 bpm`), yielding **`Corroborating evidence`** (`RF 0.835`). Now click **Next Step** to corrupt sensors by removing pulsatile `ABP` and `PLETH`: because independent perfusion confirmation is gone, CorCue's frozen quality gate abstains across **`100%`** (`375/375`) of holdout episodes with zero false negatives."
+### `[0:15–0:32]` Challenge CorCue Steps 1–2 — Clean Evidence & Sensor Dropout (`v579l`)
+- **Action:** Show **Challenge CorCue** (`v579l` Step 1), then click **`Next Step (2/4)`**.
+> "In **Challenge CorCue**, genuine VT episode **`v579l`** aligns `138 bpm` ECG with `126 bpm` ABP for **`Corroborating evidence`** (`RF 0.835`). Clicking **Next Step** strips all pulsatile channels—our frozen gate immediately routes **`100%`** (`375/375`, `0` false negatives) of holdout alarms to **`Insufficient evidence — manual review`**."
 
-### `[0:30–0:50]` Flagship Step 3 — Exposing Our Own Model's Failure (`v133l`) + Live Serverless Inference
-- **Action:** Click **`Next Step (3/4)`**, then click **`Run Live Runtime CPU Inference (300s)`** (returning green `LIVE RUNTIME CPU INFERENCE · ~500 ms · 75,000 samples/ch`).
-> "Here is why single-modality checks aren't enough. On genuine VT episode **`v133l`**, injecting `0.35 mV` ECG noise collapses electrical quality (`SQI 0.99 -> 0.29`), while clean arterial pulse (`SQI 0.94`) tricks frozen `corcue/policy.py` into skipping every abstention rule—dropping holdout sensitivity from **`97.16%` to `81.56%`** (`26/26` noisy false negatives masked by clean pulse). Clicking **Run Live Runtime CPU Inference** invokes our deployed FastAPI Python backend directly over HTTPS on the full `75,000`-sample recording in ~500 milliseconds, with automatic static fallback if offline."
+### `[0:32–0:55]` Steps 3–4 — Exposing ECG-Noise Failure (`v133l`) & Mitigation Burden (`v1.3.0-exp`)
+- **Action:** Click **`Next Step (3/4)`**, click **`Run Live Runtime CPU Inference (300s)`**, then click **`Next Step (4/4)`**.
+> "Next we stress our own model: injecting `0.35 mV` ECG noise on **`v133l`** ruins ECG quality (`SQI 0.29`), yet clean arterial pulse (`SQI 0.94`) tricks frozen `v1.2.0` into skipping abstention—collapsing holdout sensitivity **`97.16%` to `81.56%`** (`26/26` masked false negatives). Live serverless CPU inference verifies all `75,000` samples in ~`500 ms`. Switching to **Experimental `v1.3.0-exp`** rescues noisy Dev false negatives (`13 -> 1`, post-hoc Holdout `26 -> 12`), transparently exposing a `58.7%` (`220/375`) noisy abstention burden."
 
-### `[0:50–1:05]` Flagship Step 4 — Experimental Mitigation & Sensitivity/Abstention Trade-Off
-- **Action:** Click **`Next Step (4/4)`** (`Experimental Bilateral v1.3.0-exp`).
-> "Switching to our Development-designed bilateral gate (`v1.3.0-exp`) catches unreadable ECG even when pulse channels look clean—recovering **`v133l`** to **`Insufficient evidence — manual review`** (`Dev noisy FNs 13 -> 1`), at the explicit cost of higher manual-review abstentions (`3.2% -> 58.7%` exploratory holdout under noise)."
+### `[0:55–1:12]` Investigation Workspace & Evidence Passport (`v179l`)
+- **Action:** Switch to **`Investigation Workspace`** -> **`v179l`** -> **`Evidence Comparison`** -> click **`Evidence Passport`**.
+> "In **Investigation Workspace**, false VT **`v179l`** contrasts noisy ventricular ECG with a stable `79 bpm` pulse, flagging **`Discordant evidence — manual review`** while keeping the bedside alarm active, and exporting an auditable **Evidence Passport**."
 
-### `[1:05–1:30]` Investigation Workspace & Upgraded Evidence Passport (`v179l` & `v221l`)
-- **Action:** Switch to **`Investigation Workspace`**, click **`v179l`** -> **`Evidence Comparison`**, click **`Verify Full 300s (API)`**, then click **`Evidence Passport`**.
-> "In **Investigation Workspace**, false VT **`v179l`** aligns noisy ventricular ECG morphology against a calm `79 bpm` pulse, flagging **`Discordant evidence — manual review`** while keeping the bedside alarm active. Every episode generates a traceable **Evidence Passport** pinning the frozen model hash, threshold (`0.3736`), un-imputed sensor inventory, and clean-environment reproduction command."
-
-### `[1:30–1:55]` Scientific Evidence, Paired Statistics & Cross-Hospital VTaC Transfer (`Evidence Lab`)
-- **Action:** Switch to **`Evidence Lab`**, scroll **`§1`** (`50.43%` / `97.16%`), **`§2`** (`VTaC n=482` + click `0fec9e_0108`), and **`§6`** (`Download Scientific Report (.md)`).
-> "On locked Challenge 2015 holdout (`n=375`), `corcue-hybrid-rf-v1.2.0` retains **`97.16%`** genuine alarms (honestly noting we missed our 99% development target with `4` misses, all inspectable in our Failure Atlas) and flags **`50.43%`** false alarms—improving `+24.82 pp` sensitivity over an adapted Li & Silva baseline (`p < 0.001`). Evaluated untouched across **`482`** VT events from **`226`** US ICU patients across three hospitals in **VTaC v1.1**, sensitivity holds at **`94.89%`**, while specificity shifts to **`35.36%`** (`57.58%` with ABP vs `21.60%` without ABP)—and every metric reproduces identically in a clean Python venv."
-
-### `[1:55–2:10]` Clinical Engineering Venture Path & Closing
-> "CorCue begins strictly as a retrospective ICU alarm-safety auditing layer for hospital biomedical engineering and clinical-AI teams—no GPU required and zero clinical claims made before prospective shadow trials. Trustworthy medical AI isn't just about higher AUROC; it's about proving when signals agree, and owning when they fail. **CorCue. Beyond the beep.**"
+### `[1:12–1:45]` Evidence Lab: Held-Out Stats, VTaC Transfer & Reproducibility
+- **Action:** Switch to **`Evidence Lab`**, briefly scroll **`§1b`** (paired CIs & calibration), **`§2`** (`VTaC n=482`), and **`§6`** (leakage invariance & deterministic retraining).
+> "On locked Challenge 2015 holdout (`n=375`), `v1.2.0` retains **`97.16%`** genuine alarms (`4` inspectable misses—honestly below our 99% target) and flags **`50.43%`** false alarms, beating an adapted Li & Silva baseline by `+24.82 pp` sensitivity (`McNemar p < 0.001`). Evaluated untouched across **`482`** VT events (`226` patients, 3 US hospitals) in **VTaC v1.1**, sensitivity holds at **`94.89%`** (`35.36%` specificity; `57.58%` with ABP vs `21.60%` without), with **`0.0`** post-alarm feature leakage (`36` records), `375/375` deterministic retraining parity, and clean-venv reproduction. **CorCue. Beyond the beep.**"

@@ -21,6 +21,7 @@ data/external_vtac/meta/
 .pytest_cache/
 .mypy_cache/
 scratch/
+reports/repro_check/retrained_dev_rf/
 *.log
 
 # Frontend dependencies & build output

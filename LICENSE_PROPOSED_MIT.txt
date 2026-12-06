@@ -1,10 +1,18 @@
 PROPOSED CODE LICENSE — PENDING OWNER APPROVAL (NOT YET PUBLISHED / RATIFIED)
 ==========================================================================
-Scope: Applies ONLY to original Corcue source code (`corcue/`, `frontend/src/`,
-`scripts/`, `tests/`). Does NOT apply to PhysioNet Challenge 2015 waveform
-data or derived waveform snippets in `frontend/public/data/cases/`, which
-remain governed strictly by the Open Data Commons Attribution License (ODC-By v1.0)
-per `SOURCES.md` and `frontend/public/data/ATTRIBUTION.md`.
+Scope: Applies ONLY to original CorCue source code (`corcue/`, `frontend/src/`,
+`tests/`, and original scripts in `scripts/` EXCLUDING GNU GPL v3.0 adaptations).
+
+Strictly Excluded from MIT Scope:
+- `scripts/run_baselines_extended.py`: Derived from PhysioNet/CinC Challenge 2015
+  official sample entry (`challenge.m` v0.5 by Qiao Li & Ikaro Silva), which is
+  governed separately by GNU General Public License v3.0 (GPL-3.0).
+- PhysioNet/CinC Challenge 2015 waveform data and derived replay segments in
+  `frontend/public/data/cases/` / `resilience_cases.json`: Governed by Open Data
+  Commons Attribution License v1.0 (ODC-By v1.0).
+- PhysioNet VTaC v1.1 derived waveform segments in `frontend/public/data/`:
+  Governed by Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0).
+  See `SOURCES.md` and `frontend/public/data/ATTRIBUTION.md`.
 
 --------------------------------------------------------------------------
 

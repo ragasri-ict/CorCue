@@ -554,6 +554,11 @@ export interface EvidenceLabData {
         true_prevalence: number;
         abstention_count: number;
         abstention_rate: number;
+        patient_clustered_95ci?: {
+          sensitivity_95ci: [number, number];
+          specificity_95ci: [number, number];
+          abstention_rate_95ci?: [number, number];
+        };
       };
       without_abp: BaselineMetricsBlock & {
         episodes: number;
@@ -563,6 +568,11 @@ export interface EvidenceLabData {
         true_prevalence: number;
         abstention_count: number;
         abstention_rate: number;
+        patient_clustered_95ci?: {
+          sensitivity_95ci: [number, number];
+          specificity_95ci: [number, number];
+          abstention_rate_95ci?: [number, number];
+        };
       };
       causal_caution: string;
     };
@@ -582,13 +592,13 @@ export interface EvidenceLabData {
       rescued_by_experimental_gate_post_hoc: number;
     };
     development_only_mitigation_results: {
-      dev_clean: Record<string, BaselineMetricsBlock & { abstentions: number; abstention_rate: number }>;
-      dev_ecg_gaussian_noise_30s: Record<string, BaselineMetricsBlock & { abstentions: number; abstention_rate: number }>;
+      dev_clean: Record<string, BaselineMetricsBlock & { episodes?: number; abstentions: number; abstention_rate: number }>;
+      dev_ecg_gaussian_noise_30s: Record<string, BaselineMetricsBlock & { episodes?: number; abstentions: number; abstention_rate: number }>;
     };
     post_hoc_exploratory_only_NOT_independent_validation: {
-      holdout_clean: Record<string, BaselineMetricsBlock & { abstentions: number; abstention_rate: number }>;
-      holdout_ecg_gaussian_noise_30s: Record<string, BaselineMetricsBlock & { abstentions: number; abstention_rate: number }>;
-      external_vtac_test_482: Record<string, BaselineMetricsBlock & { abstentions: number; abstention_rate: number }>;
+      holdout_clean: Record<string, BaselineMetricsBlock & { episodes?: number; abstentions: number; abstention_rate: number }>;
+      holdout_ecg_gaussian_noise_30s: Record<string, BaselineMetricsBlock & { episodes?: number; abstentions: number; abstention_rate: number }>;
+      external_vtac_test_482: Record<string, BaselineMetricsBlock & { episodes?: number; abstentions: number; abstention_rate: number }>;
     };
   } | null;
 }

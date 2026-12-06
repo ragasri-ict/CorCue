@@ -57,7 +57,12 @@ MAX_PHYSIONET_FILE_BYTES = 8 * 1024 * 1024  # 8 MiB per WFDB record guard
 EXPECTED_FS_HZ = 250.0
 EXPECTED_PRE_ALARM_SAMPLES = 75000
 MAX_INPUT_SAMPLES = 85000
-MAX_REQUEST_BODY_BYTES = 14 * 1024 * 1024  # 14 MiB safety cap for 4ch x 75k JSON
+MAX_REQUEST_BODY_BYTES = 14 * 1024 * 1024  # 14 MiB local cap for 4ch x 75k JSON
+VERCEL_SERVERLESS_MAX_BODY_BYTES = 4_500_000  # 4.5 MB platform ceiling on Vercel Functions
+
+
+def _runtime_max_request_body_bytes() -> int:
+    return VERCEL_SERVERLESS_MAX_BODY_BYTES if os.environ.get("VERCEL") else MAX_REQUEST_BODY_BYTES
 
 ALLOWED_ECG_CHANNELS = {"I", "II", "III", "AVR", "AVL", "AVF", "V", "V1", "V2", "V3", "V4", "V5", "V6", "MCL"}
 ALLOWED_ALL_CHANNELS = ALLOWED_ECG_CHANNELS | {"PLETH", "ABP", "RESP"}
@@ -106,10 +111,11 @@ async def enforce_bounds_and_rate_limit(request: Request, call_next):
     content_length = request.headers.get("content-length")
     if content_length is not None:
         try:
-            if int(content_length) > MAX_REQUEST_BODY_BYTES:
+            max_bytes = _runtime_max_request_body_bytes()
+            if int(content_length) > max_bytes:
                 return JSONResponse(
                     status_code=413,
-                    content={"detail": f"Request payload exceeds maximum limit ({MAX_REQUEST_BODY_BYTES} bytes)."},
+                    content={"detail": f"Request payload exceeds maximum runtime limit ({max_bytes} bytes)."},
                 )
         except ValueError:
             return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header."})
@@ -323,6 +329,7 @@ def health() -> dict[str, Any]:
         "physionet_remote_fetch_enabled": remote_fetch,
         "recorded_case_inference_available": raw_available or remote_fetch,
         "runtime_environment": "vercel-serverless" if os.environ.get("VERCEL") else "local-host",
+        "max_verify_alarm_body_bytes": _runtime_max_request_body_bytes(),
         "safety_notice": SAFETY_MANDATE_NOTICE,
     }
 

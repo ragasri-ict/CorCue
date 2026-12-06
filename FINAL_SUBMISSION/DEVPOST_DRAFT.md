@@ -23,9 +23,9 @@ Opening directly on **`Challenge CorCue`**, any reviewer can walk end-to-end acr
 1. **Real ICU Recording (`v579l`):** Coupled Ventricular Tachycardia (`ECG 138 bpm` + `ABP 126 bpm`) -> `Corroborating evidence` (`Uncalibrated RF score 0.835`).
 2. **Controlled Sensor Corruption (`v579l`, `all_pulsatile_removed`):** Stripping independent pulse channels triggers deterministic abstention across **`100%`** (`375/375`, `0` FNs).
 3. **Discovered Model Failure (`v133l`, `0.35 mV` ECG noise):** Clean arterial pulse (`SQI 0.94`) masks ruined ECG (`SQI 0.29`) in frozen `corcue/policy.py`, collapsing holdout sensitivity **`97.16% -> 81.56%`** (`26/26` noisy FNs). Clicking **`Run Live Runtime CPU Inference (300s)`** executes full `75,000`-sample Python inference live over HTTPS.
-4. **Experimental Bilateral Mitigation (`v1.3.0-exp`):** Detects unreadable ECG despite clean pulse (`Dev FNs 13 -> 1`), displaying the exact sensitivity-vs-abstention burden trade-off.
+4. **Experimental Bilateral Mitigation (`v1.3.0-exp`):** Detects unreadable ECG despite clean pulse (`Dev noisy FNs 13 -> 1`, *post-hoc exploratory* Holdout `26 -> 12`), transparently exposing its exact manual-review abstention burden (`233/375 [62.1%]` Dev noisy ECG; `220/375 [58.7%]` exploratory Holdout noisy ECG).
 
-Paired secondary modules expose the **`46`-case Investigation Workspace** (synchronized zoom/pan/crosshair, per-lead `Evidence Comparison`, printable **Evidence Passport** exported from both Workspace & Challenge CorCue, de-identified local JSON schema check) and the **§1–§6 Evidence Lab Monograph**.
+Paired secondary modules expose the **`46`-case Investigation Workspace** (synchronized zoom/pan/crosshair, per-lead `Evidence Comparison`, printable **Evidence Passport** exported from both Workspace & Challenge CorCue, client-guarded `4.5 MB` Vercel / `14 MiB` local de-identified JSON upload) and the **§1–§6 Evidence Lab Monograph** (including paired McNemar stats, `1:1–20:1` FN:FP cost sensitivity, 8-bin uncalibrated RF ECE reliability tables, `36`-record post-alarm leakage invariance, and `375/375` deterministic Dev retraining proof).
 
 ---
 
@@ -97,9 +97,9 @@ Rather than taking immediate Class II/III SaMD alarm-suppression liability, CorC
 ---
 
 ## 11. Reproducibility, AI Tools Disclosure & Attribution
-- **Clean-Env Repro Verified (`Python 3.11.9`):** `python scripts/verify_clean_repro.py --scope full` (`1,502/1,502` Ch2015 SHA-256, `964/964` VTaC SHA-256, `375/375` + `482/482` `max_abs_score_diff = 0.0`), `python scripts/compute_statistical_supplement.py`, and `python -m unittest discover -s tests -v` (`31/31` passed).
+- **Clean-Env Repro Verified (`Python 3.11.9`):** `python scripts/verify_clean_repro.py --scope full` (`1,502/1,502` Ch2015 SHA-256, `964/964` VTaC SHA-256, `375/375` + `482/482` `max_abs_score_diff = 0.0`), `python scripts/compute_statistical_supplement.py`, `python scripts/run_redteam_verification.py` (`36`-record `0.0` feature leakage, `375/375` deterministic Dev retraining parity), and `python -m unittest discover -s tests -v` (`38/38` passed).
 - **AI Assistance Disclosure:** Authorial experimental design, hypothesis formulation, clinical safety rules, and frozen evaluation governance were human-directed; AI coding assistance (**Antigravity / Gemini coding agent**) assisted with Python/TypeScript software implementation, statistical automation scripts, UI components, and documentation under direct human audit and automated test verification.
-- **Data & Code Attribution:** PhysioNet/CinC Challenge 2015 v1.0.0 (`DOI: 10.13026/c9fg-a467`, **ODC-By v1.0**); PhysioNet VTaC v1.1 (`DOI: 10.13026/jg2e-tf67`, **CC BY-SA 4.0**); Adapted Challenge 2015 sample entry (Qiao Li & Ikaro Silva, 2015 `challenge.m` v0.5, GNU GPL v3.0 attribution in `docs/BASELINES_METHODOLOGY.md`); Proposed MIT source license pending owner sign-off ([`LICENSE_PROPOSED_MIT.txt`](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt)).
+- **Data & Code Attribution:** PhysioNet/CinC Challenge 2015 v1.0.0 (`DOI: 10.13026/c9fg-a467`, **ODC-By v1.0**); PhysioNet VTaC v1.1 (`DOI: 10.13026/jg2e-tf67`, **CC BY-SA 4.0**); Adapted Challenge 2015 sample entry in `scripts/run_baselines_extended.py` (Qiao Li & Ikaro Silva, 2015 `challenge.m` v0.5, **GNU GPL v3.0**, attribution in `docs/BASELINES_METHODOLOGY.md`); Proposed MIT source license pending owner sign-off for original code excluding the GPL adaptation ([`LICENSE_PROPOSED_MIT.txt`](file:///c:/Users/Lenovo/Projects/CorCue/LICENSE_PROPOSED_MIT.txt)).
 
 ## Cover / Media Assets
 - Minimal Devpost thumbnail (`1280×720`): [corcue-devpost-thumbnail.png](file:///c:/Users/Lenovo/Projects/CorCue/branding/corcue-devpost-thumbnail.png)

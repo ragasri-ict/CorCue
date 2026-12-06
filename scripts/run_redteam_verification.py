@@ -335,6 +335,9 @@ def main() -> int:
         "deterministic_dev_retraining_check": retrain,
     }
     (REPORTS / "redteam_verification.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    frontend_data_dir = ROOT / "frontend" / "public" / "data"
+    if frontend_data_dir.exists():
+        (frontend_data_dir / "redteam_verification.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     (REPORTS / "leakage_invariance_report.json").write_text(json.dumps(leakage, indent=2), encoding="utf-8")
     print(json.dumps(out, indent=2))
     assert leakage["invariance_passed"], "Future leakage invariance failed!"

@@ -108,7 +108,7 @@ export function ChallengeCorcueView({
       step: 4,
       timing: "45–60s",
       title: "4. Experimental Mitigation (v1.3.0-exp)",
-      takeaway: "Bilateral ECG+pulse gate detects unreadable ECG -> restores conservative abstention (Dev FNs 13 -> 1).",
+      takeaway: "Bilateral ECG+pulse gate rescues noisy Dev FNs (13 -> 1) & post-hoc Holdout (26 -> 12), but abstains on 220/375 (58.7%).",
       recordId: "v133l",
       mode: "ecg_gaussian_noise_30s",
       policy: "experimental_bilateral_v1_3" as const,
@@ -277,9 +277,13 @@ export function ChallengeCorcueView({
             Challenge CorCue: Sensor Dropout, Severe ECG Noise &amp; Safety Policy Boundaries
           </h1>
           <p className="challenge-lead">
-            Inspect how synchronized multi-signal corroboration behaves under missing sensors vs. severe electrical
-            degradation — exposing both where frozen quality gating abstains safely and where clean pulsatile channels
-            mask unreadable ECG (<code>97.16% &rarr; 81.56%</code> sensitivity collapse, <code>26/26</code> noisy FNs).
+            <strong>Problem &amp; Safety Rule:</strong> Secondary ICU alarm verification that <strong>never suppresses or overrides</strong>{" "}
+            bedside alarms. <strong>Inputs &amp; Pipeline:</strong> Strictly pre-alarm <code>[0, 300.0)s @ 250 Hz</code> multi-signal{" "}
+            <code>ECG + ABP/PLETH</code> waveforms &rarr; SQI gate + 74 cross-channel features + frozen 250-tree RF (<code>&tau;=0.3736</code>).{" "}
+            <strong>Held-out (*l, n=375):</strong> <code>97.16%</code> sens / <code>50.43%</code> spec (<code>4</code> FNs, AUROC <code>0.9260</code>).{" "}
+            <strong>Failure &amp; Trade-off:</strong> Severe <code>0.35 mV</code> ECG noise collapses sensitivity to <code>81.56%</code> (<code>26/26</code>{" "}
+            clean-pulse-masked FNs); Dev mitigation <code>v1.3.0-exp</code> rescues noisy FNs (<code>26 &rarr; 12</code> exploratory) while increasing{" "}
+            manual-review abstention to <code>220/375 (58.7%)</code>.
           </p>
         </div>
 
@@ -335,7 +339,7 @@ export function ChallengeCorcueView({
               Reset
             </button>
             <button type="button" className="btn-control" onClick={onJumpToEvidenceLab}>
-              Evidence Lab &amp; VTaC (n=482) &rarr;
+              Evidence Lab: Stats, VTaC (n=482) &amp; Repro &rarr;
             </button>
           </div>
         </div>
@@ -719,10 +723,12 @@ export function ChallengeCorcueView({
                 noisy-ECG holdout false negatives.
               </p>
               <p className="ch-explain">
-                <strong>Clinical Reason:</strong> Pulsatile waves never rule out compensated VT, 2:1 pulse deficit, or
-                motion artifact. Switching to <strong>Experimental v1.3.0-exp</strong> (Dev-designed only;{" "}
-                <em>post-hoc exploratory on Holdout</em>) abstains when ECG falls below bilateral quality floor
-                (Dev noisy sensitivity <code>91.50% &rarr; 99.35%</code>, Holdout exploratory <code>81.56% &rarr; 91.49%</code>).
+                <strong>Clinical Reason &amp; Mitigation Trade-off:</strong> Pulsatile waves never rule out compensated VT,
+                2:1 pulse deficit, or motion artifact. Switching to <strong>Experimental v1.3.0-exp</strong> (Dev-designed only;{" "}
+                <em>post-hoc exploratory on Holdout</em>) abstains when ECG falls below a bilateral quality floor:
+                Dev noisy sensitivity <code>91.50% &rarr; 99.35%</code> (FNs <code>13 &rarr; 1</code>) at <code>233/375 (62.1%)</code>{" "}
+                abstentions; exploratory Holdout <code>81.56% &rarr; 91.49%</code> (FNs <code>26 &rarr; 12</code>) at{" "}
+                <code>220/375 (58.7%)</code> abstentions and lower clean specificity (<code>50.43% &rarr; 41.03%</code>).
               </p>
             </section>
 
