@@ -1,6 +1,10 @@
 {
-  "stage": "final",
+  "stage": "final_v4",
   "viewports": {
+    "challenge_laptop_1280x720": {
+      "scrollW": 1280,
+      "innerW": 1280
+    },
     "challenge_corcue_mobile_390x844": {
       "scrollW": 390,
       "innerW": 390
@@ -29,7 +33,7 @@
   "functional_tests": {
     "dark_logo_loaded": true,
     "guided_tour_step4_verdict": "Insufficient evidence \u2014 manual review",
-    "challenge_corcue_live_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 3655.3 ms \u00b7 75,000 samples/ch",
+    "challenge_corcue_live_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 812.6 ms \u00b7 75,000 samples/ch",
     "crosshair_text": "Cursor: 291.60s\n| Alarm 300.0s",
     "live_api_verified": true,
     "live_api_75k_provenance": true,
@@ -45,8 +49,9 @@
     "keyboard_next_record": "v221l",
     "light_logo_loaded": true,
     "stat_supp_rendered": true,
+    "calibration_curve_rendered": true,
     "redteam_repro_rendered": true,
-    "failure_link_navigated_to": "0fec9e_0108",
+    "failure_link_navigated_to": "f543l",
     "offline_notice_visible": "Live FastAPI backend is offline. Static cached replay active."
   },
   "console_errors": [],

@@ -103,7 +103,7 @@ export function ChannelWaveformCanvas({
     const secToX = (s: number) => ((s - viewStartSec) / spanSec) * W;
     const valToY = (v: number) => H - 8 - ((v - yMin) / (yMax - yMin)) * (H - 16);
 
-    ctx.fillStyle = "#080c10";
+    ctx.fillStyle = "#0b1626";
     ctx.fillRect(0, 0, W, H);
 
     // EC13 onset window [290, 300]s subtle band

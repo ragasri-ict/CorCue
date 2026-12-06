@@ -268,7 +268,7 @@ export function App() {
     <div className="app-shell">
       <header className="top-bar">
         <div className="brand-group">
-          <CorcueLogo variant="dark" height={25} />
+          <CorcueLogo variant="light" height={26} />
           <span className="brand-subtitle">Beyond the beep. &middot; Secondary ICU Alarm Evidence</span>
         </div>
 
@@ -302,11 +302,10 @@ export function App() {
             className="tool-btn"
             onClick={() => setShowUpload(true)}
             title="Validate and inspect a de-identified local 250 Hz 300s JSON recording"
-            style={{ fontSize: 11 }}
           >
             Inspect Local JSON
           </button>
-          <span className="prototype-pill">Research Prototype &middot; Not Validated for Clinical Use</span>
+          <span className="prototype-pill">Research Prototype &middot; Retrospective Only</span>
         </div>
       </header>
 

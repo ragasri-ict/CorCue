@@ -1,23 +1,21 @@
 # DESIGN_SYSTEM.md — Corcue Clinical Telemetry & Evidence Lab Design System
 
-## 1. Dual-Surface Visual Architecture
-Corcue separates real-time waveform investigation from scientific reporting using two purposeful visual surfaces governed by shared CSS custom properties ([frontend/src/styles/tokens.css](file:///c:/Users/Lenovo/Projects/CorCue/frontend/src/styles/tokens.css)):
+## 1. Unified Clinical Research Architecture
+CorCue unifies **Challenge CorCue**, **Investigation Workspace**, and **Evidence Lab** around a cohesive medical-instrument palette governed by shared CSS custom properties ([frontend/src/styles/tokens.css](file:///c:/Users/Lenovo/Projects/CorCue/frontend/src/styles/tokens.css)):
 
-### Surface A — Dark Clinical Investigation Workspace
-- **Canvas & Surfaces**: `#090d12` base, `#0f151d` structural panes, `#151d28` inspector sections, `#080c10` telemetry strip canvas, hairline `#1e2836` / `#2c3a4e` borders (`2px–3px` corner radius).
-- **Telemetry Trace Colors**:
+### Warm Porcelain Chrome · Deep Clinical Navy Telemetry · Clinical Teal Accents
+- **Workstation & Paper Surfaces**: `#f6f7f9` / `#f8f7f4` warm clinical porcelain, `#ffffff` crisp structural panels, `#f1f5f9` muted tonal bands, `#dce3ec` / `#cbd5e1` hairline rules (`4px–8px` radii).
+- **Deep Clinical Navy Waveform Canvas (`#0b1626`)**: Synchronized `ECG`, `ABP`, and `PLETH` traces render inside `#0b1626` monitor frames with `rgba(226, 232, 240, 0.09)` grid lines.
+- **Clinical Teal & Brand Accents**: `#0f766e` (`#0d9488`) primary clinical action/telemetry focus alongside `#0f172a` clinical navy active tabs and `#780c1d` Deep Maroon brand accent (`#1d1b1b` Carbon Black).
+- **Telemetry Trace Colors (Preserved Semantic Meaning)**:
   - Primary ECG (`II`, etc.): `#2ee59d`
   - Secondary ECG (`V`, etc.): `#76d7b0`
   - Photoplethysmogram (`PLETH`): `#38bdf8`
-  - Arterial Blood Pressure (`ABP`): `#f87171`
+  - Arterial Blood Pressure (`ABP`): `#fb7185`
   - Respiration (`RESP`): `#94a3b8`
   - Alarm Trigger (`300.0s`): `#ef4444` vertical rule
-  - ANSI/AAMI EC13 Onset Band (`[290, 300]s`): `rgba(245, 158, 11, 0.08)` tint
-
-### Surface B — Light Editorial Evidence Lab
-- **Archival Paper Surface**: `#f6f4ef` canvas, `#ffffff` report cards, `#efece4` subtle cells, `#151921` primary ink, `#475261` secondary ink, `#dad6cb` hairline rules, `#780c1d` official brand deep-maroon accent (`#c1273e` tint on dark chrome, paired with `#1d1b1b` carbon black).
-- **Functional Telemetry Preservation:** Approved brand maroon/black apply strictly to brand lockups, chrome hairlines, and editorial monograph rules; ECG (`#2ee59d`), mechanical perfusion (`#38bdf8`/`#f87171`), and safety/warning indicators (`#f59e0b`, `#ef4444`) never change merely to match decorative branding.
-- **Purpose**: High-legibility publication typography for confusion matrices, confidence intervals, ablation studies, and failure disclosures.
+  - ANSI/AAMI EC13 Onset Band (`[290, 300]s`): `rgba(245, 158, 11, 0.14)` tint
+- **Functional Telemetry Preservation:** Approved brand maroon/black apply strictly to brand lockups, chrome hairlines, and editorial headings; ECG, mechanical perfusion, and safety/warning indicators never change merely to match decorative branding.
 
 ## 2. Typography & Numeric Precision
 - **UI & Prose**: `IBM Plex Sans` (`12.5px` dense workspace, `13px` editorial body)

@@ -38,11 +38,11 @@ export function ResilienceSignalCanvas({
     if (!ctx) return;
 
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#080c10";
+    ctx.fillStyle = "#0b1626";
     ctx.fillRect(0, 0, w, h);
 
     // Subtle calibration grid + [290, 300]s EC13 onset band
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+    ctx.strokeStyle = "rgba(226, 232, 240, 0.09)";
     ctx.lineWidth = 1;
     for (let x = 0; x <= w; x += w / 6) {
       ctx.beginPath();
@@ -82,7 +82,7 @@ export function ResilienceSignalCanvas({
       maxV += pad;
 
       ctx.strokeStyle = color;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       let penDown = false;
       for (let k = 0; k < seg.length; k++) {

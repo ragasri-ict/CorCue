@@ -65,7 +65,7 @@ def main() -> int:
 
             # Walk 4-step 60s guided tour cleanly
             for _ in range(3):
-                page.locator(".guided-60s-head button").click()
+                page.locator(".guided-60s-head button.btn-primary").click()
                 page.wait_for_timeout(120)
 
             # Switch to Investigation Workspace

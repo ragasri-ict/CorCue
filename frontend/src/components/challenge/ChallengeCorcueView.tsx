@@ -19,25 +19,25 @@ interface ChallengeCorcueViewProps {
 
 const STATIC_DEMO_BUILD = import.meta.env.VITE_STATIC_DEMO === "true";
 
-const RECORD_DESCRIPTIONS: Record<string, string> = {
-  v579l: "True VT (Retained): ECG 138 bpm coupled to ABP 126 bpm",
-  v133l: "True VT (ECG-Noise Failure Showcase): Clean Retained -> Frozen Discordant under 0.35 mV ECG noise",
-  b659l: "True Bradycardia (ECG-Noise Failure Showcase): Masked by clean pulse SQI under 0.35 mV ECG noise",
-  v179l: "False VT (Discordant): Noisy ECG contradicted by clean ~79 bpm ABP/PLETH",
-  a161l: "Asystole: Cross-channel pause vs onset perturbation audit",
-  v221l: "True VT (Clean Borderline FN): Clean baseline score 0.322 < 0.3736",
-};
+const RECORD_CHIPS: Array<{ id: string; tag: string; summary: string }> = [
+  { id: "v579l", tag: "True VT", summary: "v579l · Coupled ECG 138 bpm & ABP 126 bpm (RF 0.835)" },
+  { id: "v133l", tag: "ECG-Noise Failure", summary: "v133l · Clean Corroborating -> Frozen Discordant under 0.35 mV noise" },
+  { id: "b659l", tag: "Brady Failure", summary: "b659l · Clean pulse masks ruined ECG under 0.35 mV noise" },
+  { id: "v179l", tag: "False VT", summary: "v179l · Noisy ECG contradicted by calm 79 bpm ABP/PLETH" },
+  { id: "a161l", tag: "Asystole", summary: "a161l · Cross-channel pause vs onset perturbation audit" },
+  { id: "v221l", tag: "Clean FN Audit", summary: "v221l · Genuine clean VT missed below threshold (0.322 < 0.374)" },
+];
 
 const PERTURBATION_CHOICES: Array<{ mode: string; shortLabel: string; tag: string }> = [
+  { mode: "clean", shortLabel: "Clean Pre-Alarm Baseline ([0, 300]s)", tag: "Reference" },
+  { mode: "all_pulsatile_removed", shortLabel: "Drop All Pulsatile Channels (ABP & PLETH Lost)", tag: "Abstention Gate" },
   { mode: "ecg_gaussian_noise_30s", shortLabel: "Severe ECG Noise (0.35 mV, [270-300]s)", tag: "Failure Boundary" },
-  { mode: "all_pulsatile_removed", shortLabel: "Remove All Pulsatile (PLETH & ABP Dropped)", tag: "Abstention Gate" },
   { mode: "pulsatile_flatline_onset_10s", shortLabel: "Pulsatile Sensor Detachment ([290-300]s Flatline)", tag: "Abstention Gate" },
   { mode: "nan_burst_dropout_20pct_15s", shortLabel: "20% Telemetry Burst NaN Dropout ([285-300]s)", tag: "Abstention Gate" },
   { mode: "ppg_removed", shortLabel: "Remove PPG (PLETH) Channel Only", tag: "Channel Dropout" },
   { mode: "abp_removed", shortLabel: "Remove ABP Channel Only", tag: "Channel Dropout" },
   { mode: "primary_ecg_lead_removed", shortLabel: "Lose Primary ECG Lead", tag: "Lead Loss" },
   { mode: "ecg_adc_clipping_15s", shortLabel: "ECG Rail Clipping (+/-0.30 mV, [285-300]s)", tag: "Saturation" },
-  { mode: "clean", shortLabel: "Clean Unperturbed Baseline ([0-300]s)", tag: "Reference" },
 ];
 
 function fmtPct(v: number | undefined): string {
@@ -80,8 +80,8 @@ export function ChallengeCorcueView({
     {
       step: 1,
       timing: "0–15s",
-      title: "1. Real ICU Recording (v579l)",
-      takeaway: "Genuine VT: ECG 138 bpm + ABP 126 bpm align -> Corroborating evidence (RF 0.835).",
+      title: "1. Coupled VT Baseline",
+      takeaway: "Real v579l: 138 bpm ECG + 126 bpm ABP corroborate -> Corroborating evidence (RF 0.835).",
       recordId: "v579l",
       mode: "clean",
       policy: "frozen_v1_2_0" as const,
@@ -89,8 +89,8 @@ export function ChallengeCorcueView({
     {
       step: 2,
       timing: "15–30s",
-      title: "2. Sensor Corruption (Pulse Lost)",
-      takeaway: "Remove ABP/PLETH -> frozen gate safely abstains across 100% (375/375, 0 FNs).",
+      title: "2. Pulse Sensor Dropout",
+      takeaway: "Drop ABP/PLETH -> frozen gate safely abstains across 100% (375/375, 0 FNs).",
       recordId: "v579l",
       mode: "all_pulsatile_removed",
       policy: "frozen_v1_2_0" as const,
@@ -99,7 +99,7 @@ export function ChallengeCorcueView({
       step: 3,
       timing: "30–45s",
       title: "3. Model Failure (0.35 mV ECG Noise)",
-      takeaway: "Clean pulse (SQI ~0.99) masks ruined ECG on v133l -> frozen sensitivity drops 97.16% -> 81.56% (26 FNs).",
+      takeaway: "Clean pulse (SQI 0.94) masks ruined ECG on v133l -> Holdout sens drops 97.16% -> 81.56% (26 FNs).",
       recordId: "v133l",
       mode: "ecg_gaussian_noise_30s",
       policy: "frozen_v1_2_0" as const,
@@ -107,8 +107,8 @@ export function ChallengeCorcueView({
     {
       step: 4,
       timing: "45–60s",
-      title: "4. Experimental Mitigation (v1.3.0-exp)",
-      takeaway: "Bilateral ECG+pulse gate rescues noisy Dev FNs (13 -> 1) & post-hoc Holdout (26 -> 12), but abstains on 220/375 (58.7%).",
+      title: "4. Mitigation & Abstention Burden",
+      takeaway: "v1.3.0-exp bilateral gate rescues FNs (Dev 13->1, exp. Holdout 26->12) at 220/375 (58.7%) abstention cost.",
       recordId: "v133l",
       mode: "ecg_gaussian_noise_30s",
       policy: "experimental_bilateral_v1_3" as const,
@@ -146,7 +146,6 @@ export function ChallengeCorcueView({
       .catch(() => {});
   }, []);
 
-  // Clear stale live runtime payload & abort in-flight request whenever controls change
   useEffect(() => {
     reqKeyRef.current = `${selectedRecordId}:${selectedMode}:${policyMode}`;
     if (abortRef.current) {
@@ -221,7 +220,6 @@ export function ChallengeCorcueView({
     }
   };
 
-  // Resolve Original & Perturbed panels cleanly without ever blending precomputed vs live data
   const origStatus = isLiveActive
     ? liveResult.original.response.status
     : policyMode === "experimental_bilateral_v1_3" && cleanStatic?.experimental_policy
@@ -269,25 +267,22 @@ export function ChallengeCorcueView({
 
   return (
     <div className="challenge-shell">
-      {/* Header & 8-Beat Narrative Bar */}
-      <div className="challenge-top-band">
-        <div>
-          <div className="challenge-kicker">CORCUE RELIABILITY LAB &middot; BEYOND THE BEEP. &middot; HOLDOUT (*l) &amp; LIVE ENGINE</div>
-          <h1 className="challenge-title">
-            Challenge CorCue: Sensor Dropout, Severe ECG Noise &amp; Safety Policy Boundaries
-          </h1>
+      {/* Compact Hero Orientation Band */}
+      <header className="ch-hero-card">
+        <div className="ch-hero-main">
+          <div className="ch-hero-eyebrow">
+            FLAGSHIP VERIFICATION LAB &middot; PRE-ALARM <code>[0, 300.0)s @ 250 Hz</code> &middot; HOLDOUT (<code>n=375</code>)
+          </div>
+          <h1 className="challenge-title">Verify ICU Arrhythmia Alarms Beyond Single-Lead ECG</h1>
           <p className="challenge-lead">
-            <strong>Problem &amp; Safety Rule:</strong> Secondary ICU alarm verification that <strong>never suppresses or overrides</strong>{" "}
-            bedside alarms. <strong>Inputs &amp; Pipeline:</strong> Strictly pre-alarm <code>[0, 300.0)s @ 250 Hz</code> multi-signal{" "}
-            <code>ECG + ABP/PLETH</code> waveforms &rarr; SQI gate + 74 cross-channel features + frozen 250-tree RF (<code>&tau;=0.3736</code>).{" "}
-            <strong>Held-out (*l, n=375):</strong> <code>97.16%</code> sens / <code>50.43%</code> spec (<code>4</code> FNs, AUROC <code>0.9260</code>).{" "}
-            <strong>Failure &amp; Trade-off:</strong> Severe <code>0.35 mV</code> ECG noise collapses sensitivity to <code>81.56%</code> (<code>26/26</code>{" "}
-            clean-pulse-masked FNs); Dev mitigation <code>v1.3.0-exp</code> rescues noisy FNs (<code>26 &rarr; 12</code> exploratory) while increasing{" "}
-            manual-review abstention to <code>220/375 (58.7%)</code>.
+            ICU false-alarm rates exceed 72%, yet suppressing bedside alerts risks fatal harm. CorCue pairs pre-alarm{" "}
+            <strong>ECG leads</strong> with mechanical perfusion (<strong>ABP / PLETH</strong>) via quality-gated{" "}
+            <code>74</code>-feature RF (<code>97.16%</code> sens / <code>50.43%</code> spec; <code>τ=0.3736</code>)—then
+            exposes where clean pulse masks degraded ECG (<code>81.56%</code> sens, <code>26</code> FNs).
           </p>
         </div>
 
-        <div className="challenge-provenance-box">
+        <div className="ch-hero-actions">
           {isLiveActive ? (
             <div className="prov-pill prov-live">
               LIVE RUNTIME CPU INFERENCE · {liveResult.runtime_ms.toFixed(1)} ms · 75,000 samples/ch
@@ -295,11 +290,12 @@ export function ChallengeCorcueView({
           ) : (
             <div className="prov-pill prov-static">
               {STATIC_DEMO_BUILD || !apiOnline
-                ? "PRECOMPUTED EXPERIMENTAL ARTIFACT (STATIC FALLBACK — RUNTIME UNAVAILABLE)"
-                : "PRECOMPUTED PREVIEW · CLICK RUN LIVE CPU INFERENCE FOR 300s RUNTIME EXECUTION"}
+                ? "STATIC PRECOMPUTED FALLBACK (RUNTIME ENGINE OFFLINE)"
+                : "PRECOMPUTED REPLAY · READY FOR 300s LIVE CPU EXECUTION"}
             </div>
           )}
-          <div className="challenge-nav-links">
+
+          <div className="ch-cta-row">
             <button
               type="button"
               className="btn-primary"
@@ -307,17 +303,14 @@ export function ChallengeCorcueView({
               onClick={handleRunLive}
             >
               {liveLoading
-                ? "Running 300s..."
+                ? "Running 300s Inference..."
                 : canRunLive
                   ? "Run Live Runtime CPU Inference (300s)"
                   : "Static Fallback Active"}
             </button>
-            <button type="button" className="btn-control" onClick={() => onJumpToWorkspace(selectedRecordId)}>
-              Inspect {selectedRecordId} Full 60s &rarr;
-            </button>
             <button
               type="button"
-              className="btn-control"
+              className="btn-secondary"
               disabled={!activeCase}
               onClick={() => {
                 if (!activeCase) return;
@@ -335,38 +328,53 @@ export function ChallengeCorcueView({
             >
               Export Passport
             </button>
-            <button type="button" className="btn-control" onClick={() => activateGuidedStep(1)} title="Reset Challenge Tour to Step 1 clean baseline">
-              Reset
+            <button type="button" className="btn-secondary" onClick={() => onJumpToWorkspace(selectedRecordId)}>
+              Open {selectedRecordId} Full 60s &rarr;
             </button>
-            <button type="button" className="btn-control" onClick={onJumpToEvidenceLab}>
-              Evidence Lab: Stats, VTaC (n=482) &amp; Repro &rarr;
+            <button type="button" className="btn-secondary" onClick={onJumpToEvidenceLab}>
+              Evidence Lab (VTaC &amp; Stats) &rarr;
             </button>
           </div>
+          {liveError && <div className="ch-error-note">{liveError}</div>}
         </div>
-      </div>
+      </header>
 
-      {/* Flagship 60-Second Guided Experience */}
+      {/* Flagship 4-Step Guided Interactive Tour */}
       <section className="guided-60s-band" aria-label="60-second judge guided walkthrough">
         <div className="guided-60s-head">
           <div>
-            <strong>60-Second Flagship Challenge Tour</strong>
+            <strong>Interactive 60-Second Proof Tour</strong>
             <span className="guided-60s-sub">
               {" "}
-              &mdash; {GUIDED_STEPS[guidedStep - 1]?.takeaway}
+              &mdash; Step {guidedStep} of 4: {GUIDED_STEPS[guidedStep - 1]?.takeaway}
             </span>
           </div>
-          <button
-            type="button"
-            className="btn-primary"
-            style={{ padding: "5px 12px", fontSize: 12 }}
-            onClick={() => activateGuidedStep(guidedStep < 4 ? guidedStep + 1 : 1)}
-          >
-            {guidedStep < 4 ? `Next Step (${guidedStep + 1}/4) \u2192` : "Restart 60s Tour (1/4) \u21ba"}
-          </button>
+          <div style={{ display: "flex", gap: 6 }}>
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ padding: "5px 12px", fontSize: 12 }}
+              onClick={() => activateGuidedStep(guidedStep < 4 ? guidedStep + 1 : 1)}
+            >
+              {guidedStep < 4 ? `Next Step (${guidedStep + 1}/4) \u2192` : "Restart 60s Tour (1/4) \u21ba"}
+            </button>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ padding: "5px 10px", fontSize: 12 }}
+              onClick={() => activateGuidedStep(1)}
+            >
+              Reset
+            </button>
+          </div>
         </div>
         <div className="guided-60s-grid">
           {GUIDED_STEPS.map((g) => {
-            const active = guidedStep === g.step && selectedRecordId === g.recordId && selectedMode === g.mode && policyMode === g.policy;
+            const active =
+              guidedStep === g.step &&
+              selectedRecordId === g.recordId &&
+              selectedMode === g.mode &&
+              policyMode === g.policy;
             return (
               <button
                 key={g.step}
@@ -385,192 +393,109 @@ export function ChallengeCorcueView({
         </div>
       </section>
 
-      {/* Deep-Dive Reference Strip */}
-      <div className="narrative-strip" role="navigation" aria-label="Research reference shortcuts">
-        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v179l"); setSelectedMode("clean"); setPolicyMode("frozen_v1_2_0"); }}>
-          <span className="ns-num">Alt</span> False VT Conflicting Pulse (v179l)
-        </button>
-        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("b659l"); setSelectedMode("ecg_gaussian_noise_30s"); setPolicyMode("frozen_v1_2_0"); }}>
-          <span className="ns-num">Alt</span> Bradycardia Noise Masking (b659l)
-        </button>
-        <button type="button" className="narrative-step" onClick={() => { setSelectedRecordId("v221l"); setSelectedMode("clean"); setPolicyMode("frozen_v1_2_0"); }}>
-          <span className="ns-num">FN</span> Borderline Clean Holdout FN (v221l)
-        </button>
-        <button type="button" className="narrative-step" onClick={onJumpToEvidenceLab}>
-          <span className="ns-num">VTaC</span> External US Cohort (n=482) &amp; Clean Repro
-        </button>
-      </div>
+      {/* Direct Experiment Controls Bar (Maximizes Width for Waveforms Below) */}
+      <section className="ch-control-bar" aria-label="Episode, signal perturbation, and policy controls">
+        <div className="ch-control-group">
+          <span className="ch-control-label">Episode</span>
+          <div className="ch-chip-strip">
+            {RECORD_CHIPS.map((rc) => (
+              <button
+                key={rc.id}
+                type="button"
+                title={rc.summary}
+                className={`ch-record-pill ${selectedRecordId === rc.id ? "active" : ""}`}
+                onClick={() => setSelectedRecordId(rc.id)}
+              >
+                <strong className="mono">{rc.id}</strong>
+                <span>{rc.tag}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="ch-control-row-split">
+          <label className="ch-field">
+            <span className="ch-control-label">Sensor Corruption / Stress Condition</span>
+            <select
+              className="ch-select-input"
+              aria-label="Sensor perturbation scenario"
+              value={selectedMode}
+              onChange={(e) => setSelectedMode(e.target.value)}
+            >
+              {PERTURBATION_CHOICES.map((p) => (
+                <option key={p.mode} value={p.mode}>
+                  [{p.tag}] {p.shortLabel}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="ch-field">
+            <span className="ch-control-label">Safety Gate Policy</span>
+            <div className="ch-segmented">
+              <button
+                type="button"
+                className={`ch-seg-btn ${policyMode === "frozen_v1_2_0" ? "active" : ""}`}
+                onClick={() => setPolicyMode("frozen_v1_2_0")}
+              >
+                Frozen v1.2.0 (Pulse-Gated)
+              </button>
+              <button
+                type="button"
+                className={`ch-seg-btn ${policyMode === "experimental_bilateral_v1_3" ? "active exp" : ""}`}
+                onClick={() => setPolicyMode("experimental_bilateral_v1_3")}
+              >
+                Exp v1.3.0-exp (Bilateral Gate)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {loadingCases || !activeCase ? (
         <div className="challenge-empty">
           <div className="loading-brand-box">
-            <img src="/brand/corcue-monogram-dark.png" alt="CorCue monogram" width={40} height={40} />
-            <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--ws-text)" }}>
+            <img src="/brand/corcue-monogram.png" alt="CorCue monogram" width={40} height={40} />
+            <div style={{ fontWeight: 600, fontSize: 14, color: "var(--ws-text)" }}>
               Loading Challenge CorCue pre-alarm episodes...
             </div>
-            <div style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
-              CorCue &middot; Beyond the beep.
-            </div>
+            <div style={{ fontSize: 12, color: "var(--ws-text-secondary)" }}>CorCue &middot; Beyond the beep.</div>
           </div>
         </div>
       ) : (
-        <div className="challenge-grid">
-          {/* LEFT CONTROLS */}
-          <aside className="challenge-sidebar">
-            <section className="ch-panel">
-              <h2 className="ch-panel-title">1. Select Recorded ICU Episode</h2>
-              <div className="ch-record-list">
-                {Object.values(cases ?? {}).map((c) => {
-                  const active = c.record_id === selectedRecordId;
-                  return (
-                    <button
-                      key={c.record_id}
-                      type="button"
-                      className={`ch-record-btn ${active ? "active" : ""}`}
-                      onClick={() => setSelectedRecordId(c.record_id)}
-                    >
-                      <div className="ch-rec-top">
-                        <strong>{c.record_id}</strong>
-                        <span className="mono">{c.alarm_type.replace(/_/g, " ")}</span>
-                      </div>
-                      <div className="ch-rec-sub">
-                        {RECORD_DESCRIPTIONS[c.record_id] ??
-                          (c.historical_label === 1 ? "Expert Truth: Genuine Alarm" : "Expert Truth: False Alarm")}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="ch-panel">
-              <h2 className="ch-panel-title">2. Remove or Corrupt Signals</h2>
-              <div className="ch-mode-list">
-                {PERTURBATION_CHOICES.map((p) => {
-                  const active = p.mode === selectedMode;
-                  return (
-                    <button
-                      key={p.mode}
-                      type="button"
-                      className={`ch-mode-btn ${active ? "active" : ""} ${p.mode === "ecg_gaussian_noise_30s" ? "ch-mode-warn" : ""}`}
-                      onClick={() => setSelectedMode(p.mode)}
-                    >
-                      <span>{p.shortLabel}</span>
-                      <span className="ch-mode-tag">{p.tag}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="ch-panel">
-              <h2 className="ch-panel-title">3. Safety Gate Policy Version</h2>
-              <div className="ch-policy-toggle">
-                <button
-                  type="button"
-                  className={`ch-pol-btn ${policyMode === "frozen_v1_2_0" ? "active" : ""}`}
-                  onClick={() => setPolicyMode("frozen_v1_2_0")}
-                >
-                  <strong>Frozen Evaluation (v1.2.0)</strong>
-                  <span>Pulses-only abstention gate; audited holdout/VTaC model</span>
-                </button>
-                <button
-                  type="button"
-                  className={`ch-pol-btn ch-pol-exp ${policyMode === "experimental_bilateral_v1_3" ? "active" : ""}`}
-                  onClick={() => setPolicyMode("experimental_bilateral_v1_3")}
-                >
-                  <strong>Experimental Bilateral (v1.3.0-exp)</strong>
-                  <span>Research-only Dev mitigation; blocks clean-pulse masking of noisy ECG</span>
-                </button>
-              </div>
-
-              <div style={{ marginTop: 10 }}>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  style={{ width: "100%" }}
-                  disabled={!canRunLive || liveLoading}
-                  onClick={handleRunLive}
-                >
-                  {liveLoading
-                    ? "Running live 300s perturbation..."
-                    : canRunLive
-                      ? "Run Live Runtime CPU Inference (300s)"
-                      : STATIC_DEMO_BUILD
-                        ? "Live Runtime Disabled (Static Deployment)"
-                        : "FastAPI Offline — Using Precomputed Results"}
-                </button>
-                {liveError && <div className="ch-error-note">{liveError}</div>}
-              </div>
-            </section>
-          </aside>
-
-          {/* CENTER SYNCHRONIZED DUAL WAVEFORM COMPARISON */}
-          <main className="challenge-main">
-            <div className="ch-compare-header">
-              <div>
-                <strong>Synchronized [270, 300.0]s Pre-Alarm Signals</strong>{" "}
-                <span className="mono" style={{ color: "var(--text-secondary)", fontSize: 11.5 }}>
-                  (EC13 onset shaded [290, 300]s · {activeCase.fs} Hz · Expert Truth:{" "}
-                  {activeCase.historical_label === 1 ? "GENUINE ALARM" : "FALSE ALARM"})
-                </span>
-              </div>
-              <div className="mono" style={{ fontSize: 11.5, color: "#7dd3fc" }}>
-                {cursorSec !== null ? `Synchronized Cursor: ${cursorSec.toFixed(2)}s` : "Hover trace to scrub synchronized cursor"}
-              </div>
-            </div>
-
-            <div className="ch-wave-grid">
-              {/* ORIGINAL CLEAN COLUMN */}
-              <div className="ch-wave-col">
-                <div className="ch-col-head">
-                  <div>
-                    <span className="ch-col-kicker">ORIGINAL CLEAN BASELINE</span>
-                    <StatusBadge status={origStatus} />
-                  </div>
-                  <div className="mono ch-score-chip">
-                    RF {fmtNum(origScore, 3)} / 0.374
-                  </div>
+        <>
+          {/* 2-Zone Clinical Workstation Grid: Waveform Centerpiece + Decision Audit */}
+          <div className="ch-workstation-grid">
+            {/* LEFT / MAIN WAVEFORM CENTERPIECE */}
+            <main className="ch-waveform-stage">
+              <div className="ch-compare-header">
+                <div>
+                  <strong>Synchronized Pre-Alarm Telemetry &mdash; {selectedRecordId}</strong>{" "}
+                  <span className="mono" style={{ color: "var(--ws-text-secondary)", fontSize: 11.5 }}>
+                    {activeCase.alarm_type.replace(/_/g, " ")} &middot; [270, 300.0]s @ {activeCase.fs} Hz &middot; Expert Truth:{" "}
+                    {activeCase.historical_label === 1 ? "GENUINE ALARM" : "FALSE ALARM"}
+                  </span>
                 </div>
-                {origChannels.map((ch) => (
-                  <div key={`orig-${ch.name}`} className="ch-strip-wrap">
-                    <ResilienceSignalCanvas
-                      label={`${ch.name} (Original)`}
-                      samples={ch.samples}
-                      color={ch.name === "ABP" || ch.name === "PLETH" ? "#38bdf8" : "#2ee59d"}
-                      fs={activeCase.fs}
-                      startSec={270}
-                      endSec={300}
-                      dataStartSec={isLiveActive ? 270 : activeCase.window_start_sec}
-                      cursorSec={cursorSec}
-                      onHoverSec={setCursorSec}
-                    />
-                  </div>
-                ))}
+                <div className="mono" style={{ fontSize: 11.5, color: "var(--teal-700)", fontWeight: 600 }}>
+                  {cursorSec !== null ? `Synchronized Cursor: ${cursorSec.toFixed(2)}s` : "Hover trace to align beats"}
+                </div>
               </div>
 
-              {/* PERTURBED COLUMN */}
-              <div className="ch-wave-col ch-wave-col-mod">
-                <div className="ch-col-head">
-                  <div>
-                    <span className="ch-col-kicker">
-                      PERTURBED ({PERTURBATION_CHOICES.find((p) => p.mode === selectedMode)?.tag.toUpperCase()})
-                    </span>
-                    <StatusBadge status={modStatus} />
+              <div className="ch-wave-grid">
+                <div className="ch-wave-col">
+                  <div className="ch-col-head">
+                    <div>
+                      <span className="ch-col-kicker">ORIGINAL CLEAN BASELINE</span>
+                      <StatusBadge status={origStatus} />
+                    </div>
+                    <div className="mono ch-score-chip">RF {fmtNum(origScore, 3)} / 0.374</div>
                   </div>
-                  <div className="mono ch-score-chip">
-                    RF {fmtNum(modScore, 3)} / 0.374
-                  </div>
-                </div>
-                {modChannels.length === 0 ? (
-                  <div className="ch-channel-absent">All active waveform channels dropped under perturbation.</div>
-                ) : (
-                  modChannels.map((ch) => (
-                    <div key={`mod-${ch.name}`} className="ch-strip-wrap">
+                  {origChannels.map((ch) => (
+                    <div key={`orig-${ch.name}`} className="ch-strip-wrap">
                       <ResilienceSignalCanvas
-                        label={`${ch.name} (Modified)`}
+                        label={`${ch.name} (Original)`}
                         samples={ch.samples}
-                        color={ch.name === "ABP" || ch.name === "PLETH" ? "#f87171" : "#fbbf24"}
+                        color={ch.name === "ABP" ? "#fb7185" : ch.name === "PLETH" ? "#38bdf8" : "#2ee59d"}
                         fs={activeCase.fs}
                         startSec={270}
                         endSec={300}
@@ -579,203 +504,234 @@ export function ChallengeCorcueView({
                         onHoverSec={setCursorSec}
                       />
                     </div>
-                  ))
-                )}
-              </div>
-            </div>
+                  ))}
+                </div>
 
-            {/* Holdout-Wide Measured Stress Impact Table */}
-            <section className="ch-panel" style={{ marginTop: 12 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-                <h2 className="ch-panel-title" style={{ marginBottom: 0 }}>
-                  Measured Cohort-Wide Holdout Reliability Boundaries (n = 375 *l, Frozen v1.2.0)
-                </h2>
-                <span className="mono" style={{ fontSize: 11, color: "var(--text-secondary)" }}>
-                  Precomputed from locked holdout WFDB slices
-                </span>
+                <div className="ch-wave-col ch-wave-col-mod">
+                  <div className="ch-col-head">
+                    <div>
+                      <span className="ch-col-kicker">
+                        PERTURBED ({PERTURBATION_CHOICES.find((p) => p.mode === selectedMode)?.tag.toUpperCase()})
+                      </span>
+                      <StatusBadge status={modStatus} />
+                    </div>
+                    <div className="mono ch-score-chip">RF {fmtNum(modScore, 3)} / 0.374</div>
+                  </div>
+                  {modChannels.length === 0 ? (
+                    <div className="ch-channel-absent">All active waveform channels dropped under perturbation.</div>
+                  ) : (
+                    modChannels.map((ch) => (
+                      <div key={`mod-${ch.name}`} className="ch-strip-wrap">
+                        <ResilienceSignalCanvas
+                          label={`${ch.name} (Perturbed)`}
+                          samples={ch.samples}
+                          color={ch.name === "ABP" || ch.name === "PLETH" ? "#fb7185" : "#fbbf24"}
+                          fs={activeCase.fs}
+                          startSec={270}
+                          endSec={300}
+                          dataStartSec={isLiveActive ? 270 : activeCase.window_start_sec}
+                          cursorSec={cursorSec}
+                          onHoverSec={setCursorSec}
+                        />
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
-              <div style={{ overflowX: "auto" }}>
-                <table className="ch-table">
+            </main>
+
+            {/* RIGHT DECISION, FAILURE & TRADE-OFF AUDIT RAIL */}
+            <aside className="challenge-audit">
+              <section className="ch-panel">
+                <h2 className="ch-panel-title">Evidence Shift Comparison</h2>
+                <div className="ch-delta-box">
+                  <div className="ch-delta-cell">
+                    <span className="ch-delta-label">Original Verdict</span>
+                    <div className="ch-delta-val">{origStatus}</div>
+                  </div>
+                  <div className="ch-delta-cell">
+                    <span className="ch-delta-label">
+                      Perturbed ({policyMode === "frozen_v1_2_0" ? "Frozen" : "Exp v1.3"})
+                    </span>
+                    <div className="ch-delta-val">{modStatus}</div>
+                  </div>
+                </div>
+
+                <div className="ch-metrics-diff">
+                  <div className="ch-diff-row">
+                    <span>Uncalibrated RF Score</span>
+                    <span className="mono">
+                      {fmtNum(origScore, 3)} &rarr; {fmtNum(modScore, 3)} (&tau; 0.374)
+                    </span>
+                  </div>
+                  <div className="ch-diff-row">
+                    <span>Threshold Margin</span>
+                    <span className="mono">
+                      {modScore !== null ? `${modScore - 0.3736 >= 0 ? "+" : ""}${(modScore - 0.3736).toFixed(3)}` : "—"}
+                    </span>
+                  </div>
+                  <div className="ch-diff-row">
+                    <span>Best ECG 10s SQI</span>
+                    <span className="mono">
+                      {fmtNum(cleanStatic?.best_ecg_sqi_10s, 2)} &rarr; {fmtNum(modStatic?.best_ecg_sqi_10s, 2)}
+                    </span>
+                  </div>
+                  <div className="ch-diff-row">
+                    <span>Best Pulsatile 10s SQI</span>
+                    <span className="mono">
+                      {fmtNum(cleanStatic?.best_pulsatile_sqi_10s, 2)} &rarr; {fmtNum(modStatic?.best_pulsatile_sqi_10s, 2)}
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="ch-subhead">Per-Channel SQI &amp; Heart Rate</h3>
+                <table className="ch-mini-table">
                   <thead>
                     <tr>
-                      <th>Perturbation Scenario</th>
-                      <th className="num">Sens</th>
-                      <th className="num">Spec</th>
-                      <th className="num">FNs (of 141)</th>
-                      <th className="num">Abstain</th>
-                      <th className="num">Flipped</th>
+                      <th>Ch</th>
+                      <th className="num">Clean SQI / HR</th>
+                      <th className="num">Mod SQI / HR</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {scenarios.map((s) => {
-                      const active = s.mode === selectedMode;
-                      const isFailure = s.mode === "ecg_gaussian_noise_30s";
+                    {origAssessments.map((oa) => {
+                      const ma = modAssessments.find((x) => x.channel_name === oa.channel_name);
                       return (
-                        <tr
-                          key={s.mode}
-                          onClick={() => setSelectedMode(s.mode)}
-                          className={`${active ? "ch-row-active" : ""} ${isFailure ? "ch-row-fail" : ""}`}
-                          style={{ cursor: "pointer" }}
-                        >
-                          <td>{s.title}</td>
-                          <td className="num">{fmtPct(s.sensitivity)}</td>
-                          <td className="num">{fmtPct(s.specificity)}</td>
-                          <td className="num">{s.fn}</td>
-                          <td className="num">{s.abstentions} ({fmtPct(s.abstention_rate)})</td>
-                          <td className="num">{s.decisions_changed_vs_clean}</td>
+                        <tr key={oa.channel_name}>
+                          <td className="mono">{oa.channel_name}</td>
+                          <td className="num mono">
+                            {fmtNum(oa.sqi_10s, 2)} &middot; {oa.rate_10s_bpm !== null ? `${oa.rate_10s_bpm.toFixed(0)}` : "—"}
+                          </td>
+                          <td className="num mono">
+                            {ma ? `${fmtNum(ma.sqi_10s, 2)} · ${ma.rate_10s_bpm !== null ? `${ma.rate_10s_bpm.toFixed(0)}` : "Dropped"}` : "Dropped"}
+                          </td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
-              </div>
-            </section>
-          </main>
+              </section>
 
-          {/* RIGHT SCIENTIFIC & CLINICAL AUDIT PANEL */}
-          <aside className="challenge-audit">
-            <section className="ch-panel">
-              <h2 className="ch-panel-title">Evidence Shift Comparison</h2>
-              <div className="ch-delta-box">
-                <div>
-                  <span className="ch-delta-label">Original Verdict</span>
-                  <div className="ch-delta-val">{origStatus}</div>
-                </div>
-                <div>
-                  <span className="ch-delta-label">Modified ({policyMode === "frozen_v1_2_0" ? "Frozen" : "Exp v1.3"})</span>
-                  <div className="ch-delta-val">{modStatus}</div>
-                </div>
-              </div>
+              <section className="ch-panel ch-panel-warning">
+                <h2 className="ch-panel-title" style={{ color: "#92400e" }}>
+                  Safety Failure &amp; Abstention Trade-Off
+                </h2>
+                <p className="ch-explain">
+                  <strong>Why Frozen v1.2.0 Fails:</strong> Every abstention rule in <code>corcue/policy.py</code> gates on{" "}
+                  <code>usable_puls_10 == 0</code>. Under <code>0.35 mV</code> ECG noise (median ECG SQI{" "}
+                  {safetyAudit
+                    ? safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_ecg_sqi_10s.toFixed(3)
+                    : "0.286"}
+                  ), intact pulse suppresses abstention across{" "}
+                  <strong>
+                    {safetyAudit
+                      ? `${safetyAudit.holdout_noisy_ecg_failure_mechanism.fns_with_clean_pulsatile_masking_ecg}/${safetyAudit.holdout_noisy_ecg_failure_mechanism.total_noisy_holdout_fns}`
+                      : "26/26"}
+                  </strong>{" "}
+                  noisy FNs.
+                </p>
+                <p className="ch-explain" style={{ marginBottom: 0 }}>
+                  <strong>Experimental v1.3.0-exp:</strong> Dev-designed bilateral gate rescues noisy FNs (Dev{" "}
+                  <code>13 &rarr; 1</code>, <em>exploratory Holdout</em> <code>26 &rarr; 12</code>) at a major abstention
+                  burden (<code>233/375</code> [<code>62.1%</code>] Dev; <code>220/375</code> [<code>58.7%</code>] Holdout)
+                  and lower clean specificity (<code>50.4% &rarr; 41.0%</code>).
+                </p>
+              </section>
 
-              <div className="ch-metrics-diff">
-                <div className="ch-diff-row">
-                  <span>Perturbation &amp; Repro Seed</span>
-                  <span className="mono">{selectedMode} &middot; seed 1337</span>
+              <details className="ch-panel ch-details">
+                <summary className="ch-details-summary">Model Rationale, Top RF Features &amp; Reports</summary>
+                <ul className="ch-rationale-list" style={{ marginTop: 8 }}>
+                  {modRationale.map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+                </ul>
+                {topFeatures.length > 0 && (
+                  <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid var(--ws-border)" }}>
+                    <div className="ch-subhead" style={{ marginTop: 0 }}>
+                      Global RF Gini Split Importances (Non-Causal)
+                    </div>
+                    <div className="ch-metrics-diff">
+                      {topFeatures.map((tf) => (
+                        <div key={tf.feature} className="ch-diff-row" style={{ fontSize: 11.5 }}>
+                          <span className="mono">{tf.feature}</span>
+                          <span className="mono">{(tf.gini_importance * 100).toFixed(1)}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  <a
+                    href="/data/SCIENTIFIC_INTEGRITY_REPORT.md"
+                    download="CORCUE_SCIENTIFIC_INTEGRITY_REPORT.md"
+                    className="btn-secondary"
+                    style={{ textDecoration: "none", fontSize: 11.5, padding: "4px 9px" }}
+                  >
+                    Download Integrity Report (.md)
+                  </a>
+                  <a
+                    href="/data/statistical_supplement.json"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-secondary"
+                    style={{ textDecoration: "none", fontSize: 11.5, padding: "4px 9px" }}
+                  >
+                    Statistical Supplement (.json)
+                  </a>
                 </div>
-                <div className="ch-diff-row">
-                  <span>RF Operating Score (unc.)</span>
-                  <span className="mono">
-                    {fmtNum(origScore, 3)} &rarr; {fmtNum(modScore, 3)} (tau 0.374)
-                  </span>
-                </div>
-                <div className="ch-diff-row">
-                  <span>Threshold Margin (Perturbed)</span>
-                  <span className="mono">
-                    {modScore !== null ? `${modScore - 0.3736 >= 0 ? "+" : ""}${(modScore - 0.3736).toFixed(3)}` : "—"}
-                  </span>
-                </div>
-                <div className="ch-diff-row">
-                  <span>Best ECG 10s SQI</span>
-                  <span className="mono">
-                    {fmtNum(cleanStatic?.best_ecg_sqi_10s, 2)} &rarr; {fmtNum(modStatic?.best_ecg_sqi_10s, 2)}
-                  </span>
-                </div>
-                <div className="ch-diff-row">
-                  <span>Best Pulsatile 10s SQI</span>
-                  <span className="mono">
-                    {fmtNum(cleanStatic?.best_pulsatile_sqi_10s, 2)} &rarr; {fmtNum(modStatic?.best_pulsatile_sqi_10s, 2)}
-                  </span>
-                </div>
-              </div>
+              </details>
+            </aside>
+          </div>
 
-              <h3 className="ch-subhead">Per-Channel SQI &amp; Rate Shift</h3>
-              <table className="ch-mini-table">
+          {/* Below-the-Fold Full Cohort Stress Table */}
+          <section className="ch-panel">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+              <h2 className="ch-panel-title" style={{ marginBottom: 0 }}>
+                Cohort-Wide Holdout Reliability Matrix (n = 375 *l, Frozen v1.2.0 &mdash; Click Any Row to Test Above)
+              </h2>
+              <span className="mono" style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
+                Precomputed on locked WFDB pre-alarm slices &middot; seed 1337
+              </span>
+            </div>
+            <div style={{ overflowX: "auto" }}>
+              <table className="ch-table">
                 <thead>
                   <tr>
-                    <th>Ch</th>
-                    <th className="num">Clean SQI / HR</th>
-                    <th className="num">Mod SQI / HR</th>
+                    <th>Perturbation Scenario</th>
+                    <th className="num">Sensitivity</th>
+                    <th className="num">Specificity</th>
+                    <th className="num">Missed True (of 141)</th>
+                    <th className="num">Abstained</th>
+                    <th className="num">Verdicts Flipped</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {origAssessments.map((oa) => {
-                    const ma = modAssessments.find((x) => x.channel_name === oa.channel_name);
+                  {scenarios.map((s) => {
+                    const active = s.mode === selectedMode;
+                    const isFailure = s.mode === "ecg_gaussian_noise_30s";
                     return (
-                      <tr key={oa.channel_name}>
-                        <td className="mono">{oa.channel_name}</td>
-                        <td className="num mono">
-                          {fmtNum(oa.sqi_10s, 2)} · {oa.rate_10s_bpm !== null ? `${oa.rate_10s_bpm.toFixed(0)}` : "—"}
+                      <tr
+                        key={s.mode}
+                        onClick={() => setSelectedMode(s.mode)}
+                        className={`${active ? "ch-row-active" : ""} ${isFailure ? "ch-row-fail" : ""}`}
+                        style={{ cursor: "pointer" }}
+                      >
+                        <td>{s.title}</td>
+                        <td className="num">{fmtPct(s.sensitivity)}</td>
+                        <td className="num">{fmtPct(s.specificity)}</td>
+                        <td className="num">{s.fn}</td>
+                        <td className="num">
+                          {s.abstentions} ({fmtPct(s.abstention_rate)})
                         </td>
-                        <td className="num mono">
-                          {ma ? `${fmtNum(ma.sqi_10s, 2)} · ${ma.rate_10s_bpm !== null ? `${ma.rate_10s_bpm.toFixed(0)}` : "Dropped"}` : "Dropped"}
-                        </td>
+                        <td className="num">{s.decisions_changed_vs_clean}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
-            </section>
-
-            <section className="ch-panel ch-panel-warning">
-              <h2 className="ch-panel-title" style={{ color: "#fbbf24" }}>
-                Why Severe ECG Noise Breaks Frozen v1.2.0
-              </h2>
-              <p className="ch-explain">
-                In frozen <code>corcue/policy.py</code>, every abstention rule gates on{" "}
-                <code>usable_puls_10 == 0</code>. Under <code>0.35 mV</code> ECG noise, electrical leads collapse (
-                {safetyAudit ? `median SQI ${safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_ecg_sqi_10s.toFixed(3)}` : "SQI < 0.35"}),
-                yet intact peripheral pulse (<code>SQI ~0.99</code>) suppresses the abstention gate across{" "}
-                <strong>
-                  {safetyAudit
-                    ? `${safetyAudit.holdout_noisy_ecg_failure_mechanism.fns_with_clean_pulsatile_masking_ecg}/${safetyAudit.holdout_noisy_ecg_failure_mechanism.total_noisy_holdout_fns}`
-                    : "26/26"}
-                </strong>{" "}
-                noisy-ECG holdout false negatives.
-              </p>
-              <p className="ch-explain">
-                <strong>Clinical Reason &amp; Mitigation Trade-off:</strong> Pulsatile waves never rule out compensated VT,
-                2:1 pulse deficit, or motion artifact. Switching to <strong>Experimental v1.3.0-exp</strong> (Dev-designed only;{" "}
-                <em>post-hoc exploratory on Holdout</em>) abstains when ECG falls below a bilateral quality floor:
-                Dev noisy sensitivity <code>91.50% &rarr; 99.35%</code> (FNs <code>13 &rarr; 1</code>) at <code>233/375 (62.1%)</code>{" "}
-                abstentions; exploratory Holdout <code>81.56% &rarr; 91.49%</code> (FNs <code>26 &rarr; 12</code>) at{" "}
-                <code>220/375 (58.7%)</code> abstentions and lower clean specificity (<code>50.43% &rarr; 41.03%</code>).
-              </p>
-            </section>
-
-            <section className="ch-panel">
-              <h2 className="ch-panel-title">Model Rationale &amp; Warnings</h2>
-              <ul className="ch-rationale-list">
-                {modRationale.map((line, i) => (
-                  <li key={i}>{line}</li>
-                ))}
-              </ul>
-              {topFeatures.length > 0 && (
-                <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid var(--ws-border)" }}>
-                  <div className="ch-subhead" style={{ marginTop: 0 }}>
-                    Frozen RF Global Split Importances (Gini &mdash; Not Causal)
-                  </div>
-                  <div className="ch-metrics-diff">
-                    {topFeatures.map((tf) => (
-                      <div key={tf.feature} className="ch-diff-row" style={{ fontSize: 11 }}>
-                        <span className="mono">{tf.feature}</span>
-                        <span className="mono">{(tf.gini_importance * 100).toFixed(1)}%</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap" }}>
-                <a
-                  href="/data/SCIENTIFIC_INTEGRITY_REPORT.md"
-                  download="CORCUE_SCIENTIFIC_INTEGRITY_REPORT.md"
-                  className="btn-control"
-                  style={{ textDecoration: "none", fontSize: 11 }}
-                >
-                  Download Research Report (.md)
-                </a>
-                <a
-                  href="/data/statistical_supplement.json"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-control"
-                  style={{ textDecoration: "none", fontSize: 11 }}
-                >
-                  Statistical Supplement (.json)
-                </a>
-              </div>
-            </section>
-          </aside>
-        </div>
+            </div>
+          </section>
+        </>
       )}
     </div>
   );

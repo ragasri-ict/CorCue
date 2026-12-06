@@ -147,7 +147,7 @@ export function EvidenceComparisonCanvas({
     const spanSec = Math.max(viewEndSec - viewStartSec, 0.1);
     const secToX = (s: number) => ((s - viewStartSec) / spanSec) * W;
 
-    ctx.fillStyle = "#080c10";
+    ctx.fillStyle = "#0b1626";
     ctx.fillRect(0, 0, W, H);
 
     const ecgTop = 24;

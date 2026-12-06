@@ -3,65 +3,80 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-  /* Dark Clinical Workspace Palette */
-  --ws-bg: #090d12;
-  --ws-panel: #0f151d;
-  --ws-surface: #151d28;
-  --ws-surface-hover: #1a2432;
-  --ws-canvas: #080c10;
-  --ws-grid-minor: rgba(148, 163, 184, 0.06);
-  --ws-grid-major: rgba(148, 163, 184, 0.14);
-  --ws-border: #1a2330;
-  --ws-border-strong: #2c3b4f;
+  /* Unified Clinical Research Surface Palette (Warm White · Clinical Navy · Clinical Teal) */
+  --ws-bg: #f6f7f9;
+  --ws-panel: #ffffff;
+  --ws-surface: #f1f5f9;
+  --ws-surface-hover: #e2e8f0;
+  --ws-canvas: #0b1626;
+  --ws-grid-minor: rgba(226, 232, 240, 0.08);
+  --ws-grid-major: rgba(226, 232, 240, 0.16);
+  --ws-border: #dce3ec;
+  --ws-border-strong: #cbd5e1;
 
-  --ws-text: #eef3f8;
-  --ws-text-secondary: #b2bfce;
-  --ws-text-muted: #7f91a6;
+  --ws-text: #0f172a;
+  --ws-text-secondary: #475569;
+  --ws-text-muted: #64748b;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
 
-  /* Clinical Telemetry Trace Colors */
+  /* Semantic Clinical Accents */
+  --navy-950: #0b1626;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --teal-100: #ccfbf1;
+  --teal-50: #f0fdfa;
+
+  /* Functional Telemetry Trace Colors (Inside Deep Navy Monitor Canvas — Unchanged Semantics) */
   --trace-ecg-1: #2ee59d;
   --trace-ecg-2: #76d7b0;
   --trace-pleth: #38bdf8;
-  --trace-abp: #f87171;
+  --trace-abp: #fb7185;
   --trace-resp: #94a3b8;
   --trace-alarm: #ef4444;
-  --trace-onset: rgba(245, 158, 11, 0.10);
-  --trace-onset-line: rgba(245, 158, 11, 0.45);
+  --trace-onset: rgba(245, 158, 11, 0.14);
+  --trace-onset-line: rgba(245, 158, 11, 0.52);
 
-  /* Semantic Verification States */
-  --state-corroborating-fg: #34d399;
-  --state-corroborating-bg: rgba(16, 185, 129, 0.11);
-  --state-corroborating-border: rgba(16, 185, 129, 0.38);
+  /* Accessible Semantic Verification States */
+  --state-corroborating-fg: #065f46;
+  --state-corroborating-bg: #ecfdf5;
+  --state-corroborating-border: #86efac;
 
-  --state-discordant-fg: #fbbf24;
-  --state-discordant-bg: rgba(245, 158, 11, 0.11);
-  --state-discordant-border: rgba(245, 158, 11, 0.42);
+  --state-discordant-fg: #92400e;
+  --state-discordant-bg: #fffbeb;
+  --state-discordant-border: #fcd34d;
 
-  --state-insufficient-fg: #cbd5e1;
-  --state-insufficient-bg: rgba(148, 163, 184, 0.12);
-  --state-insufficient-border: rgba(148, 163, 184, 0.32);
+  --state-insufficient-fg: #334155;
+  --state-insufficient-bg: #f1f5f9;
+  --state-insufficient-border: #cbd5e1;
 
-  --accent-primary: #c1273e;
+  /* Locked CorCue Brand Identity */
   --brand-maroon: #780c1d;
-  --brand-maroon-dark: #c1273e;
+  --brand-maroon-soft: #fdf2f4;
+  --brand-maroon-border: #f3c6ce;
+  --brand-maroon-dark: #9f1239;
   --brand-black: #1d1b1b;
-  --danger-muted: #f87171;
+  --accent-primary: #0f766e;
+  --danger-muted: #b91c1c;
 
-  /* Light Editorial Evidence Lab Palette */
-  --lab-bg: #f6f4ef;
+  /* Editorial Evidence Lab Palette (Aligned Warm Clinical Paper) */
+  --lab-bg: #f8f7f4;
   --lab-surface: #ffffff;
-  --lab-surface-subtle: #efece4;
-  --lab-ink: #151921;
-  --lab-ink-secondary: #475261;
-  --lab-ink-muted: #6e7785;
-  --lab-rule: #dad6cb;
-  --lab-rule-strong: #1d1b1b;
+  --lab-surface-subtle: #f1efe9;
+  --lab-ink: #0f172a;
+  --lab-ink-secondary: #475569;
+  --lab-ink-muted: #64748b;
+  --lab-rule: #dde2ea;
+  --lab-rule-strong: #0f172a;
   --lab-accent: #780c1d;
-  --lab-warn-bg: #fef7e6;
-  --lab-warn-border: #d99b26;
-  --lab-warn-fg: #7a4f01;
+  --lab-teal: #0f766e;
+  --lab-warn-bg: #fffbeb;
+  --lab-warn-border: #f59e0b;
+  --lab-warn-fg: #92400e;
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
 }

@@ -42,11 +42,21 @@ def run_qa(out_dir: Path, stage: str) -> int:
             "() => { const img = document.querySelector('.brand-mark img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
         )
         # Walk steps 1 -> 2 -> 3 -> 4 via "Next Step" button in <60s tour
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_step1_1440x900.png"))
         for _ in range(3):
-            page.locator(".guided-60s-head button").click()
+            page.locator(".guided-60s-head button").first.click()
             page.wait_for_timeout(150)
         checks["functional_tests"]["guided_tour_step4_verdict"] = page.locator(".ch-delta-val").nth(1).inner_text()
         page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_exp_1440x900.png"))
+
+        # Check 1280x720 laptop viewport too
+        page.set_viewport_size({"width": 1280, "height": 720})
+        page.wait_for_timeout(200)
+        checks["viewports"]["challenge_laptop_1280x720"] = page.evaluate(
+            "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_laptop_1280x720.png"))
+        page.set_viewport_size({"width": 1440, "height": 900})
 
         # Reset to Step 3 (ECG-Noise failure on v133l) and verify Live Runtime CPU Inference button
         page.locator(".guided-step-card", has_text="3. Model Failure").click()
@@ -176,58 +186,44 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.wait_for_timeout(250)
         checks["functional_tests"]["keyboard_next_record"] = page.locator(".case-id-large").inner_text()
 
-        # 6. Evidence Lab checks & navigation from Failure Atlas back to Workspace
+        # 6. Evidence Lab checks across all 5 progressive tabs & navigation back to Workspace
         page.locator(".mode-tab", has_text="Evidence Lab").click()
         page.wait_for_selector(".lab-title", timeout=10000)
         page.wait_for_timeout(400)
         checks["functional_tests"]["light_logo_loaded"] = page.evaluate(
-            "() => { const img = document.querySelector('.lab-masthead img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
+            "() => { const img = document.querySelector('.brand-mark img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
+        )
+        checks["functional_tests"]["stat_supp_rendered"] = (
+            page.locator("#sec-stats", has_text="+24.82 pp").count() > 0
         )
         page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_top.png"))
 
-        stats_heading = page.locator("#sec-stats .lab-card-title")
-        if stats_heading.count() > 0:
-            stats_heading.first.scroll_into_view_if_needed()
-            page.wait_for_timeout(250)
-            checks["functional_tests"]["stat_supp_rendered"] = (
-                page.locator("#sec-stats", has_text="+24.82 pp").count() > 0
-                and page.locator("#sec-stats", has_text="0.1658").count() > 0
-            )
-            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_stats.png"))
+        page.locator(".lab-tab-btn", has_text="External VTaC").click()
+        page.wait_for_selector("#sec-external", timeout=5000)
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_external.png"))
 
-        external_heading = page.locator(".lab-card-title", has_text="External")
-        if external_heading.count() > 0:
-            external_heading.first.scroll_into_view_if_needed()
-            page.wait_for_timeout(250)
-            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_external.png"))
+        page.locator(".lab-tab-btn", has_text="Calibration").click()
+        page.wait_for_selector("#sec-calibration", timeout=5000)
+        page.wait_for_timeout(200)
+        checks["functional_tests"]["calibration_curve_rendered"] = (
+            page.locator("#sec-calibration", has_text="0.1658").count() > 0
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_stats.png"))
 
-        repro_heading = page.locator("#sec-repro .lab-card-title")
-        if repro_heading.count() > 0:
-            repro_heading.first.scroll_into_view_if_needed()
-            page.wait_for_timeout(250)
-            checks["functional_tests"]["redteam_repro_rendered"] = (
-                page.locator("#sec-repro", has_text="36 real records").count() > 0
-                and page.locator("#sec-repro", has_text="375/375 identical").count() > 0
-            )
-            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_repro.png"))
+        page.locator(".lab-tab-btn", has_text="Ablation").click()
+        page.wait_for_selector("#sec-repro", timeout=5000)
+        page.wait_for_timeout(200)
+        checks["functional_tests"]["redteam_repro_rendered"] = (
+            page.locator("#sec-repro", has_text="36 real records").count() > 0
+            and page.locator("#sec-repro", has_text="375/375 identical").count() > 0
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_repro.png"))
 
-        ablation_heading = page.locator(".lab-card-title", has_text="Ablation")
-        if ablation_heading.count() > 0:
-            ablation_heading.first.scroll_into_view_if_needed()
-            page.wait_for_timeout(250)
-            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_ablation.png"))
-
-        failure_heading = page.locator(".lab-card-title", has_text="Failure Atlas")
-        if failure_heading.count() > 0:
-            failure_heading.first.scroll_into_view_if_needed()
-            page.wait_for_timeout(250)
-            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_failure.png"))
-
-        resilience_heading = page.locator(".lab-card-title", has_text="Resilience")
-        if resilience_heading.count() > 0:
-            resilience_heading.first.scroll_into_view_if_needed()
-            page.wait_for_timeout(250)
-            page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_resilience.png"))
+        page.locator(".lab-tab-btn", has_text="Failure Atlas").click()
+        page.wait_for_selector("#sec-atlas", timeout=5000)
+        page.wait_for_timeout(250)
+        page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_failure.png"))
 
         # Mobile Evidence Lab check
         page.set_viewport_size({"width": 390, "height": 844})
@@ -237,9 +233,9 @@ def run_qa(out_dir: Path, stage: str) -> int:
         )
         page.screenshot(path=str(out_dir / f"{stage}_evidence_lab_mobile.png"))
 
-        # Navigate from Failure Atlas button back to Workspace
+        # Navigate from Failure Atlas card back to Workspace
         page.set_viewport_size({"width": 1440, "height": 900})
-        inspect_btn = page.locator(".atlas-case-card button.lab-action-btn", has_text="Inspect waveform")
+        inspect_btn = page.locator(".atlas-case-card button.lab-action-btn")
         if inspect_btn.count() > 0:
             inspect_btn.first.click()
             page.wait_for_selector(".case-id-large", timeout=5000)
