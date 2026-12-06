@@ -10,7 +10,7 @@
 ## Folder Contents
 - `DEVPOST_DRAFT.md` — Full 20-section Devpost written submission
 - `PROJECT_DESCRIPTION.md` — Concise project summary & short pitch
-- `DEMO_SCRIPT.md` — Exact `2:10` word-for-word narration script
+- `DEMO_SCRIPT.md` — Exact `1:45` (`105s`) word-for-word narration script
 - `SCREEN_RECORDING_PLAN.md` — Timestamped storyboard & backup plan
 - `CORCUE_SUBTITLES.srt` — Timecoded `.srt` captions
 - `FOUNDER_DEFENSE.md` — 1-page morning revision sheet + 30 judge Q&As

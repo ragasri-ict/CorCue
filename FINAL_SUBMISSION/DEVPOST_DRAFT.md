@@ -4,14 +4,22 @@
 **Tagline:** Beyond the beep. — Critical Care Alarm Intelligence (Vendor-neutral secondary physiological evidence verification for ICU arrhythmia alarms, without ever suppressing bedside alerts.)
 
 **Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly on the **60-Second Flagship Challenge CorCue Experience**, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `46`-case static fallback.)*
+**Public GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>`
+**Demonstration Video (`~1:45`):** `<ADD_RECORDED_VIDEO_URL>`
 **Downloadable Auto-Generated Scientific Report:** [`reports/SCIENTIFIC_INTEGRITY_REPORT.md`](file:///c:/Users/Lenovo/Projects/CorCue/reports/SCIENTIFIC_INTEGRITY_REPORT.md)
 
-> **Research & Safety Mandate:** CorCue is a retrospectively evaluated research prototype, **not** a clinically validated or FDA-cleared medical device. It **never** suppresses, mutes, dismisses, or delays bedside ICU alarms, and signal discordance never establishes that a true crisis is absent.
+> **Research & Safety Mandate:** CorCue is a retrospectively evaluated research prototype, **not** a clinically validated or FDA-cleared medical device. It **never** suppresses, mutes, dismisses, or delays bedside ICU alarms, signal discordance never establishes that a true crisis is absent, and zero clinical efficacy, prospective safety, or clinician time savings are claimed.
 
 ---
 
-## 1. Problem & Intended Users
+## 1. Problem, Inspiration & Intended Users
+### Problem
 Critical care monitors generate **`150` to over `700` alarms per bed per day**, with published Joint Commission Sentinel Event Alert #50 and ECRI reviews reporting **`72%` to `99%`** (`85%–99%`) false or non-actionable alerts—driving alarm fatigue and missed true crises (`NPSG.06.01.01`). Yet automatically suppressing alarms for life-threatening rhythms (`Asystole`, `Bradycardia`, `Tachycardia`, `Ventricular_Tachycardia`, `Ventricular_Flutter_Fib`) is unsafe.
+
+### Inspiration
+Most false arrhythmia alarms occur when electrical ECG leads suffer motion, lead detachment, or baseline noise while an independent mechanical sensor (`ABP` arterial pressure or `PLETH` oximetry) records a calm, regular pulse—or conversely, when real arrhythmias trigger coupled hemodynamic collapse. Rather than trusting opaque black-box silencing, we asked whether a transparent **non-suppressing secondary evidence layer** could verify physiological coupling before the alarm, prove failure boundaries honestly (including where clean pulse masks corrupted ECG), and reproduce end-to-end on ordinary CPU hardware.
+
+### Intended Users
 
 - **Immediate Intended Users (Research / Audit Wedge):** Hospital biomedical & clinical engineering telemetry audit teams, ICU alarm-safety committees, and medical-AI validation researchers reviewing triggered alarms retrospectively or in non-interventional shadow audits.
 - **Clinician Role:** Displays secondary ECG-vs-mechanical (`ABP`, `PLETH`) context alongside active monitor alerts as an inspectable **Evidence Passport**, never replacing bedside judgment.
