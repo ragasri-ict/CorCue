@@ -12,10 +12,10 @@ interface WaveformViewerProps {
 type ViewMode = "strips" | "comparison";
 
 function getChannelColor(ch: WaveformChannel, ecgIdx: number): string {
-  if (ch.role === "PLETH") return "#7F56D9";
+  if (ch.role === "PLETH") return "#8867A9";
   if (ch.role === "ABP") return "#087F8C";
-  if (ch.role === "RESP") return "#667085";
-  return ecgIdx === 0 ? "#155EEF" : "#087F8C";
+  if (ch.role === "RESP") return "#64748B";
+  return ecgIdx === 0 ? "#155EEF" : "#176B67";
 }
 
 export function WaveformViewer({ caseData, activeResponse, loading }: WaveformViewerProps) {

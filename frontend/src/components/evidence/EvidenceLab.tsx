@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import type { BaselineMetricsBlock, EvidenceLabData, ResilienceShowcaseCase } from "../../types/contract";
 import { ResilienceSignalCanvas } from "./ResilienceSignalCanvas";
 
+export type LabTab = "holdout" | "external" | "calibration" | "failures" | "repro";
+
 interface EvidenceLabProps {
   data: EvidenceLabData | null;
   loading: boolean;
+  initialTab?: LabTab;
   onInspectCase: (recordId: string) => void;
   onOpenChallenge?: () => void;
 }
-
-type LabTab = "holdout" | "external" | "calibration" | "failures" | "repro";
 
 function pct(v: number): string {
   return `${(v * 100).toFixed(1)}%`;
@@ -50,7 +51,7 @@ function ConfusionMatrixBox({ title, trueLabel, falseLabel, m }: { title: string
           <div className="cm-val">{m.fp}</div>
           <div className="cm-sub">FP (Unflagged False)</div>
         </div>
-        <div className="cm-cell" style={{ background: "var(--state-corrob-bg)" }}>
+        <div className="cm-cell" style={{ background: "var(--teal-tint)" }}>
           <div className="cm-val">{m.tn}</div>
           <div className="cm-sub">TN (Flagged Discordant)</div>
         </div>
@@ -338,8 +339,12 @@ function fmtExactP(p: number): string {
   return p < 0.0001 ? "< 0.0001" : p.toFixed(4);
 }
 
-export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: EvidenceLabProps) {
-  const [activeTab, setActiveTab] = useState<LabTab>("holdout");
+export function EvidenceLab({ data, loading, initialTab = "holdout", onInspectCase, onOpenChallenge }: EvidenceLabProps) {
+  const [activeTab, setActiveTab] = useState<LabTab>(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
   const [resilienceCases, setResilienceCases] = useState<Record<string, ResilienceShowcaseCase> | null>(null);
   const [statSupp, setStatSupp] = useState<StatisticalSupplementData | null>(null);
   const [redteamData, setRedteamData] = useState<RedteamVerificationData | null>(null);

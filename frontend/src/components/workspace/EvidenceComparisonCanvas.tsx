@@ -260,7 +260,7 @@ export function EvidenceComparisonCanvas({
       pulsCh,
       pulsTop,
       pulsBot,
-      pulsCh?.role === "ABP" ? "#087F8C" : "#7F56D9",
+      pulsCh?.role === "ABP" ? "#087F8C" : "#8867A9",
       pulsCh ? `Mechanical · ${pulsCh.name} (${pulsCh.unit}) · p02–p98 normalized` : "Mechanical · Unavailable"
     );
 

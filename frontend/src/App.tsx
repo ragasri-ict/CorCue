@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { CaseDetail, CaseIndexItem, EvidenceLabData, ModelId, VerificationResponse } from "./types/contract";
 import { CorcueLogo } from "./components/ui/CorcueLogo";
-import { SafetyBanner } from "./components/ui/SafetyBanner";
 import { CaseQueue } from "./components/workspace/CaseQueue";
 import { WaveformViewer } from "./components/workspace/WaveformViewer";
 import { EvidenceInspector } from "./components/workspace/EvidenceInspector";
 import { EvidencePassportModal, type ChallengeAuditMeta } from "./components/workspace/EvidencePassportModal";
 import { CustomUploadModal } from "./components/workspace/CustomUploadModal";
-import { EvidenceLab } from "./components/evidence/EvidenceLab";
+import { EvidenceLab, type LabTab } from "./components/evidence/EvidenceLab";
 import { ChallengeCorcueView } from "./components/challenge/ChallengeCorcueView";
 
-type ActiveTab = "workspace" | "challenge" | "evidence";
+type ActiveTab = "challenge" | "workspace" | "evidence" | "methodology";
 const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 export interface BackendHealth {
@@ -25,6 +24,7 @@ export interface BackendHealth {
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("challenge");
+  const [labInitialTab, setLabInitialTab] = useState<LabTab>("holdout");
   const [cases, setCases] = useState<CaseIndexItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [caseData, setCaseData] = useState<CaseDetail | null>(null);
@@ -54,6 +54,19 @@ export function App() {
   const [challengePassportAudit, setChallengePassportAudit] = useState<ChallengeAuditMeta | null>(null);
   const [showUpload, setShowUpload] = useState<boolean>(false);
   const [uploadBanner, setUploadBanner] = useState<string | null>(null);
+
+  // Header context metadata synced from active view
+  const [demoEpisodeContext, setDemoEpisodeContext] = useState<{
+    recordId: string;
+    alarmType: string;
+    stage: number;
+    liveMode: boolean;
+  }>({
+    recordId: "v579l",
+    alarmType: "Ventricular Tachycardia",
+    stage: 1,
+    liveMode: false,
+  });
 
   const selectedIdRef = useRef<string | null>(null);
   const liveAbortRef = useRef<AbortController | null>(null);
@@ -116,11 +129,9 @@ export function App() {
       .catch(() => setCases([]));
   }, []);
 
-  // Async-safe case loading with AbortController + stale record clearance
   useEffect(() => {
     selectedIdRef.current = selectedId;
 
-    // Abort any in-flight live FastAPI verification from previous record
     if (liveAbortRef.current) {
       liveAbortRef.current.abort();
       liveAbortRef.current = null;
@@ -195,7 +206,6 @@ export function App() {
   const activeResponse: VerificationResponse | null =
     liveResponse && caseData && liveResponse.record_id === caseData.record_id ? liveResponse : cachedResponse;
 
-  // Full 300s (75,000-sample) recorded-case verification with AbortController & record_id validation
   const handleVerifyLive = async () => {
     if (!caseData) return;
     const requestedId = caseData.record_id;
@@ -220,7 +230,7 @@ export function App() {
           const errJson = await resp.json();
           if (errJson?.detail) detail = String(errJson.detail);
         } catch {
-          // ignore parse error
+          // ignore
         }
         throw new Error(detail);
       }
@@ -264,112 +274,233 @@ export function App() {
     setShowPassport(true);
   };
 
+  const openSection = (tab: ActiveTab) => {
+    if (tab === "methodology") {
+      setLabInitialTab("repro");
+      setActiveTab("methodology");
+    } else if (tab === "evidence") {
+      setLabInitialTab("holdout");
+      setActiveTab("evidence");
+    } else {
+      setActiveTab(tab);
+    }
+  };
+
+  const workspaceTitle =
+    activeTab === "challenge"
+      ? "Guided Clinical Demo"
+      : activeTab === "workspace"
+        ? "Investigation Workspace"
+        : activeTab === "methodology"
+          ? "Methodology & Reproducibility"
+          : "Evidence Lab";
+
+  const activeEpisodeLabel =
+    activeTab === "challenge"
+      ? `${demoEpisodeContext.recordId} · ${demoEpisodeContext.alarmType} · Stage ${demoEpisodeContext.stage} of 4`
+      : activeTab === "workspace" && caseData
+        ? `${caseData.record_id} · ${caseData.alarm_type.replace(/_/g, " ")} · 250 Hz`
+        : "PhysioNet 2015 Holdout (n=375) · VTaC v1.1 (n=482)";
+
+  const isLiveWorkspace = liveResponse !== null && caseData !== null && liveResponse.record_id === caseData.record_id;
+  const runtimeStatusLabel =
+    activeTab === "challenge"
+      ? demoEpisodeContext.liveMode
+        ? "Live CPU Calculation (Recorded)"
+        : backendHealth.online && backendHealth.recordedCaseAvailable
+          ? "Precomputed Replay · Live CPU Ready"
+          : "Precomputed Replay (Static)"
+      : isLiveWorkspace
+        ? "Live CPU Calculation (300s)"
+        : backendHealth.online && backendHealth.recordedCaseAvailable
+          ? "Precomputed Replay · API Ready"
+          : "Precomputed Replay";
+
   return (
-    <div className="app-shell">
-      <header className="top-bar">
-        <div className="brand-group">
-          <CorcueLogo variant="light" height={28} />
-          <span className="brand-subtitle">Beyond the beep.</span>
+    <div className="app-shell clinic-layout">
+      {/* Compact Clinical Left Navigation Sidebar (196px desktop / collapsed bar on mobile) */}
+      <aside className="clinic-sidebar" aria-label="Primary application navigation">
+        <div className="sidebar-brand">
+          <div className="brand-mark">
+            <CorcueLogo variant="light" height={28} />
+          </div>
+          <div className="sidebar-brand-tag">Secondary Alarm Review</div>
         </div>
 
-        <nav className="mode-tabs" aria-label="Primary sections">
+        <nav className="sidebar-nav" role="navigation" aria-label="Clinical workspaces">
           <button
             type="button"
-            className={`mode-tab ${activeTab === "challenge" ? "active" : ""}`}
-            onClick={() => setActiveTab("challenge")}
+            className={`mode-tab sidebar-nav-btn ${activeTab === "challenge" ? "active" : ""}`}
+            onClick={() => openSection("challenge")}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
             <span>Guided Demo</span>
           </button>
+
           <button
             type="button"
-            className={`mode-tab ${activeTab === "workspace" ? "active" : ""}`}
-            onClick={() => setActiveTab("workspace")}
+            className={`mode-tab sidebar-nav-btn ${activeTab === "workspace" ? "active" : ""}`}
+            onClick={() => openSection("workspace")}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="16" rx="2" />
               <line x1="9" y1="4" x2="9" y2="20" />
             </svg>
             <span>Investigation Workspace</span>
           </button>
+
           <button
             type="button"
-            className={`mode-tab ${activeTab === "evidence" ? "active" : ""}`}
-            onClick={() => setActiveTab("evidence")}
+            className={`mode-tab sidebar-nav-btn ${activeTab === "evidence" ? "active" : ""}`}
+            onClick={() => openSection("evidence")}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="18" y1="20" x2="18" y2="10" />
               <line x1="12" y1="20" x2="12" y2="4" />
               <line x1="6" y1="20" x2="6" y2="14" />
             </svg>
             <span>Evidence Lab</span>
           </button>
+
+          <button
+            type="button"
+            className={`mode-tab sidebar-nav-btn ${activeTab === "methodology" ? "active" : ""}`}
+            onClick={() => openSection("methodology")}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+            <span>Methodology</span>
+          </button>
         </nav>
 
-        <div className="top-meta-group">
-          <span className="prototype-pill">Research Prototype &middot; Not Clinically Validated</span>
-        </div>
-      </header>
+        <div className="sidebar-section-sep" />
 
-      <SafetyBanner />
+        <div className="sidebar-tools">
+          <div className="sidebar-tools-label">Audit Utilities</div>
+          <button
+            type="button"
+            className="sidebar-util-btn"
+            disabled={!caseData || !activeResponse}
+            onClick={() => {
+              setChallengePassportAudit(null);
+              setShowPassport(true);
+            }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Export Audit Passport</span>
+          </button>
 
-      {activeTab === "workspace" ? (
-        <div className="workspace-grid">
-          <CaseQueue
-            cases={cases}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            alarmFilter={alarmFilter}
-            onAlarmFilterChange={setAlarmFilter}
-            statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
-            modelId={effectiveModelId}
-            onOpenUpload={() => setShowUpload(true)}
-          />
-          <WaveformViewer caseData={caseData} activeResponse={activeResponse} loading={loadingCase} />
-          <EvidenceInspector
-            caseData={caseData}
-            activeResponse={activeResponse}
-            modelId={effectiveModelId}
-            onModelChange={(m) => {
-              setLiveResponse(null);
-              setLiveError(null);
-              setModelId(m);
-            }}
-            liveMode={liveResponse !== null && caseData !== null && liveResponse.record_id === caseData.record_id}
-            liveLoading={liveLoading}
-            liveError={liveError}
-            backendHealth={backendHealth}
-            onVerifyLive={handleVerifyLive}
-            onUseCached={() => {
-              setLiveResponse(null);
-              setLiveError(null);
-              setUploadBanner(null);
-            }}
-            onOpenPassport={() => setShowPassport(true)}
-          />
+          <button type="button" className="sidebar-util-btn" onClick={() => setShowUpload(true)}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Inspect Local JSON</span>
+          </button>
         </div>
-      ) : activeTab === "challenge" ? (
-        <ChallengeCorcueView
-          labData={labData}
-          apiOnline={backendHealth.online && backendHealth.recordedCaseAvailable}
-          apiBaseUrl={API_BASE_URL}
-          onJumpToWorkspace={handleInspectCaseFromLab}
-          onJumpToEvidenceLab={() => setActiveTab("evidence")}
-          onExportChallengePassport={handleExportChallengePassport}
-        />
-      ) : (
-        <EvidenceLab
-          data={labData}
-          loading={loadingLab}
-          onInspectCase={handleInspectCaseFromLab}
-          onOpenChallenge={() => setActiveTab("challenge")}
-        />
-      )}
+
+        <div className="sidebar-disclosure" role="note">
+          <strong>Research Prototype</strong>
+          <p>
+            Not clinically validated. Never suppresses, mutes, or overrides bedside alarms. Retrospective pre-alarm
+            signals only (&le;300.0s).
+          </p>
+        </div>
+      </aside>
+
+      {/* Main Clinical Content Pane */}
+      <div className="clinic-main">
+        {/* Slim Contextual Header (58px) */}
+        <header className="clinic-header">
+          <div className="clinic-header-left">
+            <h1 className="clinic-header-title">{workspaceTitle}</h1>
+            <span className="clinic-header-context">{activeEpisodeLabel}</span>
+          </div>
+
+          <div className="clinic-header-right">
+            <span className="header-runtime-pill">{runtimeStatusLabel}</span>
+            <span className="header-safety-pill" title="Signal discordance never establishes that an alarm is false">
+              Alarms remain active
+            </span>
+            {activeTab !== "challenge" && (
+              <button type="button" className="header-demo-btn" onClick={() => openSection("challenge")}>
+                4-Stage Demo
+              </button>
+            )}
+          </div>
+        </header>
+
+        <div className="clinic-body">
+          {activeTab === "workspace" ? (
+            <div className="workspace-grid">
+              <CaseQueue
+                cases={cases}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                alarmFilter={alarmFilter}
+                onAlarmFilterChange={setAlarmFilter}
+                statusFilter={statusFilter}
+                onStatusFilterChange={setStatusFilter}
+                modelId={effectiveModelId}
+                onOpenUpload={() => setShowUpload(true)}
+              />
+              <WaveformViewer caseData={caseData} activeResponse={activeResponse} loading={loadingCase} />
+              <EvidenceInspector
+                caseData={caseData}
+                activeResponse={activeResponse}
+                modelId={effectiveModelId}
+                onModelChange={(m) => {
+                  setLiveResponse(null);
+                  setLiveError(null);
+                  setModelId(m);
+                }}
+                liveMode={isLiveWorkspace}
+                liveLoading={liveLoading}
+                liveError={liveError}
+                backendHealth={backendHealth}
+                onVerifyLive={handleVerifyLive}
+                onUseCached={() => {
+                  setLiveResponse(null);
+                  setLiveError(null);
+                  setUploadBanner(null);
+                }}
+                onOpenPassport={() => setShowPassport(true)}
+              />
+            </div>
+          ) : activeTab === "challenge" ? (
+            <ChallengeCorcueView
+              labData={labData}
+              apiOnline={backendHealth.online && backendHealth.recordedCaseAvailable}
+              apiBaseUrl={API_BASE_URL}
+              onContextChange={setDemoEpisodeContext}
+              onJumpToWorkspace={handleInspectCaseFromLab}
+              onJumpToEvidenceLab={() => openSection("evidence")}
+              onExportChallengePassport={handleExportChallengePassport}
+            />
+          ) : (
+            <EvidenceLab
+              data={labData}
+              loading={loadingLab}
+              initialTab={labInitialTab}
+              onInspectCase={handleInspectCaseFromLab}
+              onOpenChallenge={() => openSection("challenge")}
+            />
+          )}
+        </div>
+      </div>
 
       {uploadBanner && (
         <div className="upload-toast no-print">
@@ -384,7 +515,7 @@ export function App() {
         <EvidencePassportModal
           caseData={caseData}
           response={activeResponse}
-          liveMode={liveResponse !== null && liveResponse.record_id === caseData.record_id}
+          liveMode={isLiveWorkspace}
           challengeAudit={challengePassportAudit}
           onClose={() => {
             setShowPassport(false);
@@ -401,6 +532,7 @@ export function App() {
           maxBodyBytes={backendHealth.maxVerifyAlarmBodyBytes}
           onResult={(resp, fname) => {
             setLiveResponse(resp);
+            setActiveTab("workspace");
             setUploadBanner(`Verified custom de-identified file '${fname}' via live 300s FastAPI -> ${resp.status}`);
           }}
           onClose={() => setShowUpload(false)}

@@ -65,10 +65,10 @@ def run_qa(out_dir: Path, stage: str) -> int:
         page.set_viewport_size({"width": 1440, "height": 900})
 
         # Reset to Step 3 (ECG-Noise failure on v133l) and verify Live Runtime CPU Inference button
-        page.locator(".guided-step-card", has_text="3. Model Failure").click()
+        page.locator(".guided-step-card", has_text="3. Severe ECG noise").click()
         page.wait_for_timeout(200)
         page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_1440x900.png"))
-        live_ch_btn = page.locator("button", has_text="Run Live Runtime CPU Inference")
+        live_ch_btn = page.locator("button", has_text="Run Live CPU")
         if live_ch_btn.count() > 0 and not live_ch_btn.first.is_disabled():
             live_ch_btn.first.click()
             page.wait_for_selector(".prov-live", timeout=15000)
