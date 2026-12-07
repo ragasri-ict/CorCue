@@ -692,7 +692,7 @@ export function ChallengeCorcueView({
 
                 {/* Compact Signature Research Visualization */}
                 <svg
-                  viewBox="0 0 360 156"
+                  viewBox="0 0 380 166"
                   style={{ width: "100%", height: "auto", background: "#FFFFFF", border: "1px solid var(--ws-border)", borderRadius: 8, marginBottom: 10 }}
                   role="img"
                   aria-label="Holdout sensitivity collapse under 0.35 mV ECG noise and experimental bilateral mitigation"
@@ -705,9 +705,9 @@ export function ChallengeCorcueView({
                   <text x="10" y="34" fontSize="11" fontWeight="500" fill="#142B3C">
                     Holdout Clean (Frozen v1.2.0, n=375)
                   </text>
-                  <rect x="10" y="39" width="230" height="10" rx="3" fill="#EEF2F6" />
-                  <rect x="10" y="39" width="223" height="10" rx="3" fill="#087F8C" />
-                  <text x="246" y="48" fontSize="11" fontWeight="600" fill="#176B67">
+                  <rect x="10" y="39" width="224" height="10" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="39" width="218" height="10" rx="3" fill="#087F8C" />
+                  <text x="242" y="48" fontSize="11" fontWeight="600" fill="#176B67">
                     97.16% (4/141 FN)
                   </text>
 
@@ -715,33 +715,35 @@ export function ChallengeCorcueView({
                   <text x="10" y="64" fontSize="11" fontWeight="600" fill="#97234B">
                     Holdout 0.35 mV ECG Noise (-15.60 pp)
                   </text>
-                  <rect x="10" y="69" width="230" height="10" rx="3" fill="#EEF2F6" />
-                  <rect x="10" y="69" width="187" height="10" rx="3" fill="#97234B" />
-                  <text x="246" y="78" fontSize="11" fontWeight="600" fill="#97234B">
-                    81.56% (26 FN)
+                  <rect x="10" y="69" width="224" height="10" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="69" width="183" height="10" rx="3" fill="#97234B" />
+                  <text x="242" y="78" fontSize="11" fontWeight="600" fill="#97234B">
+                    81.56% (26/141 FN)
                   </text>
 
                   {/* Cohort Separation Boundary */}
-                  <line x1="10" y1="89" x2="350" y2="89" stroke="#CBD5E1" strokeDasharray="3 3" />
+                  <line x1="10" y1="89" x2="370" y2="89" stroke="#CBD5E1" strokeDasharray="3 3" />
                   <text x="10" y="102" fontSize="10.5" fontWeight="600" fill="#64748B">
                     Experimental Bilateral Gate (v1.3.0-exp) — Non-Frozen
                   </text>
 
                   {/* Row 3: Dev Noise Mitigation */}
                   <text x="10" y="118" fontSize="11" fill="#142B3C">
-                    Dev (*s) 0.35 mV: FN 13 &rarr; 1 (62.1% abst.)
+                    Dev (*s) Noise: FN 13 &rarr; 1 (62.1% abst.)
                   </text>
-                  <rect x="10" y="122" width="230" height="8" rx="3" fill="#EEF2F6" />
-                  <rect x="10" y="122" width="228" height="8" rx="3" fill="#155EEF" />
-                  <text x="246" y="130" fontSize="11" fontWeight="600" fill="#142B3C">
+                  <rect x="10" y="122" width="224" height="8" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="122" width="222" height="8" rx="3" fill="#155EEF" />
+                  <text x="242" y="130" fontSize="11" fontWeight="600" fill="#142B3C">
                     99.35% (1/153 FN)
                   </text>
 
                   {/* Row 4: Post-Hoc Exploratory Holdout */}
-                  <text x="10" y="143" fontSize="11" fill="#475569">
-                    Holdout Exploratory (*l): FN 26 &rarr; 12 (58.7% abst.)
+                  <text x="10" y="147" fontSize="11" fill="#475569">
+                    Holdout Exp. (*l): FN 26 &rarr; 12 (58.7%)
                   </text>
-                  <text x="246" y="143" fontSize="11" fontWeight="600" fill="#475569">
+                  <rect x="10" y="151" width="224" height="8" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="151" width="205" height="8" rx="3" fill="#64748B" />
+                  <text x="242" y="159" fontSize="11" fontWeight="600" fill="#475569">
                     91.49% (Spec 29.5%)
                   </text>
                 </svg>
