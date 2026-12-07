@@ -3,7 +3,7 @@
 **Project Name:** CorCue
 **Tagline:** Beyond the beep. — Critical Care Alarm Intelligence (Vendor-neutral secondary physiological evidence verification for ICU arrhythmia alarms, without ever suppressing bedside alerts.)
 
-**Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly on the **60-Second Flagship Challenge CorCue Experience**, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `46`-case static fallback.)*
+**Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly into the **Guided Clinical Demo** application-first workbench, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `46`-case static fallback.)*
 **Public GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>` (Prepared for `https://github.com/ragasri-ict/CorCue`)
 **Demonstration Video (`~1:45`):** `<ADD_RECORDED_VIDEO_URL>`
 **Downloadable Auto-Generated Scientific Report:** [`reports/SCIENTIFIC_INTEGRITY_REPORT.md`](file:///c:/Users/Lenovo/Projects/CorCue/reports/SCIENTIFIC_INTEGRITY_REPORT.md)
@@ -26,14 +26,16 @@ Most false arrhythmia alarms occur when electrical ECG leads suffer motion, lead
 
 ---
 
-## 2. Product Overview & Flagship 60-Second Experience
-Opening directly on **`Challenge CorCue`**, any reviewer can walk end-to-end across a 4-stage **60-Second Guided Tour** (`0–15s` -> `45–60s`):
-1. **Real ICU Recording (`v579l`):** Coupled Ventricular Tachycardia (`ECG 138 bpm` + `ABP 126 bpm`) -> `Corroborating evidence` (`Uncalibrated RF score 0.835`).
-2. **Controlled Sensor Corruption (`v579l`, `all_pulsatile_removed`):** Stripping independent pulse channels triggers deterministic abstention across **`100%`** (`375/375`, `0` FNs).
-3. **Discovered Model Failure (`v133l`, `0.35 mV` ECG noise):** Clean arterial pulse (`SQI 0.94`) masks ruined ECG (`SQI 0.29`) in frozen `corcue/policy.py`, collapsing holdout sensitivity **`97.16% -> 81.56%`** (`26/26` noisy FNs). Clicking **`Run Live Runtime CPU Inference (300s)`** executes full `75,000`-sample Python inference live over HTTPS.
-4. **Experimental Bilateral Mitigation (`v1.3.0-exp`):** Detects unreadable ECG despite clean pulse (`Dev noisy FNs 13 -> 1`, *post-hoc exploratory* Holdout `26 -> 12`), transparently exposing its exact manual-review abstention burden (`233/375 [62.1%]` Dev noisy ECG; `220/375 [58.7%]` exploratory Holdout noisy ECG).
+## 2. How CorCue Differs & 60-Second Guided Experience
+Unlike single-lead ECG classifiers or opaque alarm-suppression tools, CorCue combines: (1) independent electrical (`ECG`) and mechanical (`ABP`, `PLETH`) corroboration on real recorded ICU alarms without ever muting alerts; (2) explicit missingness without imputation and quality-gated abstention; (3) controlled stress experiments exposing policy failure boundaries; (4) Dev-designed bilateral mitigation; and (5) full reproducible evidence artifacts (`Audit Passport` exports, clean-venv scripts, `36`-record zero-leakage proof).
 
-Paired secondary modules expose the **`46`-case Investigation Workspace** (synchronized zoom/pan/crosshair, per-lead `Evidence Comparison`, printable **Evidence Passport** exported from both Workspace & Challenge CorCue, client-guarded `4.5 MB` Vercel / `14 MiB` local de-identified JSON upload) and the **§1–§6 Evidence Lab Monograph** (including paired McNemar stats, `1:1–20:1` FN:FP cost sensitivity, 8-bin uncalibrated RF ECE reliability tables, `36`-record post-alarm leakage invariance, and `375/375` deterministic Dev retraining proof).
+Opening directly into **`Guided Demo`**, any reviewer can inspect real waveforms and step across **Stages 1–4**:
+1. **Real ICU Recording (`v579l`):** Coupled Ventricular Tachycardia (`ECG 138 bpm` + `ABP 126 bpm`) -> `Corroborating evidence` (`Uncalibrated RF score 0.835`).
+2. **Sensor Dropout (`v579l`, `all_pulsatile_removed`):** Stripping independent pulse channels triggers deterministic abstention across **`100%`** (`375/375`, `0` FNs).
+3. **Discovered Failure (`v133l`, `0.35 mV` ECG noise):** Clean arterial pulse (`SQI 0.94`) masks ruined ECG (`SQI 0.29`) in frozen `corcue/policy.py`, collapsing holdout sensitivity **`97.16% -> 81.56%`** (**`26/26`** noisy holdout FNs masked by clean pulse). Clicking **`Run Live CPU (300s)`** executes full `75,000`-sample Python inference live over HTTPS.
+4. **Experimental Bilateral Mitigation (`v1.3.0-exp`):** Detects unreadable ECG despite clean pulse (`Dev noisy FNs 13 -> 1`, *post-hoc exploratory* Holdout `26 -> 12`), transparently exposing its manual-review abstention burden (`233/375 [62.1%]` Dev noisy ECG; `220/375 [58.7%]` exploratory Holdout noisy ECG).
+
+Paired workspace sections provide the **`46`-case Investigation Workspace** (synchronized zoom/pan/crosshair, per-lead `Evidence Comparison`, printable **Audit Passport** exported from both Guided Demo & Workspace, client-guarded `4.5 MB` Vercel / `14 MiB` local de-identified JSON upload), **`Evidence Lab`** (paired McNemar tests, `1:1–20:1` FN:FP cost sensitivity, 8-bin uncalibrated RF ECE reliability tables), and **`Methodology`** (`36`-record post-alarm leakage invariance & `375/375` deterministic Dev retraining proof).
 
 ---
 

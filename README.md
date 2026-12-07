@@ -1,13 +1,38 @@
-<p align="center">
-  <img src="branding/corcue-logo-dark.png" alt="CorCue — Beyond the beep." height="64" />
-</p>
-
 # CorCue — Beyond the beep.
-### Vendor-Neutral Secondary Evidence Verification for Critical ICU Arrhythmia Alarms
+### Vendor-Neutral Secondary Evidence Verification & Failure Analysis for Critical ICU Arrhythmia Alarms
 
-> **Safety & Status Notice:** CorCue is an experimental research prototype — **NOT a clinically validated medical device**. CorCue **never suppresses, dismisses, mutes, or overrides bedside ICU alarms**. Signal discordance never establishes that a true physiological crisis is absent.
+**Live Clinical Application & Serverless CPU Runtime:** https://corcue-icu.vercel.app
+
+> **Safety & Status Notice:** CorCue is an experimental research prototype — **NOT a clinically validated medical device**. CorCue **never suppresses, dismisses, mutes, or overrides bedside ICU alarms**. Signal discordance never establishes that a true physiological crisis is absent, and uncalibrated Random Forest operating scores (`tau = 0.3736`) are not clinical probabilities.
 
 ---
+
+## Executive Research Summary
+
+- **Research Question:** Can quality-gated pairing of electrical ECG and independent mechanical pulse waveforms (`ABP`, `PLETH`) flag false ICU arrhythmia alarms retrospectively—and where does multi-sensor fusion silently fail when one modality corrupts?
+- **Clinical Motivation:** Bedside ICU monitors trigger high volumes of false or non-actionable critical arrhythmia alarms, yet suppressing alarms risks fatal missed events across `Asystole`, `Bradycardia`, `Tachycardia`, `Ventricular Tachycardia`, and `Ventricular Flutter/Fibrillation`.
+- **Methodology:** Strictly pre-alarm signal extraction (`[0, 300.0)s` @ `250.0 Hz`, `74` physiological features + `5` alarm categories, zero post-alarm access and zero missing-channel imputation) feeding a development-trained Random Forest (`corcue-hybrid-rf-v1.2.0`, `tau = 0.3736`) with deterministic quality-abstention gating (`corcue/policy.py`) and Asystole pause overrides into three non-suppressing outputs (`Corroborating evidence`, `Discordant evidence — manual review`, `Insufficient evidence — manual review`).
+- **Key Finding:** On the mutually exclusive locked Challenge 2015 Holdout (`n = 375`: `141` True, `234` False), frozen `v1.2.0` retains **`97.16%`** genuine alarms (`137/141`, `4` missed true events — below our `99%` development target) while flagging **`50.43%`** false alarms (`118/234`; Challenge Score `0.6522`, AUROC `0.9260`, abstention `3.20%` [`12/375`]). Paired comparison beats an adapted `Li & Silva v0.5` sample entry by `+24.82 pp` sensitivity (exact McNemar `p < 1e-6`).
+- **Core Scientific Discovery (ECG Noise Masking Vulnerability):** Controlled `0.35 mV` ECG Gaussian noise exposure (`[270, 300]s`) exposes a structural policy vulnerability: because frozen `corcue/policy.py` abstains only on pulsatile loss (`usable_puls_10 == 0`), intact `ABP`/`PLETH` suppresses abstention while corrupted ECG (`median SQI 0.337`) drops holdout sensitivity **`97.16% -> 81.56%`** (**`26/26`** noisy false negatives masked by clean pulse).
+- **Experimental Mitigation (`v1.3.0-exp`):** Adding bilateral ECG + pulse quality checks on Development (`v1.3.0-exp`) reduces noisy ECG misses on Development (`13 -> 1`) and *post-hoc exploratory* Holdout (`26 -> 12`), transparently exposing a **`58.67%`** (`220/375`) noisy holdout manual-review abstention burden.
+- **External Multi-Hospital Transfer:** Evaluated untouched across **PhysioNet VTaC v1.1** (`n = 482` VT alarms, `226` patients across `3` US hospitals, `CC BY-SA 4.0`), sensitivity holds at **`94.89%`** (`130/137`, `7` misses) while specificity drops to **`35.36%`** (`122/345`, `48/482` abstained; `57.58%` with `ABP` `n=183` vs `21.60%` without `ABP` `n=299`).
+- **Reproduction:** Clean-venv verified (`Python 3.11.9`, `python scripts/verify_clean_repro.py --scope full`, `38/38` unit tests pass, `36`-record `0.0` post-alarm feature leakage).
+
+### Compact Verified Results Summary
+
+| Evaluation Cohort | N | TP / FP / TN / FN | Sensitivity | Specificity | Score / AUROC | Abstain (Coverage) |
+|---|---:|---:|---|---|---|---|
+| **Ch. 2015 Holdout (`*l`, Frozen `v1.2.0`)** | 375 | 137 / 116 / 118 / 4 | **97.16%** (`92.9–98.9%`) | **50.43%** (`44.1–56.8%`) | `0.6522` / **0.9260** | 3.20% (`12/375`) |
+| `Li & Silva v0.5` Sample (Python Adapt.) | 375 | 102 / 119 / 115 / 39 | 72.34% | 49.15% | `0.4087` / — | 0.0% (`0/375`) |
+| Holdout under `0.35 mV` ECG Noise (Frozen) | 375 | 115 / 61 / 173 / 26 | **81.56%** | 73.93% | `0.6013` / — | 3.20% (`12/375`) |
+| Holdout `0.35 mV` Noise (`v1.3.0-exp`, Exploratory) | 375 | 129 / 165 / 69 / 12 | **91.49%** | 29.49% | `0.4681` / — | **58.67%** (`220/375`) |
+| **External VTaC v1.1 (`226` Patients, Untuned)** | 482 | 130 / 223 / 122 / 7 | **94.89%** (`91.0–98.3%`) | **35.36%** (`29.3–41.6%`) | `0.4941` / **0.7670** | 9.96% (`48/482`) |
+
+---
+
+<p align="center">
+  <img src="branding/corcue-logo-dark.png" alt="CorCue — Beyond the beep." height="56" />
+</p>
 
 ## 1. Problem & Clinical Motivation
 
@@ -49,7 +74,7 @@ corcue/signals.py (v1.2.0) — Per-channel SQI, 10s/30s/60s HR, pauses, ECG-vs-p
 corcue/policy.py — Uncalibrated RF score vs threshold (tau = 0.3736) + quality gate + Asystole guard
    │               -> {Corroborating evidence | Discordant evidence — manual review | Insufficient evidence — manual review}
    ├──► corcue/api.py (FastAPI: /api/v1/verify-recorded-case [75k parity], /api/v1/challenge-corcue [stress runtime], & /api/v1/verify-alarm)
-   └──► frontend/ (React + TypeScript + Canvas Workspace, Challenge CorCue Lab & Editorial Evidence Monograph)
+   └──► frontend/ (React + TypeScript + Canvas Workspace: Guided Demo, Investigation Workspace, Evidence Lab & Methodology)
 ```
 
 ---
@@ -98,7 +123,7 @@ corcue/policy.py — Uncalibrated RF score vs threshold (tau = 0.3736) + quality
 
 ### Failure Atlas, Challenge CorCue, Safety Mitigation & CPU Latency
 - **Clinical & External Failure Atlases ([`reports/failure_atlas.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/failure_atlas.json), [`reports/external_failure_atlas.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/external_failure_atlas.json)):** Audits all `4` held-out Challenge 2015 missed alarms (`f543l`, `f545l`, `v221l`, `v815l`), zero-specificity Tachycardia retention (`t383l`), and **all `7` missed genuine VTaC VT alarms** (`0fec9e_0108`, `10edeb_0036`, `2b2388_0079`, `3a2e14_0670`, `5934e6_0528`, `80742f_2076`, `888e8a_0127`), plus Challenge CorCue showcase episodes (`v133l`, `b659l`, `a161l`) exported cleanly with `CC BY-SA 4.0` / `ODC-By v1.0` attribution (`46` static cases).
-- **Signal Resilience & Safety Failure Audit ([`docs/SAFETY_FAILURE_ANALYSIS.md`](file:///c:/Users/Lenovo/Projects/CorCue/docs/SAFETY_FAILURE_ANALYSIS.md), [`reports/signal_resilience.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/signal_resilience.json)):** Across `9` in-memory holdout perturbations (`n=375`), `all_pulsatile_removed`, `pulsatile_flatline_onset_10s`, and `nan_burst_dropout_20pct_15s` trigger `100%` (`375/375`) safety abstention (`0` FNs). Under `ecg_gaussian_noise_30s` (`0.35 mV`), frozen `corcue/policy.py` dropped sensitivity `97.16% -> 81.56%` (`FN=26`, `26/26` masked by clean pulsatile SQI). A separate Dev-designed experimental bilateral gate ([`corcue/experimental_policy.py`](file:///c:/Users/Lenovo/Projects/CorCue/corcue/experimental_policy.py), `v1.3.0-exp`) mitigates noisy-ECG FNs (`13 -> 1` on Dev `*s`, `26 -> 12` *post-hoc exploratory* on Holdout) without modifying frozen `v1.2.0`, and is exposed interactively in the **Challenge CorCue** tab (`POST /api/v1/challenge-corcue`).
+- **Signal Resilience & Safety Failure Audit ([`docs/SAFETY_FAILURE_ANALYSIS.md`](file:///c:/Users/Lenovo/Projects/CorCue/docs/SAFETY_FAILURE_ANALYSIS.md), [`reports/signal_resilience.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/signal_resilience.json)):** Across `9` in-memory holdout perturbations (`n=375`), `all_pulsatile_removed`, `pulsatile_flatline_onset_10s`, and `nan_burst_dropout_20pct_15s` trigger `100%` (`375/375`) safety abstention (`0` FNs). Under `ecg_gaussian_noise_30s` (`0.35 mV`), frozen `corcue/policy.py` dropped sensitivity `97.16% -> 81.56%` (`FN=26`, `26/26` masked by clean pulsatile SQI). A separate Dev-designed experimental bilateral gate ([`corcue/experimental_policy.py`](file:///c:/Users/Lenovo/Projects/CorCue/corcue/experimental_policy.py), `v1.3.0-exp`) mitigates noisy-ECG FNs (`13 -> 1` on Dev `*s`, `26 -> 12` *post-hoc exploratory* on Holdout) without modifying frozen `v1.2.0`, and is exposed interactively in the **Guided Demo** view (`POST /api/v1/challenge-corcue`).
 - **CPU Inference Profile & Public Hosting Feasibility ([`reports/cpu_latency_profile.json`](file:///c:/Users/Lenovo/Projects/CorCue/reports/cpu_latency_profile.json), [`docs/PUBLIC_INFERENCE_FEASIBILITY.md`](file:///c:/Users/Lenovo/Projects/CorCue/docs/PUBLIC_INFERENCE_FEASIBILITY.md)):** Over `n=375` sequential WFDB episodes (Python `3.11.9`, 4 logical CPUs): median **`281.09 ms`** (mean `313.58 ms`, p95 `513.93 ms`). Optional bounded Docker API config in [`deploy/Dockerfile.api`](file:///c:/Users/Lenovo/Projects/CorCue/deploy/Dockerfile.api).
 
 ### Failure Analysis & Known Limitations ([`LIMITATIONS.md`](file:///c:/Users/Lenovo/Projects/CorCue/LIMITATIONS.md))
@@ -137,7 +162,7 @@ python3 -m venv .venv
 Open `http://127.0.0.1:5173`.
 
 ### Live Cloud Full-Stack Deployment vs. Offline / Static Replay
-- **Live Public Full-Stack Production (`https://corcue-icu.vercel.app`, via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json) & [`api/index.py`](file:///c:/Users/Lenovo/Projects/CorCue/api/index.py)):** Opens directly on the **Flagship Challenge CorCue 60-Second Guided Experience** and deploys **both** the React/Canvas frontend (`frontend/dist`) **and** the FastAPI Python serverless engine (`corcue/api.py`, `corcue-hybrid-rf-v1.2.0` + `SciPy` + `scikit-learn` + `wfdb`). On live click (`Run Live Runtime CPU Inference (300s)` or `Verify Full 300s (API)`), the serverless backend validates `record_id` strictly against frozen manifests, fetches the official open-access PhysioNet Challenge 2015 `.hea`/`.mat` recording into `/tmp` (with zero raw waveforms committed to Git), and runs real `75,000`-sample CPU inference.
+- **Live Public Full-Stack Production (`https://corcue-icu.vercel.app`, via [`vercel.json`](file:///c:/Users/Lenovo/Projects/CorCue/vercel.json) & [`api/index.py`](file:///c:/Users/Lenovo/Projects/CorCue/api/index.py)):** Opens directly on the **Guided Clinical Demo** workspace (`1. Real ICU recording` through `4. Experimental mitigation`) and deploys **both** the React/Canvas frontend (`frontend/dist`) **and** the FastAPI Python serverless engine (`corcue/api.py`, `corcue-hybrid-rf-v1.2.0` + `SciPy` + `scikit-learn` + `wfdb`). Clicking **`Run Live CPU (300s)`** (or **`Verify Full 300s (API)`** in Workspace) validates `record_id` strictly against frozen manifests, fetches the official open-access PhysioNet Challenge 2015 `.hea`/`.mat` recording into `/tmp` (with zero raw waveforms committed to Git), and runs real `75,000`-sample CPU inference.
 - **With FastAPI backend + local PhysioNet files running:** Uses local `data/raw/training/` immediately (`281.09 ms` median single-episode latency across `375` episodes) for Challenge CorCue (`POST /api/v1/challenge-corcue`), full-record Workspace parity (`POST /api/v1/verify-recorded-case`), and custom 300s JSON uploads (`POST /api/v1/verify-alarm`; `14 MiB` body limit locally, `4.5 MB` serverless limit on Vercel with automatic client-side pre-check).
 - **Automatic Static Fallback (`VITE_STATIC_DEMO=true` or Backend/PhysioNet Offline):** If the runtime API or remote PhysioNet CDN is unavailable (`503`/timeout/offline), CorCue transparently falls back to its clearly labelled precomputed `46`-case static demonstration bundle (`frontend/public/data/cases/*.json` + `resilience_cases.json` + `evidence_lab.json`) without ever blocking review or faking live inference.
 

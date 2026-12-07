@@ -3,7 +3,8 @@
 - **Project Name:** `CorCue`
 - **Short Tagline:** `Beyond the beep. — Vendor-neutral secondary evidence verification & failure analysis for critical ICU arrhythmia alarms, without ever suppressing bedside alerts.`
 - **Live Public Application & Serverless API:** https://corcue-icu.vercel.app
-- **Public GitHub URL:** *Run push steps in `../OPEN_FIRST_AT_8AM.md` then paste URL here.*
+- **Public GitHub URL:** *Push local repo to GitHub (`git remote add origin <REPO_URL>; git push -u origin master`) then paste URL here.*
+- **Current Verified Release Commit:** `b165382` (or commit after docs sync)
 - **Approved Devpost Cover (`1280×720`):** `corcue-devpost-thumbnail.png`
 - **Opening Video Slate (`1920×1080`):** `corcue-presentation-cover.png`
 
