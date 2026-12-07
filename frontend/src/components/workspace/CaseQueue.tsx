@@ -12,6 +12,7 @@ interface CaseQueueProps {
   statusFilter: string;
   onStatusFilterChange: (value: string) => void;
   modelId: ModelId;
+  onOpenUpload?: () => void;
 }
 
 const ALARM_LABELS: Record<AlarmCategory, string> = {
@@ -40,6 +41,7 @@ export function CaseQueue({
   statusFilter,
   onStatusFilterChange,
   modelId,
+  onOpenUpload,
 }: CaseQueueProps) {
   const getStatus = (c: CaseIndexItem): PermittedStatus => {
     if (modelId === "baseline_1_rule" && c.split !== "locked_holdout_demo") return c.status_b1;
@@ -137,6 +139,11 @@ export function CaseQueue({
             <option value="Insufficient evidence — manual review">Insufficient</option>
           </select>
         </div>
+        {onOpenUpload && (
+          <button type="button" className="btn-secondary" style={{ width: "100%", justifyContent: "center" }} onClick={onOpenUpload}>
+            Inspect Custom Local JSON (250 Hz)
+          </button>
+        )}
       </div>
 
       <div

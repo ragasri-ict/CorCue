@@ -63,9 +63,9 @@ def main() -> int:
             ch_btn = page.locator("button", has_text="Static Fallback Active")
             assert ch_btn.count() == 1 and ch_btn.is_disabled(), "Challenge CorCue live button must be disabled in static mode!"
 
-            # Walk 4-step 60s guided tour cleanly
+            # Walk 4-step guided tour cleanly
             for _ in range(3):
-                page.locator(".guided-60s-head button.btn-primary").click()
+                page.locator("button.guided-next-btn").click()
                 page.wait_for_timeout(120)
 
             # Switch to Investigation Workspace

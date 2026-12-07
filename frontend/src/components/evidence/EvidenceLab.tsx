@@ -40,7 +40,7 @@ function ConfusionMatrixBox({ title, trueLabel, falseLabel, m }: { title: string
           <div className="cm-val">{m.tp}</div>
           <div className="cm-sub">TP (Retained)</div>
         </div>
-        <div className="cm-cell" style={{ background: m.fn > 0 ? "#fef2f2" : undefined }}>
+        <div className="cm-cell" style={{ background: m.fn > 0 ? "var(--state-discordant-bg)" : undefined }}>
           <div className="cm-val">{m.fn}</div>
           <div className="cm-sub">FN (Missed True)</div>
         </div>
@@ -50,7 +50,7 @@ function ConfusionMatrixBox({ title, trueLabel, falseLabel, m }: { title: string
           <div className="cm-val">{m.fp}</div>
           <div className="cm-sub">FP (Unflagged False)</div>
         </div>
-        <div className="cm-cell" style={{ background: "#ecfdf5" }}>
+        <div className="cm-cell" style={{ background: "var(--state-corrob-bg)" }}>
           <div className="cm-val">{m.tn}</div>
           <div className="cm-sub">TN (Flagged Discordant)</div>
         </div>
@@ -68,24 +68,24 @@ interface ChartRow {
 }
 
 function HorizontalMetricsChart({ rows, title }: { rows: ChartRow[]; title: string }) {
-  const width = 620;
-  const rowHeight = 46;
-  const topPad = 32;
+  const width = 660;
+  const rowHeight = 48;
+  const topPad = 36;
   const height = topPad + rows.length * rowHeight + 14;
   const labelW = 218;
   const barW = 280;
 
   return (
     <svg className="lab-chart-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
-      <text x={labelW} y={13} fontSize={10.5} fill="#334155" fontWeight={600}>
+      <text x={10} y={14} fontSize={12} fill="#101828" fontWeight={600}>
         {title}
       </text>
-      <text x={labelW} y={26} fontSize={9.5} fill="#64748b">0%</text>
-      <text x={labelW + barW * 0.5 - 8} y={26} fontSize={9.5} fill="#64748b">50%</text>
-      <text x={labelW + barW - 18} y={26} fontSize={9.5} fill="#64748b">100%</text>
-      <line x1={labelW} y1={topPad - 2} x2={labelW} y2={height - 10} stroke="#cbd5e1" />
-      <line x1={labelW + barW * 0.5} y1={topPad - 2} x2={labelW + barW * 0.5} y2={height - 10} stroke="#e2e8f0" strokeDasharray="2 2" />
-      <line x1={labelW + barW} y1={topPad - 2} x2={labelW + barW} y2={height - 10} stroke="#cbd5e1" strokeDasharray="3 3" />
+      <text x={labelW} y={26} fontSize={11} fill="#667085">0%</text>
+      <text x={labelW + barW * 0.5 - 8} y={26} fontSize={11} fill="#667085">50%</text>
+      <text x={labelW + barW - 18} y={26} fontSize={11} fill="#667085">100%</text>
+      <line x1={labelW} y1={topPad - 2} x2={labelW} y2={height - 10} stroke="#D0D5DD" />
+      <line x1={labelW + barW * 0.5} y1={topPad - 2} x2={labelW + barW * 0.5} y2={height - 10} stroke="#EEF2F6" strokeDasharray="2 2" />
+      <line x1={labelW + barW} y1={topPad - 2} x2={labelW + barW} y2={height - 10} stroke="#D0D5DD" strokeDasharray="3 3" />
 
       {rows.map((r, i) => {
         const y = topPad + i * rowHeight;
@@ -93,22 +93,22 @@ function HorizontalMetricsChart({ rows, title }: { rows: ChartRow[]; title: stri
         const specW = Math.max(2, Math.min(barW, r.specificity * barW));
         return (
           <g key={r.label}>
-            <text x={4} y={y + 15} fontSize={11.5} fontWeight={r.highlight ? 700 : 500} fill="#0f172a">
+            <text x={4} y={y + 15} fontSize={12} fontWeight={r.highlight ? 700 : 500} fill="#101828">
               {r.label}
             </text>
-            <text x={4} y={y + 30} fontSize={10} fill="#64748b">
+            <text x={4} y={y + 30} fontSize={11} fill="#667085">
               Challenge Score {r.score.toFixed(4)}
             </text>
 
-            <rect x={labelW} y={y + 6} width={barW} height={10} fill="#f1f5f9" rx={2} />
-            <rect x={labelW} y={y + 6} width={sensW} height={10} fill={r.highlight ? "#0f172a" : "#64748b"} rx={2} />
-            <text x={labelW + barW + 8} y={y + 15} fontSize={10.5} fill="#0f172a">
+            <rect x={labelW} y={y + 6} width={barW} height={10} fill="#EEF2F6" rx={3} />
+            <rect x={labelW} y={y + 6} width={sensW} height={10} fill={r.highlight ? "#155EEF" : "#667085"} rx={3} />
+            <text x={labelW + barW + 8} y={y + 15} fontSize={11.5} fill="#101828" fontWeight={500}>
               Sens {(r.sensitivity * 100).toFixed(1)}%
             </text>
 
-            <rect x={labelW} y={y + 21} width={barW} height={10} fill="#f1f5f9" rx={2} />
-            <rect x={labelW} y={y + 21} width={specW} height={10} fill={r.highlight ? "#0f766e" : "#94a3b8"} rx={2} />
-            <text x={labelW + barW + 8} y={y + 30} fontSize={10.5} fill="#0f172a">
+            <rect x={labelW} y={y + 21} width={barW} height={10} fill="#EEF2F6" rx={3} />
+            <rect x={labelW} y={y + 21} width={specW} height={10} fill={r.highlight ? "#087F8C" : "#98A2B3"} rx={3} />
+            <text x={labelW + barW + 8} y={y + 30} fontSize={11.5} fill="#101828" fontWeight={500}>
               Spec {(r.specificity * 100).toFixed(1)}%
             </text>
           </g>
@@ -273,45 +273,45 @@ function CalibrationCurveSvg({
     <svg className="lab-chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="8-bin reliability diagram">
       {[0, 0.25, 0.5, 0.75, 1].map((t) => (
         <g key={t}>
-          <line x1={padL} y1={y(t)} x2={padL + pw} y2={y(t)} stroke="#e2e8f0" strokeWidth={1} />
-          <text x={padL - 8} y={y(t) + 3.5} textAnchor="end" fontSize={9.5} fill="#64748b">
+          <line x1={padL} y1={y(t)} x2={padL + pw} y2={y(t)} stroke="#E4E7EC" strokeWidth={1} />
+          <text x={padL - 8} y={y(t) + 3.5} textAnchor="end" fontSize={11} fill="#667085">
             {(t * 100).toFixed(0)}%
           </text>
-          <line x1={x(t)} y1={padT} x2={x(t)} y2={padT + ph} stroke="#f1f5f9" strokeWidth={1} />
-          <text x={x(t)} y={padT + ph + 14} textAnchor="middle" fontSize={9.5} fill="#64748b">
+          <line x1={x(t)} y1={padT} x2={x(t)} y2={padT + ph} stroke="#EEF2F6" strokeWidth={1} />
+          <text x={x(t)} y={padT + ph + 15} textAnchor="middle" fontSize={11} fill="#667085">
             {t.toFixed(2)}
           </text>
         </g>
       ))}
-      <line x1={x(0)} y1={y(0)} x2={x(1)} y2={y(1)} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.5} />
-      <line x1={x(0.3736)} y1={padT} x2={x(0.3736)} y2={padT + ph} stroke="#780c1d" strokeDasharray="3 3" strokeWidth={1.2} />
-      <text x={x(0.3736) + 4} y={padT + 11} fontSize={9.5} fill="#780c1d" fontWeight={600}>
+      <line x1={x(0)} y1={y(0)} x2={x(1)} y2={y(1)} stroke="#98A2B3" strokeDasharray="4 4" strokeWidth={1.5} />
+      <line x1={x(0.3736)} y1={padT} x2={x(0.3736)} y2={padT + ph} stroke="#B42318" strokeDasharray="3 3" strokeWidth={1.4} />
+      <text x={x(0.3736) + 5} y={padT + 12} fontSize={11} fill="#B42318" fontWeight={600}>
         &tau;=0.3736
       </text>
 
-      <polyline fill="none" stroke="#0f172a" strokeWidth={2.2} points={toPoints(holdoutCal.bins)} />
+      <polyline fill="none" stroke="#155EEF" strokeWidth={2.2} points={toPoints(holdoutCal.bins)} />
       {holdoutCal.bins.map((b) => (
-        <circle key={`h-${b.bin}`} cx={x(b.mean_score)} cy={y(b.observed_true_rate)} r={3.5} fill="#0f172a" />
+        <circle key={`h-${b.bin}`} cx={x(b.mean_score)} cy={y(b.observed_true_rate)} r={4} fill="#155EEF" />
       ))}
 
-      <polyline fill="none" stroke="#0d9488" strokeWidth={2.2} points={toPoints(vtacCal.bins)} />
+      <polyline fill="none" stroke="#087F8C" strokeWidth={2.2} points={toPoints(vtacCal.bins)} />
       {vtacCal.bins.map((b) => (
-        <circle key={`v-${b.bin}`} cx={x(b.mean_score)} cy={y(b.observed_true_rate)} r={3.5} fill="#0d9488" />
+        <circle key={`v-${b.bin}`} cx={x(b.mean_score)} cy={y(b.observed_true_rate)} r={4} fill="#087F8C" />
       ))}
 
-      <text x={padL + pw / 2} y={H - 6} textAnchor="middle" fontSize={10} fill="#475569">
+      <text x={padL + pw / 2} y={H - 5} textAnchor="middle" fontSize={11} fill="#475467">
         Mean Uncalibrated RF Operating Score
       </text>
-      <text x={14} y={padT + ph / 2} textAnchor="middle" fontSize={10} fill="#475569" transform={`rotate(-90 14 ${padT + ph / 2})`}>
+      <text x={14} y={padT + ph / 2} textAnchor="middle" fontSize={11} fill="#475467" transform={`rotate(-90 14 ${padT + ph / 2})`}>
         Observed True Rate
       </text>
 
-      <circle cx={padL + 12} cy={padT + 10} r={3.5} fill="#0f172a" />
-      <text x={padL + 20} y={padT + 13} fontSize={9.5} fill="#0f172a">
-        Holdout *l (ECE {holdoutCal.ece_quantile_8bin.toFixed(3)})
+      <circle cx={padL + 12} cy={padT + 10} r={4} fill="#155EEF" />
+      <text x={padL + 21} y={padT + 14} fontSize={11} fill="#101828" fontWeight={600}>
+        Holdout (ECE {holdoutCal.ece_quantile_8bin.toFixed(3)})
       </text>
-      <circle cx={padL + 12} cy={padT + 25} r={3.5} fill="#0d9488" />
-      <text x={padL + 20} y={padT + 28} fontSize={9.5} fill="#0f766e">
+      <circle cx={padL + 12} cy={padT + 27} r={4} fill="#087F8C" />
+      <text x={padL + 21} y={padT + 31} fontSize={11} fill="#087F8C" fontWeight={600}>
         VTaC Test (ECE {vtacCal.ece_quantile_8bin.toFixed(3)})
       </text>
     </svg>
@@ -500,14 +500,14 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
         {holdout && (
           <section className="evidence-hero-strip" aria-label="Principal held-out findings">
             <div className="hero-stat-card">
-              <div className="hero-stat-label">False Alarms Flagged (Ch. 2015 *l)</div>
+              <div className="hero-stat-label">False Alarms Flagged (Ch. 2015 Holdout)</div>
               <div className="hero-stat-value">{pct2(holdout.final_model_holdout.specificity)}</div>
               <div className="hero-stat-sub">
                 TN=118 / 234 false {fmtCi(holdout.final_model_holdout.ci_95_episode_level.specificity_95ci)}
               </div>
             </div>
             <div className="hero-stat-card">
-              <div className="hero-stat-label">Genuine Retention (Ch. 2015 *l)</div>
+              <div className="hero-stat-label">Genuine Retention (Ch. 2015 Holdout)</div>
               <div className="hero-stat-value">{pct2(holdout.final_model_holdout.sensitivity)}</div>
               <div className="hero-stat-sub">TP=137 / 141 true (missed 99% dev target; FN=4)</div>
             </div>
@@ -577,7 +577,7 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
           <section id="sec-holdout" className="pub-section">
             <div className="pub-section-head">
               <h2 className="lab-card-title">
-                <span>Held-Out Evaluation &amp; Challenge 2015 Baselines (n=375 *l, &le;300s)</span>
+                <span>Held-Out Evaluation &amp; Challenge 2015 Baselines (n=375, &le;300s)</span>
                 <span className="lab-tag">Single Untouched Holdout Run</span>
               </h2>
             </div>
@@ -586,7 +586,7 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
               <div className="lab-card-panel">
                 <HorizontalMetricsChart
                   rows={holdoutChartRows}
-                  title="Locked Holdout *l: Genuine Sensitivity (n=141) & False-Alarm Specificity (n=234)"
+                  title="Held-Out Sensitivity (n=141) &amp; False-Alarm Specificity (n=234)"
                 />
               </div>
               <ConfusionMatrixBox
@@ -601,7 +601,7 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
               <table className="lab-table">
                 <thead>
                   <tr>
-                    <th>Locked Holdout Model (*l, n=375)</th>
+                    <th>Locked Holdout Model (n=375)</th>
                     <th className="num">TP / 141</th>
                     <th className="num">FP</th>
                     <th className="num">TN / 234</th>
@@ -1136,12 +1136,12 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
                           e: safetyAudit.development_only_mitigation_results.dev_ecg_gaussian_noise_30s.experimental_v1_3_0,
                         },
                         {
-                          label: "Holdout Clean (*l, n=375 — Post-Hoc Exploratory ONLY)",
+                          label: "Holdout Clean (n=375 — Post-Hoc Exploratory ONLY)",
                           f: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_clean.frozen_v1_2_0,
                           e: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_clean.experimental_v1_3_0,
                         },
                         {
-                          label: "Holdout 0.35 mV ECG Noise (*l, n=375 — Post-Hoc Exploratory ONLY)",
+                          label: "Holdout 0.35 mV ECG Noise (n=375 — Post-Hoc Exploratory ONLY)",
                           f: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_ecg_gaussian_noise_30s.frozen_v1_2_0,
                           e: safetyAudit.post_hoc_exploratory_only_NOT_independent_validation.holdout_ecg_gaussian_noise_30s.experimental_v1_3_0,
                         },
@@ -1243,7 +1243,7 @@ export function EvidenceLab({ data, loading, onInspectCase, onOpenChallenge }: E
             {resilience && (
               <div className="lab-card-panel">
                 <div style={{ fontWeight: 600, fontSize: 12.5, marginBottom: 6 }}>
-                  9-Scenario Synthetic Stress Matrix (Holdout n=375 *l, Frozen &tau;=0.3736)
+                  9-Scenario Synthetic Stress Matrix (Holdout n=375, Frozen &tau;=0.3736)
                 </div>
                 <table className="lab-table">
                   <thead>

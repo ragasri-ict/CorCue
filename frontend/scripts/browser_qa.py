@@ -41,15 +41,21 @@ def run_qa(out_dir: Path, stage: str) -> int:
         checks["functional_tests"]["dark_logo_loaded"] = page.evaluate(
             "() => { const img = document.querySelector('.brand-mark img'); return Boolean(img && img.complete && img.naturalWidth > 0); }"
         )
-        # Walk steps 1 -> 2 -> 3 -> 4 via "Next Step" button in <60s tour
+        # Walk steps 1 -> 2 -> 3 -> 4 via "Next" button in 4-stage tour
         page.screenshot(path=str(out_dir / f"{stage}_challenge_step1_1440x900.png"))
         for _ in range(3):
-            page.locator(".guided-60s-head button").first.click()
+            page.locator("button.guided-next-btn").click()
             page.wait_for_timeout(150)
         checks["functional_tests"]["guided_tour_step4_verdict"] = page.locator(".ch-delta-val").nth(1).inner_text()
         page.screenshot(path=str(out_dir / f"{stage}_challenge_corcue_exp_1440x900.png"))
 
-        # Check 1280x720 laptop viewport too
+        # Check 1366x768 & 1280x720 laptop viewports too
+        page.set_viewport_size({"width": 1366, "height": 768})
+        page.wait_for_timeout(200)
+        checks["viewports"]["challenge_laptop_1366x768"] = page.evaluate(
+            "() => ({scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth})"
+        )
+        page.screenshot(path=str(out_dir / f"{stage}_challenge_1366x768.png"))
         page.set_viewport_size({"width": 1280, "height": 720})
         page.wait_for_timeout(200)
         checks["viewports"]["challenge_laptop_1280x720"] = page.evaluate(

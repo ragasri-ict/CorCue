@@ -59,7 +59,7 @@ export function EvidenceInspector({
       <div className="pane-header">
         <span className="pane-title">Evidence Inspector</span>
         {!hasComparators || liveMode ? (
-          <span className="mono" style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
+          <span style={{ fontSize: 12, color: "var(--ws-text-secondary)", fontWeight: 500 }}>
             {prov.model_id}
           </span>
         ) : (
@@ -94,10 +94,10 @@ export function EvidenceInspector({
             </span>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-            <strong style={{ color: "var(--state-discordant-fg)", fontSize: 13.5 }}>
+            <strong style={{ color: "var(--state-discordant-fg)", fontSize: 14 }}>
               {caseData.alarm_type.replace(/_/g, " ")}
             </strong>
-            <span className="mono" style={{ fontSize: 11.5, color: "var(--ws-text-secondary)" }}>
+            <span style={{ fontSize: 12, color: "var(--ws-text-secondary)", fontWeight: 500 }}>
               Urgency unchanged
             </span>
           </div>
@@ -242,12 +242,11 @@ export function EvidenceInspector({
         </section>
 
         {/* 3. Measured Physiological Observations */}
-        <section className="inspector-section">
-          <div className="section-heading">
-            <span>Measured Observations</span>
-            <span className="mono">Deterministic</span>
-          </div>
-          <div className="kv-grid">
+        <details className="inspector-section historical-disclosure" open>
+          <summary style={{ color: "var(--ws-text-muted)", fontSize: 12, fontWeight: 600 }}>
+            Measured Observations (Deterministic)
+          </summary>
+          <div className="kv-grid" style={{ paddingTop: 10 }}>
             <span className="kv-label">Best pulsatile source</span>
             <span className={`kv-val ${ev.best_pulsatile_source ? "" : "missing"}`}>
               {ev.best_pulsatile_source ?? "None usable"}
@@ -287,7 +286,7 @@ export function EvidenceInspector({
               {ev.abp_pp_ratio_10v60 !== null ? ev.abp_pp_ratio_10v60.toFixed(2) : "Not recorded"}
             </span>
           </div>
-        </section>
+        </details>
 
         {/* Rationale & Inference Input Provenance */}
         <section className="inspector-section">
@@ -309,7 +308,7 @@ export function EvidenceInspector({
         <section className="inspector-section">
           <div className="section-heading">
             <span>Input &amp; Replay Provenance</span>
-            <button type="button" className="tool-btn" onClick={onOpenPassport} style={{ fontSize: 10.5, padding: "2px 7px" }}>
+            <button type="button" className="tool-btn" onClick={onOpenPassport} style={{ fontSize: 12, padding: "4px 10px" }}>
               Evidence Passport
             </button>
           </div>

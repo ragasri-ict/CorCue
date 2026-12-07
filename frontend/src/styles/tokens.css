@@ -1,82 +1,89 @@
 :root {
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-  /* Unified Clinical Research Surface Palette (Warm White · Clinical Navy · Clinical Teal) */
-  --ws-bg: #f6f7f9;
+  /* Clinical Healthcare SaaS Palette (Pure White · Soft Cool Slate · Cobalt · Medical Teal) */
+  --ws-bg: #f6f8fb;
   --ws-panel: #ffffff;
-  --ws-surface: #f1f5f9;
-  --ws-surface-hover: #e2e8f0;
-  --ws-canvas: #0b1626;
-  --ws-grid-minor: rgba(226, 232, 240, 0.08);
-  --ws-grid-major: rgba(226, 232, 240, 0.16);
-  --ws-border: #dce3ec;
-  --ws-border-strong: #cbd5e1;
+  --ws-surface: #f6f8fb;
+  --ws-surface-hover: #eef2f6;
+  --ws-canvas: #ffffff;
+  --ws-grid-minor: #eef2f6;
+  --ws-grid-major: #e4e7ec;
+  --ws-border: #e4e7ec;
+  --ws-border-strong: #d0d5dd;
 
-  --ws-text: #0f172a;
-  --ws-text-secondary: #475569;
-  --ws-text-muted: #64748b;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
+  --ws-text: #101828;
+  --ws-text-secondary: #475467;
+  --ws-text-muted: #667085;
+  --text-primary: #101828;
+  --text-secondary: #475467;
 
-  /* Semantic Clinical Accents */
-  --navy-950: #0b1626;
-  --navy-900: #0f172a;
-  --navy-800: #1e293b;
-  --teal-700: #0f766e;
-  --teal-600: #0d9488;
-  --teal-100: #ccfbf1;
-  --teal-50: #f0fdfa;
+  /* Brand & Medical Accents */
+  --brand-primary: #155eef;
+  --brand-primary-hover: #004eeb;
+  --brand-primary-soft: #eff4ff;
+  --brand-primary-border: #b2ccff;
+  --medical-teal: #087f8c;
+  --medical-teal-soft: #ecfdfd;
+  --brand-maroon: #780c1d;
+  --brand-black: #1d1b1b;
 
-  /* Functional Telemetry Trace Colors (Inside Deep Navy Monitor Canvas — Unchanged Semantics) */
-  --trace-ecg-1: #2ee59d;
-  --trace-ecg-2: #76d7b0;
-  --trace-pleth: #38bdf8;
-  --trace-abp: #fb7185;
-  --trace-resp: #94a3b8;
-  --trace-alarm: #ef4444;
-  --trace-onset: rgba(245, 158, 11, 0.14);
-  --trace-onset-line: rgba(245, 158, 11, 0.52);
+  /* White-Background Physiological Waveform Colors */
+  --trace-ecg-1: #155eef;
+  --trace-ecg-2: #087f8c;
+  --trace-pleth: #7f56d9;
+  --trace-abp: #087f8c;
+  --trace-modified: #d97706;
+  --trace-resp: #667085;
+  --trace-alarm: #b42318;
+  --trace-onset: rgba(217, 119, 6, 0.08);
+  --trace-onset-line: rgba(217, 119, 6, 0.48);
 
-  /* Accessible Semantic Verification States */
-  --state-corroborating-fg: #065f46;
-  --state-corroborating-bg: #ecfdf5;
-  --state-corroborating-border: #86efac;
+  /* Evidence State Semantics (Never Implies Clinical Safety) */
+  --state-corroborating-fg: #067647;
+  --state-corroborating-bg: #ecfdf3;
+  --state-corroborating-border: #abefc6;
+  --state-corrob-fg: #067647;
+  --state-corrob-bg: #ecfdf3;
+  --state-corrob-border: #abefc6;
+
+  --teal-700: #155eef;
+  --teal-50: #eff4ff;
+  --navy-900: #101828;
 
   --state-discordant-fg: #92400e;
-  --state-discordant-bg: #fffbeb;
-  --state-discordant-border: #fcd34d;
+  --state-discordant-bg: #fffaeb;
+  --state-discordant-border: #fedf89;
 
-  --state-insufficient-fg: #334155;
-  --state-insufficient-bg: #f1f5f9;
-  --state-insufficient-border: #cbd5e1;
+  --state-insufficient-fg: #344054;
+  --state-insufficient-bg: #f2f4f7;
+  --state-insufficient-border: #d0d5dd;
 
-  /* Locked CorCue Brand Identity */
-  --brand-maroon: #780c1d;
-  --brand-maroon-soft: #fdf2f4;
-  --brand-maroon-border: #f3c6ce;
-  --brand-maroon-dark: #9f1239;
-  --brand-black: #1d1b1b;
-  --accent-primary: #0f766e;
-  --danger-muted: #b91c1c;
+  --error-fg: #b42318;
+  --error-bg: #fef3f2;
+  --error-border: #fecdca;
 
-  /* Editorial Evidence Lab Palette (Aligned Warm Clinical Paper) */
-  --lab-bg: #f8f7f4;
+  /* Aligned Light Evidence Lab Tokens */
+  --lab-bg: #f6f8fb;
   --lab-surface: #ffffff;
-  --lab-surface-subtle: #f1efe9;
-  --lab-ink: #0f172a;
-  --lab-ink-secondary: #475569;
-  --lab-ink-muted: #64748b;
-  --lab-rule: #dde2ea;
-  --lab-rule-strong: #0f172a;
-  --lab-accent: #780c1d;
-  --lab-teal: #0f766e;
-  --lab-warn-bg: #fffbeb;
-  --lab-warn-border: #f59e0b;
+  --lab-surface-subtle: #f6f8fb;
+  --lab-ink: #101828;
+  --lab-ink-secondary: #475467;
+  --lab-ink-muted: #667085;
+  --lab-rule: #e4e7ec;
+  --lab-rule-strong: #d0d5dd;
+  --lab-accent: #155eef;
+  --lab-teal: #087f8c;
+  --lab-warn-bg: #fffaeb;
+  --lab-warn-border: #fedf89;
   --lab-warn-fg: #92400e;
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.12);
+
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
 }

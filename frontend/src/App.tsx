@@ -268,8 +268,8 @@ export function App() {
     <div className="app-shell">
       <header className="top-bar">
         <div className="brand-group">
-          <CorcueLogo variant="light" height={26} />
-          <span className="brand-subtitle">Beyond the beep. &middot; Secondary ICU Alarm Evidence</span>
+          <CorcueLogo variant="light" height={28} />
+          <span className="brand-subtitle">Beyond the beep.</span>
         </div>
 
         <nav className="mode-tabs" aria-label="Primary sections">
@@ -278,34 +278,38 @@ export function App() {
             className={`mode-tab ${activeTab === "challenge" ? "active" : ""}`}
             onClick={() => setActiveTab("challenge")}
           >
-            Challenge CorCue
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>Guided Demo</span>
           </button>
           <button
             type="button"
             className={`mode-tab ${activeTab === "workspace" ? "active" : ""}`}
             onClick={() => setActiveTab("workspace")}
           >
-            Investigation Workspace
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="9" y1="4" x2="9" y2="20" />
+            </svg>
+            <span>Investigation Workspace</span>
           </button>
           <button
             type="button"
             className={`mode-tab ${activeTab === "evidence" ? "active" : ""}`}
             onClick={() => setActiveTab("evidence")}
           >
-            Evidence Lab
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Evidence Lab</span>
           </button>
         </nav>
 
         <div className="top-meta-group">
-          <button
-            type="button"
-            className="tool-btn"
-            onClick={() => setShowUpload(true)}
-            title="Validate and inspect a de-identified local 250 Hz 300s JSON recording"
-          >
-            Inspect Local JSON
-          </button>
-          <span className="prototype-pill">Research Prototype &middot; Retrospective Only</span>
+          <span className="prototype-pill">Research Prototype &middot; Not Clinically Validated</span>
         </div>
       </header>
 
@@ -324,6 +328,7 @@ export function App() {
             statusFilter={statusFilter}
             onStatusFilterChange={setStatusFilter}
             modelId={effectiveModelId}
+            onOpenUpload={() => setShowUpload(true)}
           />
           <WaveformViewer caseData={caseData} activeResponse={activeResponse} loading={loadingCase} />
           <EvidenceInspector

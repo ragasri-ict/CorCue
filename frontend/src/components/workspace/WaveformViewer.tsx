@@ -12,10 +12,10 @@ interface WaveformViewerProps {
 type ViewMode = "strips" | "comparison";
 
 function getChannelColor(ch: WaveformChannel, ecgIdx: number): string {
-  if (ch.role === "PLETH") return "#38bdf8";
-  if (ch.role === "ABP") return "#f87171";
-  if (ch.role === "RESP") return "#94a3b8";
-  return ecgIdx === 0 ? "#2ee59d" : "#76d7b0";
+  if (ch.role === "PLETH") return "#7F56D9";
+  if (ch.role === "ABP") return "#087F8C";
+  if (ch.role === "RESP") return "#667085";
+  return ecgIdx === 0 ? "#155EEF" : "#087F8C";
 }
 
 export function WaveformViewer({ caseData, activeResponse, loading }: WaveformViewerProps) {
@@ -43,7 +43,7 @@ export function WaveformViewer({ caseData, activeResponse, loading }: WaveformVi
     return (
       <main className="pane-center" aria-label="Waveform viewer">
         <div className="loading-brand-box">
-          <img src="/brand/corcue-monogram-dark.png" alt="CorCue monogram" width={44} height={44} />
+          <img src="/brand/corcue-monogram.png" alt="CorCue monogram" width={44} height={44} />
           <div style={{ fontWeight: 600, fontSize: 13.5, color: "var(--ws-text)" }}>
             {loading ? "Loading pre-alarm PhysioNet telemetry..." : "Select a recorded alarm episode"}
           </div>
@@ -132,7 +132,7 @@ export function WaveformViewer({ caseData, activeResponse, loading }: WaveformVi
               {crosshairSec !== null ? `${crosshairSec.toFixed(2)}s` : `${viewStart.toFixed(1)}–${viewEnd.toFixed(1)}s`}
             </strong>
           </span>
-          <span style={{ color: "#ef4444" }}>| Alarm 300.0s</span>
+          <span style={{ color: "var(--error-fg)", marginLeft: 8 }}>| Alarm 300.0s</span>
         </div>
       </div>
 

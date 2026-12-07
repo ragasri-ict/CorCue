@@ -103,7 +103,7 @@ export function ChannelWaveformCanvas({
     const secToX = (s: number) => ((s - viewStartSec) / spanSec) * W;
     const valToY = (v: number) => H - 8 - ((v - yMin) / (yMax - yMin)) * (H - 16);
 
-    ctx.fillStyle = "#0b1626";
+    ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, W, H);
 
     // EC13 onset window [290, 300]s subtle band
@@ -111,10 +111,10 @@ export function ChannelWaveformCanvas({
       const x0 = Math.max(0, secToX(ec13Window[0]));
       const x1 = Math.min(W, secToX(ec13Window[1]));
       if (x1 > x0) {
-        ctx.fillStyle = "rgba(245, 158, 11, 0.08)";
+        ctx.fillStyle = "rgba(217, 119, 6, 0.07)";
         ctx.fillRect(x0, 0, x1 - x0, H);
         if (ec13Window[0] >= viewStartSec && ec13Window[0] <= viewEndSec) {
-          ctx.strokeStyle = "rgba(245, 158, 11, 0.40)";
+          ctx.strokeStyle = "rgba(217, 119, 6, 0.45)";
           ctx.setLineDash([4, 4]);
           ctx.beginPath();
           ctx.moveTo(x0, 0);
@@ -133,7 +133,7 @@ export function ChannelWaveformCanvas({
     for (let t = Math.ceil(viewStartSec / minorStep) * minorStep; t <= viewEndSec; t += minorStep) {
       const x = secToX(t);
       const isMajor = Math.abs((t / majorStep) - Math.round(t / majorStep)) < 1e-4;
-      ctx.strokeStyle = isMajor ? "rgba(148, 163, 184, 0.15)" : "rgba(148, 163, 184, 0.05)";
+      ctx.strokeStyle = isMajor ? "#E4E7EC" : "#EEF2F6";
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, H);
@@ -141,7 +141,7 @@ export function ChannelWaveformCanvas({
     }
 
     // Horizontal mid/quartile reference lines
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+    ctx.strokeStyle = "#EEF2F6";
     for (const frac of [0.25, 0.5, 0.75]) {
       const y = H * frac;
       ctx.beginPath();
@@ -174,7 +174,7 @@ export function ChannelWaveformCanvas({
         } else {
           if (gapStartX !== null) {
             ctx.save();
-            ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
+            ctx.fillStyle = "rgba(180, 35, 24, 0.08)";
             ctx.fillRect(gapStartX, 0, Math.max(2, x - gapStartX), H);
             ctx.restore();
             gapStartX = null;
@@ -190,7 +190,7 @@ export function ChannelWaveformCanvas({
       }
       if (inPath) ctx.stroke();
       if (gapStartX !== null) {
-        ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
+        ctx.fillStyle = "rgba(180, 35, 24, 0.08)";
         ctx.fillRect(gapStartX, 0, W - gapStartX, H);
       }
     } else {
@@ -210,7 +210,7 @@ export function ChannelWaveformCanvas({
           }
         }
         if (!hasValid) {
-          ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
+          ctx.fillStyle = "rgba(180, 35, 24, 0.08)";
           ctx.fillRect(px, 0, 1, H);
         } else {
           ctx.moveTo(px + 0.5, valToY(colMax));
@@ -241,7 +241,7 @@ export function ChannelWaveformCanvas({
     // Alarm Trigger Line at 300.0s
     if (alarmTriggerSec >= viewStartSec - 0.2 && alarmTriggerSec <= viewEndSec + 0.2) {
       const ax = Math.min(W - 1, Math.max(1, secToX(alarmTriggerSec)));
-      ctx.strokeStyle = "#ef4444";
+      ctx.strokeStyle = "#B42318";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(ax, 0);
@@ -253,9 +253,9 @@ export function ChannelWaveformCanvas({
     if (dragStartSec !== null && dragCurrentSec !== null) {
       const xA = secToX(Math.min(dragStartSec, dragCurrentSec));
       const xB = secToX(Math.max(dragStartSec, dragCurrentSec));
-      ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+      ctx.fillStyle = "rgba(21, 94, 239, 0.10)";
       ctx.fillRect(xA, 0, xB - xA, H);
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = "#155EEF";
       ctx.lineWidth = 1;
       ctx.strokeRect(xA, 0, xB - xA, H);
     }
@@ -263,7 +263,7 @@ export function ChannelWaveformCanvas({
     // Synchronized crosshair
     if (crosshairSec !== null && crosshairSec >= viewStartSec && crosshairSec <= viewEndSec) {
       const cx = secToX(crosshairSec);
-      ctx.strokeStyle = "rgba(226, 232, 240, 0.55)";
+      ctx.strokeStyle = "rgba(16, 24, 40, 0.45)";
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -282,8 +282,8 @@ export function ChannelWaveformCanvas({
     }
 
     // Time axis ticks along bottom edge
-    ctx.fillStyle = "rgba(152, 166, 184, 0.72)";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
+    ctx.fillStyle = "#667085";
+    ctx.font = "500 12px 'IBM Plex Mono', monospace";
     for (let t = Math.ceil(viewStartSec / majorStep) * majorStep; t <= viewEndSec; t += majorStep) {
       const x = secToX(t);
       if (x > 16 && x < W - 28) {
@@ -300,8 +300,8 @@ export function ChannelWaveformCanvas({
       }
     }
     if (!anyValid) {
-      ctx.fillStyle = "rgba(239, 68, 68, 0.85)";
-      ctx.font = "600 11px 'IBM Plex Mono', monospace";
+      ctx.fillStyle = "#B42318";
+      ctx.font = "600 12px Inter, sans-serif";
       ctx.fillText("SIGNAL DISCONNECTED / NO FINITE SAMPLES (NaN)", 12, H / 2 + 4);
     }
   }, [

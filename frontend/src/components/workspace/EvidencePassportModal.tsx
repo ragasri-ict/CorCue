@@ -61,7 +61,7 @@ export function EvidencePassportModal({
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
               <img src="/brand/corcue-logo-light.png" alt="CorCue" style={{ height: 24, width: "auto" }} />
-              <span style={{ fontSize: 11.5, color: "#475261", borderLeft: "1px solid #dad6cb", paddingLeft: 10 }}>
+              <span style={{ fontSize: 12, color: "var(--ws-text-secondary)", borderLeft: "1px solid var(--ws-border)", paddingLeft: 10 }}>
                 Beyond the beep.
               </span>
             </div>
