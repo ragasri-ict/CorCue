@@ -1,14 +1,14 @@
-# CorCue — Final Devpost Submission
+# CorCue — Beyond the Beep: Stress-Testing Multi-Signal ICU Alarm Evidence
 
 **Project Name:** CorCue
-**Tagline:** Beyond the beep. — Critical Care Alarm Intelligence (Vendor-neutral secondary physiological evidence verification for ICU arrhythmia alarms, without ever suppressing bedside alerts.)
+**Tagline:** Stress-Testing Multi-Signal ICU Alarm Evidence (Vendor-neutral ECG + pulse corroboration and safety-failure analysis for critical ICU alarms, without ever suppressing bedside alerts.)
 
 **Live Full-Stack Web App & Runtime API:** https://corcue-icu.vercel.app *(Opens directly into the **Guided Clinical Demo** application-first workbench, backed by zero-cost Vercel Serverless Python CPU inference `/api/v1/*` and an automatic clearly labelled `46`-case static fallback.)*
-**Public GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>` (Prepared for `https://github.com/ragasri-ict/CorCue`)
+**Public GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>` (Run `git remote add origin <REPO_URL>; git push -u origin master` before submitting)
 **Demonstration Video (`~1:45`):** `<ADD_RECORDED_VIDEO_URL>`
 **Downloadable Auto-Generated Scientific Report:** [`reports/SCIENTIFIC_INTEGRITY_REPORT.md`](file:///c:/Users/Lenovo/Projects/CorCue/reports/SCIENTIFIC_INTEGRITY_REPORT.md)
 
-> **Research & Safety Mandate:** CorCue is a retrospectively evaluated research prototype, **not** a clinically validated or FDA-cleared medical device. It **never** suppresses, mutes, dismisses, or delays bedside ICU alarms, signal discordance never establishes that a true crisis is absent, and zero clinical efficacy, prospective safety, or clinician time savings are claimed.
+> **Executive Summary:** Bedside ICU monitors trigger high rates of false critical arrhythmia alarms, yet silencing alerts risks fatal missed crises. **CorCue** investigates an alternative paradigm: secondary pre-alarm (`[0, 300.0)s` @ `250 Hz`) corroboration pairing electrical ECG with independent mechanical pulse waveforms (`ABP`, `PLETH`) without ever muting, delaying, or overriding bedside alarms. Evaluating frozen `corcue-hybrid-rf-v1.2.0` (`n=375` Challenge 2015 Holdout: `97.16%` sens / `50.43%` spec; untouched `n=482` US multi-hospital VTaC: `94.89%` sens / `35.36%` spec), we uncover a specific safety-policy failure under `0.35 mV` ECG noise where clean arterial pulse masks corrupted ECG (`97.16% -> 81.56%`, `-15.60 pp`, `26/26` masked false negatives), quantify an experimental Dev bilateral mitigation (`13 -> 1` Dev FNs; `26 -> 12` exploratory holdout FNs at `58.67%` abstention burden), and release full end-to-end reproducibility artifacts (`36`-record `0.0` leakage proof, `38/38` tests).
 
 ---
 

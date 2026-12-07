@@ -687,32 +687,83 @@ export function ChallengeCorcueView({
 
               <section className="ch-panel ch-panel-warning">
                 <h2 className="ch-panel-title" style={{ color: "var(--state-discordant-fg)" }}>
-                  Documented failure &amp; mitigation
+                  Documented failure &amp; mitigation (verified cohorts)
                 </h2>
+
+                {/* Compact Signature Research Visualization */}
+                <svg
+                  viewBox="0 0 360 156"
+                  style={{ width: "100%", height: "auto", background: "#FFFFFF", border: "1px solid var(--ws-border)", borderRadius: 8, marginBottom: 10 }}
+                  role="img"
+                  aria-label="Holdout sensitivity collapse under 0.35 mV ECG noise and experimental bilateral mitigation"
+                >
+                  <text x="10" y="16" fontSize="11.5" fontWeight="600" fill="#142B3C">
+                    True-Alarm Sensitivity &amp; Missed Alarms (FN)
+                  </text>
+
+                  {/* Row 1: Holdout Clean */}
+                  <text x="10" y="34" fontSize="11" fontWeight="500" fill="#142B3C">
+                    Holdout Clean (Frozen v1.2.0, n=375)
+                  </text>
+                  <rect x="10" y="39" width="230" height="10" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="39" width="223" height="10" rx="3" fill="#087F8C" />
+                  <text x="246" y="48" fontSize="11" fontWeight="600" fill="#176B67">
+                    97.16% (4/141 FN)
+                  </text>
+
+                  {/* Row 2: Holdout 0.35 mV ECG Noise */}
+                  <text x="10" y="64" fontSize="11" fontWeight="600" fill="#97234B">
+                    Holdout 0.35 mV ECG Noise (-15.60 pp)
+                  </text>
+                  <rect x="10" y="69" width="230" height="10" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="69" width="187" height="10" rx="3" fill="#97234B" />
+                  <text x="246" y="78" fontSize="11" fontWeight="600" fill="#97234B">
+                    81.56% (26 FN)
+                  </text>
+
+                  {/* Cohort Separation Boundary */}
+                  <line x1="10" y1="89" x2="350" y2="89" stroke="#CBD5E1" strokeDasharray="3 3" />
+                  <text x="10" y="102" fontSize="10.5" fontWeight="600" fill="#64748B">
+                    Experimental Bilateral Gate (v1.3.0-exp) — Non-Frozen
+                  </text>
+
+                  {/* Row 3: Dev Noise Mitigation */}
+                  <text x="10" y="118" fontSize="11" fill="#142B3C">
+                    Dev (*s) 0.35 mV: FN 13 &rarr; 1 (62.1% abst.)
+                  </text>
+                  <rect x="10" y="122" width="230" height="8" rx="3" fill="#EEF2F6" />
+                  <rect x="10" y="122" width="228" height="8" rx="3" fill="#155EEF" />
+                  <text x="246" y="130" fontSize="11" fontWeight="600" fill="#142B3C">
+                    99.35% (1/153 FN)
+                  </text>
+
+                  {/* Row 4: Post-Hoc Exploratory Holdout */}
+                  <text x="10" y="143" fontSize="11" fill="#475569">
+                    Holdout Exploratory (*l): FN 26 &rarr; 12 (58.7% abst.)
+                  </text>
+                  <text x="246" y="143" fontSize="11" fontWeight="600" fill="#475569">
+                    91.49% (Spec 29.5%)
+                  </text>
+                </svg>
+
                 <p className="ch-explain">
-                  <strong>Frozen v1.2.0 vulnerability:</strong> Abstention checks pulse loss only (
-                  <code>usable_puls_10 == 0</code>). Under <code>0.35 mV</code> ECG noise (median ECG SQI{" "}
-                  {safetyAudit
-                    ? safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_ecg_sqi_10s.toFixed(3)
-                    : "0.286"}
-                  ), clean pulse suppresses abstention across{" "}
-                  <strong>
-                    {safetyAudit
-                      ? `${safetyAudit.holdout_noisy_ecg_failure_mechanism.fns_with_clean_pulsatile_masking_ecg}/${safetyAudit.holdout_noisy_ecg_failure_mechanism.total_noisy_holdout_fns}`
-                      : "26/26"}
-                  </strong>{" "}
-                  noisy false negatives.
+                  <strong>Policy Mechanism &amp; Clinical Meaning:</strong> Frozen <code>v1.2.0</code> checks only
+                  pulsatile loss (<code>usable_puls_10 == 0</code>). Under <code>0.35 mV</code> ECG noise (median ECG
+                  SQI {safetyAudit ? safetyAudit.holdout_noisy_ecg_failure_mechanism.noisy_holdout_fn_median_ecg_sqi_10s.toFixed(3) : "0.337"}),
+                  intact pulse masks degraded ECG across <strong>26/26</strong> noisy false negatives. A false negative means
+                  secondary evidence failed to corroborate a genuine arrhythmia—explaining why bedside alarms must never
+                  be dismissed.
                 </p>
                 <p className="ch-explain" style={{ marginBottom: 0 }}>
-                  <strong>Experimental v1.3.0-exp gate:</strong> Bilateral quality check rescues noisy misses (Dev{" "}
-                  <code>13 &rarr; 1</code>, exploratory Holdout <code>26 &rarr; 12</code>) at <code>58.7%</code> abstention
-                  rate (<code>220/375</code>).{" "}
+                  <strong>Clean Holdout Outcome Counts (n=375):</strong> <code>137/141</code> true corroborated/abstained
+                  (<code>4</code> FN), <code>118/234</code> false flagged discordant (<code>50.43%</code> spec),{" "}
+                  <code>12/375</code> insufficient-evidence abstentions (counted positive so alarms remain active).{" "}
                   <button
                     type="button"
                     className="inline-link-btn"
                     onClick={onJumpToEvidenceLab}
                   >
-                    View full cohort benchmarks &rarr;
+                    Open full cohort audit &rarr;
                   </button>
                 </p>
               </section>

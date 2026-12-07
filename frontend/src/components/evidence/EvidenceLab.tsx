@@ -587,6 +587,35 @@ export function EvidenceLab({ data, loading, initialTab = "holdout", onInspectCa
               </h2>
             </div>
 
+            {/* CardioAI-Style Clinical Outcome Counts & Denominator Accounting */}
+            <div className="lab-card-panel">
+              <div style={{ fontWeight: 600, fontSize: 13.5, marginBottom: 8, color: "var(--lab-ink)" }}>
+                Holdout Clinical Outcome Distribution &amp; Denominator Accounting (n=375)
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 10, fontSize: 13 }}>
+                <div>
+                  <div className="hero-stat-label">Genuine Alarms Retained</div>
+                  <strong>137 / 141 (97.16%)</strong>
+                  <div className="helper-note">130 Corroborating + 7 Abstained</div>
+                </div>
+                <div>
+                  <div className="hero-stat-label">Genuine Missed (Discordant FN)</div>
+                  <strong style={{ color: "var(--brand-burgundy)" }}>4 / 141 (2.84%)</strong>
+                  <div className="helper-note">Why bedside alarms remain active</div>
+                </div>
+                <div>
+                  <div className="hero-stat-label">False Alarms Flagged Discordant</div>
+                  <strong>118 / 234 (50.43%)</strong>
+                  <div className="helper-note">Remaining 116 retained (FP)</div>
+                </div>
+                <div>
+                  <div className="hero-stat-label">Safety Abstentions (Counted TP+FP)</div>
+                  <strong>12 / 375 (3.20%)</strong>
+                  <div className="helper-note">Coverage 96.80% (363/375)</div>
+                </div>
+              </div>
+            </div>
+
             <div className="lab-grid-2">
               <div className="lab-card-panel">
                 <HorizontalMetricsChart
@@ -1327,7 +1356,7 @@ export function EvidenceLab({ data, loading, initialTab = "holdout", onInspectCa
                             <ResilienceSignalCanvas
                               label={`${ch.name} (Corrupted)`}
                               samples={ch.samples}
-                              color={ch.name === "ABP" || ch.name === "PLETH" ? "#fb7185" : "#fbbf24"}
+                              color={ch.name === "ABP" || ch.name === "PLETH" ? "#97234B" : "#D97706"}
                               fs={activeShowcase.fs}
                               startSec={270}
                               endSec={300}
@@ -1351,6 +1380,44 @@ export function EvidenceLab({ data, loading, initialTab = "holdout", onInspectCa
                 <span>Dev Ablation (*s), Measured CPU Latency, Leakage &amp; Reproducibility Proof</span>
                 <span className="lab-tag">Verified Checkpoints</span>
               </h2>
+            </div>
+
+            {/* CARDION-Style Judge Start Here Quick-Inspect Strip */}
+            <div className="lab-card-panel">
+              <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 8, color: "var(--lab-ink)" }}>
+                Judge Start Here — Direct Protocol, Artifacts &amp; Reproduction Reference
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10, fontSize: 13 }}>
+                <div>
+                  <strong>Frozen Pipeline &amp; Protocol:</strong>
+                  <div className="helper-note">
+                    <code>{holdout ? holdout.model_metadata.model_id : "corcue-hybrid-rf-v1.2.0"}</code> (&tau; 0.3736) ·{" "}
+                    <code>protocol.json</code> (v{protocol.protocol_version})
+                  </div>
+                </div>
+                <div>
+                  <strong>Cohorts &amp; Licenses:</strong>
+                  <div className="helper-note">
+                    Ch. 2015 Dev <code>n=375</code> / Holdout <code>n=375</code> (ODC-By) · VTaC <code>n=482</code> (CC BY-SA)
+                  </div>
+                </div>
+                <div>
+                  <strong>Audited Failure Cases (Inspect):</strong>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+                    {["f543l", "v221l", "v133l"].map((rid) => (
+                      <button key={rid} type="button" className="tool-btn" style={{ minHeight: 28, padding: "0 8px", fontSize: 12 }} onClick={() => onInspectCase(rid)}>
+                        {rid}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <strong>CLI Repro Commands:</strong>
+                  <div className="helper-note">
+                    <code>python scripts/verify_clean_repro.py --scope full</code> · <code>python -m unittest discover -s tests</code>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {phase2 && (
