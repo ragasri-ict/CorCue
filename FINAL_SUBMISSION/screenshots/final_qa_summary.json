@@ -1,6 +1,10 @@
 {
-  "stage": "final_v4",
+  "stage": "saas_v2",
   "viewports": {
+    "challenge_laptop_1366x768": {
+      "scrollW": 1366,
+      "innerW": 1366
+    },
     "challenge_laptop_1280x720": {
       "scrollW": 1280,
       "innerW": 1280
@@ -33,8 +37,8 @@
   "functional_tests": {
     "dark_logo_loaded": true,
     "guided_tour_step4_verdict": "Insufficient evidence \u2014 manual review",
-    "challenge_corcue_live_runtime": "LIVE RUNTIME CPU INFERENCE \u00b7 812.6 ms \u00b7 75,000 samples/ch",
-    "crosshair_text": "Cursor: 291.60s\n| Alarm 300.0s",
+    "challenge_corcue_live_runtime": "Live CPU Runtime \u00b7 2142.7 ms (75,000 samples/ch)",
+    "crosshair_text": "Cursor: 291.58s| Alarm 300.0s",
     "live_api_verified": true,
     "live_api_75k_provenance": true,
     "rapid_switch_final_record": "v221l",
